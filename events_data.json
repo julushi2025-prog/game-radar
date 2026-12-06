@@ -1,35 +1,87 @@
 [
   {
+    "id": "ggj-shanghai-2027",
+    "pool": "domestic_core",
+    "series": "Global Game Jam",
+    "edition": "2027",
+    "name": "Global Game Jam · 上海站",
+    "format_tag": "现场48h抽题",
+    "location": "上海线下",
+    "eligibility": "不限身份",
+    "category": "GameJam",
+    "status": "estimated",
+    "ai_policy": "ok",
+    "ai_detail": "允许用 AI 工具辅助提效，但核心创意、玩法设计与现场协作须由人类完成；2027 上海具体站点细则待公布。",
+    "competes_on": "周五晚现场公布全球统一神秘主题，48 小时从零做出可玩原型并上传官网试玩；重脑洞、落地与交流，非残酷淘汰竞技。",
+    "restrictions": "不限身份（2026 上海嘉定站要求年满 18 岁）；个人报名，可自带队或现场 1 分钟 Pitch 自由组队（常见 2–5 人）；赛前仅可准备通用引擎/开源底盘，核心代码与素材须 48 小时内新做；上海静安/嘉定等线下站点名额紧俏，多为先到先得或审核制。",
+    "followup": "周日下午全场互相试玩交流，作品永久留在 GGJ 官网/GmHub；最大实际收获是低成本认识上海本地真写代码、真做美术的队友，正好为春季大赛提前组班底。",
+    "value_note": "上海本地现场 48 小时组队磨合，结识真程序/美术搭档并做出年内第一个原型。",
+    "source_url": "https://globalgamejam.org/map/2027",
+    "phases": [
+      {
+        "type": "submission",
+        "start": "2027-01-25",
+        "end": "2027-01-31",
+        "label": "全球活动周（上海站具体周末待定）",
+        "deadline": false
+      }
+    ],
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 全球活动周已官宣为 1 月 25–31 日（全球报名 2026-12-01 已开）；但上海线下各站点地址、放票时间与确切周末尚未公布，当前以全球活动周占位（参考 2026 上海嘉定站为 1 月 30 日–2 月 1 日）。",
+    "notes": "重点盯 12 月中下旬至 1 月初上海各站点放票；在官方地图搜 Shanghai / 上海。",
+    "additional_sources": [
+      "https://globalgamejam.org/",
+      "https://globalgamejam.org/jam-sites/2026/ggj-china-2026-ciga-shanghai-jiading"
+    ]
+  },
+  {
     "id": "cusga-2027",
+    "pool": "domestic_core",
     "series": "cusga",
     "edition": "2027",
-    "name": "CUSGA 中国大学生游戏开发创作大赛 · 2027",
-    "location": "国内线上",
+    "name": "CUSGA 中国大学生游戏开发大赛",
+    "format_tag": "交原创Demo · 限在校生",
+    "location": "上海线下",
     "eligibility": "限在校生",
-    "value_note": "学生团队可用可玩作品参赛，决赛能向评委现场答辩并展示作品。",
-    "source_url": "https://www.ugdap.com/cusga",
     "category": "大赛",
     "status": "estimated",
+    "ai_policy": "declare",
+    "ai_detail": "允许辅助使用 AI 工具，但核心创意与大部分内容须学生团队原创，且须诚实披露使用范围（以 2027 新规为准）。",
+    "competes_on": "不限题材的原创电子游戏作品：提交 2 年内完成的可玩 Demo（PC/主机/移动/网页均可），评委看重玩法创意、机制表达与叙事完整度。",
+    "restrictions": "硬门槛：限全球高校全日制在读大学生/研究生（以报名截止日正式学籍核验——你 2027.06 上戏结业，3 月报名刚好赶上最后一次学生资格）；支持单人或跨校组队，上限 8 人；每人最多投 2 款（不能同时任两队队长答辩）；免费；往届已入围或全国高校重大获奖作不可重投。",
+    "followup": "初/复赛筛选约 20–30 支队伍进上海漕河泾线下总决赛路演答辩与公开展出，行业评委面对面点评；设最佳游戏/玩法/视觉/剧情/「怪」好玩奖，优秀作品可获 indiePlay 学生组直通与投资孵化对接。",
+    "value_note": "上戏结业前最后一次高校赛道核心机会，可与吉比特共享同一份高质量 Demo 同步投递。",
+    "source_url": "https://www.ugdap.com/cusga",
     "phases": [
       {
         "type": "registration",
         "start": "2027-03-01",
         "end": "2027-03-31",
-        "label": "留意学生组招募",
+        "label": "报名与组队",
+        "deadline": false
+      },
+      {
+        "type": "submission",
+        "start": "2027-04-01",
+        "end": "2027-05-20",
+        "label": "打磨并交初赛Demo",
         "deadline": false
       },
       {
         "type": "showcase",
         "start": "2027-08-01",
-        "end": "2027-08-31",
-        "label": "决赛月份参考",
+        "end": "2027-08-15",
+        "label": "上海线下决赛答辩",
         "deadline": false
       }
     ],
-    "verified_at": "2026-12-06T05:29:55Z",
-    "basis": "第六届于 2026 年 3 月启动报名。主办方 UGDAP 公布上海决赛在 8 月 9 日。只展示往届启动与决赛月份。",
-    "notes": "2026 届以报名截止日的正式学籍核验全日制在读大学生、研究生。2027 届资格和截止日以新规为准。",
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 尚未公布，按 2026 第六届实绩推理占位：2026 年 3 月启动报名、5 月 20 日作品提交截止、8 月 9 日上海漕河泾总决赛。",
+    "notes": "2026 届以报名截止日正式学籍核验；2027 届具体截稿日与学籍条款以主办方 UGDAP 公告为准。",
     "window_unit": "month",
+    "monitor_urls": [
+      "https://www.ugdap.com/"
+    ],
     "additional_sources": [
       "https://www.ciga.me/",
       "https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924",
@@ -37,13 +89,638 @@
     ]
   },
   {
+    "id": "gbits-2027",
+    "pool": "domestic_core",
+    "series": "gbits",
+    "edition": "2027",
+    "name": "吉比特未来游戏制作人大赛",
+    "format_tag": "初赛Demo + 48h命题决赛",
+    "location": "国内线上",
+    "eligibility": "限在校生",
+    "category": "大赛",
+    "status": "estimated",
+    "ai_policy": "declare",
+    "ai_detail": "须保证核心创意与内容合规原创，使用 AI 辅助工具须按当届赛规诚实标注说明。",
+    "competes_on": "双阶段赛制：初赛不限命题提交可玩 Demo（PC 非 VR/AR 或安卓手游；关卡类 ≥ 2–3 关，非关卡类核心玩法 ≥ 5 分钟）；入围全国约 10 强后，决赛为线下 48 小时极限命题 Game Jam。",
+    "restrictions": "硬门槛：限全球高校在校生（核查真实学籍——同样是 2027.06 结业前最后一次学生资格）；支持单人或跨校/跨国组队，上限 5 人（初赛不足 5 人晋级后可补人至 5 人，满 5 人不可换人）；免费；往届入围决赛作品不可重投。",
+    "followup": "入围十强食宿全包参加 5–6 天线下决赛嘉年华（常落地深圳等地）；一线大咖制作人导师团全程跟队面对面指导；冠军梦想基金高达 8 万元，另带大厂面试绿通、商业化孵化与 TapTap 上线对接。",
+    "value_note": "初赛档期与 CUSGA 高度重合，可拿同一份原创 Demo 同步冲刺；进决赛有顶级制作人贴身指导。",
+    "source_url": "https://gameproducer.g-bits.com/pc/index.html",
+    "phases": [
+      {
+        "type": "registration",
+        "start": "2027-03-01",
+        "end": "2027-03-31",
+        "label": "报名与组队",
+        "deadline": false
+      },
+      {
+        "type": "submission",
+        "start": "2027-04-01",
+        "end": "2027-05-15",
+        "label": "交初赛Demo",
+        "deadline": false
+      },
+      {
+        "type": "showcase",
+        "start": "2027-07-10",
+        "end": "2027-07-25",
+        "label": "十强线下48h决赛",
+        "deadline": false
+      }
+    ],
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 尚未公布，按往届实绩推理占位：第六届初赛为 3 月 4 日–5 月 15 日，第七届于 2025 年 3 月 3 日启动；历届多在 3 月初招募、5 月中旬截初赛、暑期 7 月办十强线下 48h 决赛。",
+    "notes": "初赛线上交 Demo，十强线下食宿全包；具体学籍认定与赛程等 2027 官方公告。",
+    "window_unit": "month",
+    "additional_sources": [
+      "https://www.g-bits.com/zh/news/616.html",
+      "https://www.gcores.com/articles/195548"
+    ],
+    "monitor_urls": [
+      "https://www.g-bits.com/zh/news/616.html"
+    ]
+  },
+  {
+    "id": "booom-2027",
+    "pool": "domestic_core",
+    "series": "booom",
+    "edition": "2027",
+    "name": "机核 BOOOM · 春季 BOOOMJam",
+    "format_tag": "3周限主题线上Jam",
+    "location": "国内线上",
+    "eligibility": "不限身份",
+    "category": "GameJam",
+    "status": "estimated",
+    "ai_policy": "ok",
+    "ai_detail": "对 AI 辅助提效友好，允许结合工具完成原型；具体版权与标注细则看 2027 春季赛规。",
+    "competes_on": "约 3 周限时、限主题的线上 Game Jam（2026 春季主题为《视界限》），交完整可玩包进入机核线上试玩评选，比 48h 有更充裕时间打磨手感与美术。",
+    "restrictions": "不限身份，免费，不限引擎；支持单人或自由组队，每队上限约 12 人（交稿前可灵活换人，机核社区自带「招募伙伴」找人专区）；超时仍可上传作品但退出评奖。",
+    "followup": "全体完赛作品上机核官网「线上试玩节」收真实玩家反馈；设社区奖、学生专项奖（>75% 在校生）、赞助技术奖与机核发行奖；优秀作受邀进核聚变线下展及 ChinaJoy 展台实机展出。",
+    "value_note": "3 周节奏最适合把一个清晰脑洞打磨到能上展台的程度，还有机会直接进核聚变与 CJ。",
+    "source_url": "https://www.gcores.com/articles/212429",
+    "phases": [
+      {
+        "type": "registration",
+        "start": "2027-04-09",
+        "end": "2027-04-23",
+        "label": "线上报名组队",
+        "deadline": false
+      },
+      {
+        "type": "submission",
+        "start": "2027-04-24",
+        "end": "2027-05-16",
+        "label": "3周限主题开发",
+        "deadline": false
+      },
+      {
+        "type": "showcase",
+        "start": "2027-05-18",
+        "end": "2027-05-31",
+        "label": "线上试玩评选",
+        "deadline": false
+      }
+    ],
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 尚未公布，按 2026 春季实绩推理占位：2026 年 4 月 9 日开放报名组队 → 4 月 24 日 10:00 公布主题 → 5 月 16 日 24:00 截稿 → 5 月 18–29 日线上试玩 → 6 月 2 日颁奖。",
+    "notes": "仅追踪春季 BOOOMJam 主场，机核其他轻量 BOOOMLab 活动另计。",
+    "window_unit": "month",
+    "monitor_urls": [
+      "https://www.gcores.com/booom/game_jam"
+    ],
+    "additional_sources": [
+      "https://site.gcores.com/booom2026/",
+      "https://www.gcores.com/topics/521"
+    ]
+  },
+  {
+    "id": "gwb-2027",
+    "pool": "domestic_core",
+    "series": "gwb",
+    "edition": "2027",
+    "name": "腾讯 GWB 独立游戏大奖赛",
+    "format_tag": "交15分钟可玩Demo",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "category": "大赛",
+    "status": "estimated",
+    "ai_policy": "declare",
+    "ai_detail": "支持并专设 AI 游戏赛道：常规赛道须如实申报 AI 使用情况；AI 赛道要求 AI 深度参与核心玩法或动态交互（仅用 AI 生图/写代码不算 AI 原生），免费提供腾讯 AI 工具包与算力额度。",
+    "competes_on": "未商业化的原创独立游戏可玩 Demo（需展示完整核心玩法循环，玩法容量 ≥ 15 分钟；2026 设自由创意、AI 游戏、小红花三大赛道）。",
+    "restrictions": "面向全球独立团队、在校生及毕业 3 年内开发者；国内主创团队 ≤ 12 人（国际站为小型独立团队）；参赛作在指定日前须未商业化（无售卖/无广告），拒换皮与区块链；免费报名，须拥有全部素材合法权利。",
+    "followup": "2026 总奖金池达 401.1 万元人民币；入围可得腾讯游戏项目组面试绿通、1 对 1 导师辅导、腾讯云资源与海内外发行测试全链路孵化。",
+    "value_note": "征稿窗口长达四个月，最适合把春季高校赛打磨出的原型扩充到 15 分钟完整 Demo 后冲大奖。",
+    "source_url": "https://gameinstitute.tencent.com/awards2026",
+    "phases": [
+      {
+        "type": "submission",
+        "start": "2027-04-18",
+        "end": "2027-08-15",
+        "label": "全球作品征集",
+        "deadline": false
+      },
+      {
+        "type": "showcase",
+        "start": "2027-08-16",
+        "end": "2027-11-24",
+        "label": "初/复/终审",
+        "deadline": false
+      }
+    ],
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 尚未公布，按 2026 国际站实绩推理占位：2026 年 4 月 18 日开征 → 延期至 8 月 15 日截稿 → 8 月 16 日至 11 月 24 日完成初审、入围评审与终审。",
+    "notes": "官方年度路径通常在 /awards2027 发布，巡检脚本已自动监控该路径，官宣后自动转正。",
+    "window_unit": "month",
+    "additional_sources": [
+      "https://gameinstitute.tencent.com/awards2026/rule"
+    ]
+  },
+  {
+    "id": "indieplay-2027",
+    "pool": "domestic_core",
+    "series": "indieplay",
+    "edition": "2027",
+    "name": "indiePlay 中国独立游戏大赛",
+    "format_tag": "交原创Demo · 上海WePlay",
+    "location": "上海线下",
+    "eligibility": "不限身份",
+    "category": "大赛",
+    "status": "estimated",
+    "ai_policy": "ok",
+    "ai_detail": "2026 起专门新增「AI 游戏专属赛道」，鼓励 AI 深度融入玩法、交互或叙事体验（非单纯生图）；常规奖项按当届提交说明申报。",
+    "competes_on": "国内含金量天花板级别的综合独立游戏大赛：不限题材，交可玩测试包或 Steam Key（PC/主机/手机/VR 全覆盖），评委看原创性、独立表达与完成度。",
+    "restrictions": "不限身份、全球同台（2026 超 700 款参赛），免费报名；另设「最佳学生游戏奖」（与 CUSGA 联动）；线上提交测试包，入围后需配合 11 月上海 WePlay 现场布展试玩。",
+    "followup": "全部入围作品免费获 11 月上海国家会展中心 WePlay 文化展现场试玩展位，直面数万玩家、国内外发行商与媒体，并在现场举办颁奖典礼。",
+    "value_note": "国内独游圈曝光度与含金量最高之一；在上海本土直通 WePlay 展位，春季 Demo 迭代后必投。",
+    "source_url": "https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q",
+    "phases": [
+      {
+        "type": "submission",
+        "start": "2027-05-15",
+        "end": "2027-07-17",
+        "label": "报名与作品征集",
+        "deadline": false
+      },
+      {
+        "type": "showcase",
+        "start": "2027-11-15",
+        "end": "2027-11-30",
+        "label": "上海WePlay展出颁奖",
+        "deadline": false
+      }
+    ],
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 尚未公布，按 2026 第 12 届实绩推理占位：2026 年 5 月中旬发布征集 → 7 月 17 日 24:00 截稿 → 9 月底公布入围 → 11 月 21–22 日上海 WePlay 现场展出与颁奖。",
+    "notes": "巡检脚本持续监控 weplaymore.com 与 ciga.me/indieplay，一旦 2027 征集公告发布将自动识别截稿时刻。",
+    "window_unit": "month",
+    "monitor_urls": [
+      "https://www.weplaymore.com/",
+      "https://www.ciga.me/indieplay"
+    ],
+    "additional_sources": [
+      "https://gmhub.com/special/indieplay2026",
+      "https://www.ciga.me/indieplay"
+    ]
+  },
+  {
+    "id": "ciga-shanghai-2027",
+    "pool": "domestic_core",
+    "series": "CiGA Game Jam",
+    "edition": "2027",
+    "name": "CiGA Game Jam · 上海站",
+    "format_tag": "现场48h抽题",
+    "location": "上海线下",
+    "eligibility": "不限身份",
+    "category": "GameJam",
+    "status": "estimated",
+    "ai_policy": "ok",
+    "ai_detail": "允许合理借助 AI 工具辅助提效，但重现场人类创意、机制设计与协作；具体细则以 2027 上海站公告为准。",
+    "competes_on": "华语圈规模最大的 48 小时极限命题开发狂欢：周五晚公布神秘主题，现场 48 小时做出原型并上传 GmHub 试玩。",
+    "restrictions": "不限身份；需先在 GmHub/活动行报名总活动，再单独申请上海线下具体站点（静安等站点名额紧，需抢票或审核）；支持自带队或现场 Pitch 组队（常见 2–5 人）；核心代码与素材须 48 小时内新创。",
+    "followup": "周日下午全场试玩交流、GmHub 长期展示；优秀作品有机会受邀在 11 月上海 WePlay 文化展 Game Jam 专区二次展出；暑期上海找靠谱搭档的最佳场次。",
+    "value_note": "暑期刚结业后的上海本土 48 小时狂欢，适合结识新搭档并给下半年聚光灯试水新点子。",
+    "source_url": "https://www.ciga.me/",
+    "phases": [
+      {
+        "type": "submission",
+        "start": "2027-07-01",
+        "end": "2027-07-31",
+        "label": "上海站48h（7月周末待定）",
+        "deadline": false
+      }
+    ],
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 尚未公布，按 2026 届实绩推理占位：2026 届为 7 月 3–5 日（上海静安站 7 月 3 日开场）。2027 确切周末与上海站点地址待公布，暂以 7 月整月占位。",
+    "source_quote": "2026年7月3-7月5日",
+    "additional_sources": [
+      "https://www.shanghai.gov.cn/nw15343/20260706/94fa6867427248bf9afa2df06989ca45.html",
+      "https://www.gmhub.com/jams/cgj2026"
+    ],
+    "notes": "一般 6 月初开放站点报名，上海线下名额放得很快，记得提前盯。",
+    "monitor_urls": [
+      "https://www.gmhub.com/jams/cgj2026"
+    ]
+  },
+  {
+    "id": "taptap-spotlight-2027",
+    "pool": "domestic_core",
+    "series": "taptap-spotlight",
+    "edition": "2027",
+    "name": "TapTap 聚光灯 21 天创作挑战",
+    "format_tag": "21天限主题Jam",
+    "location": "国内线上",
+    "eligibility": "不限身份",
+    "category": "大赛",
+    "status": "estimated",
+    "ai_policy": "ok",
+    "ai_detail": "对 AI 创作非常友好，官方甚至自带「TapTap 制造」等 AI 辅助工具；专业评审只看作品核心素质与单点亮点。",
+    "competes_on": "21 天限时、限主题线上创作（2026 主题为《涌现》），比 48h 更有余力把玩法和视觉做到能给海量玩家直接试玩的完成度。",
+    "restrictions": "不限身份、不限引擎与平台，免费报名，支持单人或自由组队（2026 超 6000 支队/1.2 万人报名、2200+ 完赛）；专业奖 30 强纯看作品素质，不看初始粉丝流量。",
+    "followup": "截稿即进入 TapTap 全民试玩节直接面对海量真实玩家；专业 30 强每款稳拿 ¥10,000 税前提名奖，叠加百万级总奖池（最佳游戏/创意/美术/学生等）+ 平台千万级流量与版号/发行扶持。",
+    "value_note": "国庆档 21 天闭关冲刺，截稿直接进全民试玩节验证玩家口碑，30 强保底万元。",
+    "source_url": "https://www.taptap.cn/moment/842437352541388887",
+    "phases": [
+      {
+        "type": "registration",
+        "start": "2027-09-01",
+        "end": "2027-09-30",
+        "label": "报名与组队",
+        "deadline": false
+      },
+      {
+        "type": "submission",
+        "start": "2027-10-01",
+        "end": "2027-10-21",
+        "label": "21天限主题开发",
+        "deadline": false
+      },
+      {
+        "type": "showcase",
+        "start": "2027-10-25",
+        "end": "2027-11-30",
+        "label": "全民试玩节",
+        "deadline": false
+      }
+    ],
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "basis": "2027 尚未公布，按 2025 与 2026 连续两届实绩推理占位：两届均在 9 月报名、10 月 1 日–21 日创作截稿 → 10 月下旬至 11 月全民试玩节 → 次年 1 月颁奖。",
+    "notes": "国庆 21 天档期非常固定；具体 2027 主题与奖金池等 9 月官方公告。",
+    "window_unit": "month",
+    "monitor_urls": [
+      "https://www.taptap.cn/app/710826/topic?type=official"
+    ],
+    "additional_sources": [
+      "https://www.taptap.cn/moment/843821543216645719",
+      "https://www.taptap.cn/app/710826/topic?type=official"
+    ]
+  },
+  {
+    "id": "itch-cozy-winter-2026",
+    "pool": "global_extended",
+    "name": "Cozy Winter Jam 2026",
+    "format_tag": "3天海外线上Jam · 禁AI",
+    "category": "GameJam",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "status": "confirmed",
+    "ai_policy": "banned",
+    "ai_detail": "严格禁止使用生成式 AI 制作代码、美术及 itch.io 页面素材；如果你的流程重度用 AI，可直接点顶部「隐藏禁 AI」屏蔽。",
+    "competes_on": "3 天限时制作冬日温馨主题小品，不限引擎，上传 itch.io 供海外社区玩家互评打分。",
+    "restrictions": "不限身份、免费、支持单人或组队；严格禁止一切生成式 AI 内容（含代码、美术、封面）。",
+    "followup": "无奖金，纯海外独立玩家互评练手与作品集积累。",
+    "phases": [
+      {
+        "type": "submission",
+        "label": "开发与交稿",
+        "start": "2026-12-18",
+        "end": "2026-12-21",
+        "deadline": true,
+        "start_at": "2026-12-18T05:00:00+08:00",
+        "end_at": "2026-12-21T05:00:00+08:00",
+        "deadline_at": "2026-12-21T05:00:00+08:00"
+      }
+    ],
+    "value_note": "三天做冬日主题小品，允许任意引擎；本届严格禁止生成式 AI 代码、美术以及页面素材。",
+    "source_url": "https://itch.io/jam/cozy-winter-jam-2026",
+    "verified_at": "2026-12-06T05:47:08+00:00",
+    "edition": "2026"
+  },
+  {
+    "id": "itch-ai-browser-6",
+    "pool": "global_extended",
+    "name": "AI Browser Game Jam 6",
+    "format_tag": "16天海外AI网页Jam",
+    "category": "GameJam",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "status": "confirmed",
+    "ai_policy": "ai_focus",
+    "ai_detail": "专门鼓励 AI 辅助创作：要求作品大部分内容由 AI 辅助生成，非常适合实测 Unity Web + AI 工作流。",
+    "competes_on": "约两周限时制作一款浏览器直接可玩的免费网页游戏，实测 AI 协作管线与玩法创意。",
+    "restrictions": "不限身份、免费；作品必须免费且能在浏览器直接运行（WebGL / HTML5），并说明所使用的 AI 工具。",
+    "followup": "itch.io 社区玩家试玩互评与榜单展示，无大型线下活动。",
+    "phases": [
+      {
+        "type": "submission",
+        "label": "开发与交稿",
+        "start": "2026-12-19",
+        "end": "2027-01-04",
+        "deadline": true,
+        "start_at": "2026-12-19T12:00:00+08:00",
+        "end_at": "2027-01-04T12:00:00+08:00",
+        "deadline_at": "2027-01-04T12:00:00+08:00"
+      }
+    ],
+    "value_note": "适合实测 Unity Web 与 AI 工作流；要求作品免费、浏览器直接可玩，且大部分内容由 AI 辅助生成。",
+    "source_url": "https://itch.io/jam/ai-jam-6",
+    "verified_at": "2026-12-06T05:47:08+00:00",
+    "edition": "2026"
+  },
+  {
+    "id": "ggj-global-2027",
+    "pool": "global_extended",
+    "series": "Global Game Jam",
+    "edition": "2027",
+    "name": "Global Game Jam · 全球线上站",
+    "format_tag": "全球线上48h抽题",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "category": "GameJam",
+    "status": "confirmed",
+    "ai_policy": "ok",
+    "ai_detail": "允许用 AI 辅助提效，具体披露要求取决于所选线上站点规定。",
+    "competes_on": "与线下站同期共享全球统一主题，但通过官方地图选择任意开放的线上站点远程参加 48 小时开发。",
+    "restrictions": "不限身份，各线上站点独立规定年龄、报名截止与交稿时刻；若已参加上海线下站可忽略此条。",
+    "followup": "上传 GGJ 官网展示页，与全球开发者交流反馈。",
+    "phases": [
+      {
+        "type": "registration",
+        "start": "2026-12-01",
+        "end": "2026-12-01",
+        "label": "全球参与者报名开放",
+        "deadline": false,
+        "milestone": true
+      },
+      {
+        "type": "submission",
+        "start": "2027-01-25",
+        "end": "2027-01-31",
+        "label": "全球活动周 · 各站自行排期",
+        "deadline": false
+      }
+    ],
+    "value_note": "可在官方地图选择开放的线上站点，按所在站点的时段开发；线下上海站已在核心池单列。",
+    "source_url": "https://globalgamejam.org/",
+    "source_quote": "25 - 31 January 2027",
+    "additional_sources": [
+      "https://globalgamejam.org/news/global-game-jam-2027-jammer-registration-now-open",
+      "https://globalgamejam.org/map/2027"
+    ],
+    "notes": "2027 全球活动周已官宣为 1 月 25–31 日。",
+    "verified_at": "2026-12-06T05:23:39Z"
+  },
+  {
+    "id": "ludum-dare-61",
+    "pool": "global_extended",
+    "series": "Ludum Dare",
+    "edition": "2027",
+    "name": "Ludum Dare · 春季 2027",
+    "format_tag": "48h/72h海外老牌Jam",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "category": "GameJam",
+    "status": "estimated",
+    "ai_policy": "declare",
+    "ai_detail": "Compo（48h 单人硬核组）要求全部原创手做，通常不接受 AI 生成资源；Jam（72h 组队）须明确披露外部/AI 素材，评分时社区玩家较看重原创手工度。",
+    "competes_on": "全球历史最悠久的限时命题 Jam：分 Compo（48h 单人全原创并开源代码）与 Jam（72h 组队/更宽松）两个组别。",
+    "restrictions": "不限身份、免费；周末全英文社区投票选主题，赛后需给其他作品试玩打分才能提高自己作品的曝光度。",
+    "followup": "无奖金，核心收益是获得极高密度的海外独立开发者专业玩法反馈。",
+    "phases": [
+      {
+        "type": "submission",
+        "start": "2027-04-01",
+        "end": "2027-04-30",
+        "label": "春季正赛月份参考",
+        "deadline": false
+      }
+    ],
+    "value_note": "独立或组队做限时原型，活动后可借社区互评检验核心玩法。",
+    "source_url": "https://ludumdare.com/",
+    "additional_sources": [
+      "https://ludumdare.io/events",
+      "https://ldjam.com/"
+    ],
+    "basis": "2027 尚未公布，社区赛历显示 2025 年 4 月办第 57 届、2026 年 4 月办第 59 届，暂以 4 月占位。",
+    "notes": "MiniLD 是独立小型活动，正赛日期以官网对应届次为准。",
+    "verified_at": "2026-12-06T05:23:39Z",
+    "monitor_urls": [
+      "https://ludumdare.io/events"
+    ]
+  },
+  {
+    "id": "steam-june-2027",
+    "pool": "global_extended",
+    "name": "Steam 新品节 · 2027 年 6 月",
+    "format_tag": "Steam公开Demo冲愿望单",
+    "category": "展会与新品节",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "status": "confirmed",
+    "ai_policy": "declare",
+    "ai_detail": "Steam 允许合规使用 AI 工具，但必须在 Steamworks 商店页后台的 AI 内容调查中如实公开披露预生成或实时生成 AI 的使用范围。",
+    "competes_on": "面向全球 Steam 玩家的免费可玩 Demo 集中曝光周，核心指标不是评奖而是积累真实愿望单、试玩数据与发行商关注。",
+    "restrictions": "需先开通 Steamworks 开发者账号（每款游戏 $100 押金）、提前公开商店页并审核通过可玩 Demo；每款游戏终生只能参加一次 Steam 新品节，且正式版须在闭幕后发售。",
+    "followup": "一周全球 Steam 首页流量入口 + 直播展示，是从「参赛 Demo」走向「正式上架卖钱」的最关键一站。",
+    "phases": [
+      {
+        "type": "registration",
+        "label": "报名截止",
+        "start": "2027-04-26",
+        "end": "2027-04-26",
+        "deadline": true,
+        "start_at": "2027-04-26T14:59:00+08:00",
+        "end_at": "2027-04-26T14:59:00+08:00",
+        "deadline_at": "2027-04-26T14:59:00+08:00",
+        "milestone": true
+      },
+      {
+        "type": "submission",
+        "label": "全部材料送审截止",
+        "start": "2027-05-24",
+        "end": "2027-05-24",
+        "deadline": true,
+        "milestone": true
+      },
+      {
+        "type": "showcase",
+        "label": "公开试玩",
+        "start": "2027-06-15",
+        "end": "2027-06-22",
+        "deadline": false,
+        "start_at": "2027-06-15T01:00:00+08:00",
+        "end_at": "2027-06-22T01:00:00+08:00"
+      }
+    ],
+    "value_note": "用可玩 Demo 接触全球 Steam 玩家积累愿望单；每款游戏终生仅能参加一次。",
+    "source_url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027",
+    "verified_at": "2026-12-06T05:47:08+00:00",
+    "edition": "2027-06",
+    "notes": "所有时刻均已换算为上海时间；Valve 已取消 2027 年 2 月场，6 月是 2027 首场新品节。",
+    "lifecycle": "scheduled",
+    "series": "Steam 新品节"
+  },
+  {
+    "id": "gmtk-2027",
+    "pool": "global_extended",
+    "series": "GMTK Game Jam",
+    "edition": "2027",
+    "name": "GMTK Game Jam · 2027",
+    "format_tag": "96h海外顶流Jam · 禁AI",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "category": "GameJam",
+    "status": "confirmed",
+    "ai_policy": "banned",
+    "ai_detail": "严格禁止为游戏美术、音频及 itch.io 封面使用生成式 AI；如果你的工作流依赖 AI 生图/音效，可开启「隐藏禁 AI」直接过滤。",
+    "competes_on": "全球影响力最大的 96 小时（4 天）限主题 Game Jam，由知名游戏设计频道 Game Maker's Toolkit 主办，极度看重机制设计巧思。",
+    "restrictions": "不限身份、免费、支持单人或组队；必须支持键鼠、Windows 玩家可直接游玩，上传至 itch.io；严格禁生成式 AI 美术/音频/封面。",
+    "followup": "获胜及精选作品会被 Mark Brown 放进百万播放量总结视频，国际曝光极高。",
+    "phases": [
+      {
+        "type": "submission",
+        "label": "96h开发与交稿",
+        "start": "2027-08-12",
+        "end": "2027-08-16",
+        "deadline": true,
+        "start_at": "2027-08-12T01:00:00+08:00",
+        "end_at": "2027-08-16T01:00:00+08:00",
+        "deadline_at": "2027-08-16T01:00:00+08:00"
+      }
+    ],
+    "value_note": "可用 Unity 做免费原型参与全球玩家互评；本届明令禁止游戏美术、音频及封面用生成式 AI。",
+    "source_url": "https://itch.io/jam/gmtk-2027",
+    "source_quote": "Submissions open from 2027-08-11 17:00:00 to 2027-08-15 17:00:00",
+    "notes": "交稿起止已换算为上海时间（8 月 12 日 01:00 至 8 月 16 日 01:00）。",
+    "verified_at": "2026-12-06T05:47:08+00:00"
+  },
+  {
+    "id": "ludum-dare-62",
+    "pool": "global_extended",
+    "series": "Ludum Dare",
+    "edition": "2027",
+    "name": "Ludum Dare · 秋季 2027",
+    "format_tag": "48h/72h海外老牌Jam",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "category": "GameJam",
+    "status": "estimated",
+    "ai_policy": "declare",
+    "ai_detail": "Compo（48h 单人组）要求全手工原创；Jam（72h）须披露外部或 AI 资源。",
+    "competes_on": "秋季 48h/72h 限主题 Game Jam，验证核心玩法机制并收海外开发者互评。",
+    "restrictions": "不限身份、免费；周末进行，与国内 TapTap 聚光灯 10 月档期重合，按精力二选一即可。",
+    "followup": "海外独立开发者社区互评与打分榜单。",
+    "phases": [
+      {
+        "type": "submission",
+        "start": "2027-10-01",
+        "end": "2027-10-31",
+        "label": "秋季正赛月份参考",
+        "deadline": false
+      }
+    ],
+    "value_note": "独立或组队做限时原型，活动后可借社区互评检验核心玩法。",
+    "source_url": "https://ludumdare.com/",
+    "additional_sources": [
+      "https://ludumdare.io/events",
+      "https://ldjam.com/"
+    ],
+    "basis": "2027 尚未公布，社区赛历显示 2025 年 10 月办第 58 届、2026 年 10 月办第 60 届，暂以 10 月占位。",
+    "notes": "MiniLD 是独立小型活动，正赛日期以官网对应届次为准。",
+    "verified_at": "2026-12-06T05:23:39Z",
+    "monitor_urls": [
+      "https://ludumdare.io/events"
+    ]
+  },
+  {
+    "id": "steam-oct-2027",
+    "pool": "global_extended",
+    "name": "Steam 新品节 · 2027 年 10 月",
+    "format_tag": "Steam公开Demo备选场",
+    "category": "展会与新品节",
+    "location": "全球线上",
+    "eligibility": "不限身份",
+    "status": "estimated",
+    "ai_policy": "declare",
+    "ai_detail": "须在 Steamworks 商店后台如实填写 AI 内容披露声明。",
+    "competes_on": "如果 6 月新品节来不及做完高质量 Demo，10 月场是 2027 年第二次也是当年最后一次 Steam 官方新品节曝光窗口。",
+    "restrictions": "需 Steamworks 账号与公开商店页，每款游戏终生仅能参加一次新品节；具体报名与送审截止日待 Valve 公布。",
+    "followup": "Steam 首页流量曝光、直播试玩与全球愿望单积累。",
+    "phases": [
+      {
+        "type": "showcase",
+        "start": "2027-10-01",
+        "end": "2027-10-31",
+        "label": "官方计划月份 · 展期待定",
+        "deadline": false
+      }
+    ],
+    "value_note": "可作为 6 月之后的 Demo 曝光备选，留意当届报名公告。",
+    "source_url": "https://partner.steamgames.com/doc/marketing/upcoming_events",
+    "verified_at": "2026-12-06T05:45:06+00:00",
+    "series": "Steam 新品节",
+    "edition": "2027-10",
+    "basis": "Steamworks 2027 年 6 月文档提及 10 月为下一场计划月份，具体展期与截止日待 Valve 官宣，巡检脚本已自动追踪。",
+    "additional_sources": [
+      "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027"
+    ]
+  },
+  {
+    "id": "weplay-shanghai-2027",
+    "pool": "global_extended",
+    "name": "WePlay 文化展 · 上海独立游戏参展",
+    "format_tag": "上海线下出展试玩",
+    "category": "展会与新品节",
+    "location": "上海线下",
+    "eligibility": "不限身份",
+    "status": "estimated",
+    "ai_policy": "ok",
+    "ai_detail": "通用展商出展无禁 AI 限制，重点看现场试玩版本稳定度。",
+    "competes_on": "非比赛而是上海最大独立游戏线下展：带可玩版本摆展位，连续两天面对面观察真实玩家怎么上手、卡在哪一步。",
+    "restrictions": "独立于 indiePlay 评选：没入围 indiePlay 也可通过官网商务/独立游戏通道付费或申请展位参展；具体 2027 展期与展商招募时间待公布。",
+    "followup": "面对面对接发行商、媒体、主播与玩家社群，拿到最真实的操作反馈。",
+    "phases": [
+      {
+        "type": "showcase",
+        "start": "2027-11-01",
+        "end": "2027-11-30",
+        "label": "上海展期参考（通常11月中下旬）",
+        "deadline": false
+      }
+    ],
+    "value_note": "带试玩版到上海展位，当面观察玩家如何理解操作和玩法；indiePlay 入围则可免费获展位。",
+    "source_url": "https://weplayexpo.com/",
+    "verified_at": "2026-12-06T05:45:06+00:00",
+    "basis": "2027 尚未公布，参考 2026 上海展期为 11 月 21–22 日（上海国家会展中心），暂以 11 月占位。",
+    "notes": "如果计划冲击 indiePlay，入围即可免费获 WePlay 展位，无需另买。",
+    "additional_sources": [
+      "https://www.weplaymore.com/",
+      "https://weplayexpo.com/contact/"
+    ],
+    "monitor_urls": [
+      "https://weplayexpo.com/contact/",
+      "https://www.weplaymore.com/"
+    ]
+  },
+  {
     "id": "cusga-2026",
+    "pool": "archive",
     "series": "cusga",
     "edition": "2026",
     "name": "CUSGA 中国大学生游戏开发创作大赛 · 2026",
     "location": "上海线下",
     "eligibility": "限在校生",
-    "value_note": "学生团队可用可玩作品参赛，决赛能向评委现场答辩并展示作品。",
+    "value_note": "2026 届归档记录，供往年推理核验。",
     "source_url": "https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924",
     "category": "大赛",
     "status": "confirmed",
@@ -58,64 +735,20 @@
       }
     ],
     "verified_at": "2026-12-06T05:29:55Z",
-    "notes": "主办方 UGDAP 公告的决赛日。此行保留已核实日期；不以决赛日推算学生报名截止日。",
+    "notes": "已结束归档。",
     "monitor_urls": [
       "https://www.ugdap.com/"
-    ],
-    "additional_sources": [
-      "https://www.ciga.me/",
-      "https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924",
-      "https://www.taptap.cn/moment/836529449934523724?group_id=2999"
-    ]
-  },
-  {
-    "id": "indieplay-2027",
-    "series": "indieplay",
-    "edition": "2027",
-    "name": "indiePlay 中国独立游戏大赛 · 2027",
-    "location": "国内线上",
-    "eligibility": "不限身份",
-    "value_note": "可玩 Demo 能同时争取评委反馈和上海 WePlay 入围区试玩，另设学生作品奖。",
-    "source_url": "https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q",
-    "category": "大赛",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "registration",
-        "start": "2027-05-01",
-        "end": "2027-07-31",
-        "label": "参赛作品征集月份",
-        "deadline": false
-      },
-      {
-        "type": "showcase",
-        "start": "2027-11-01",
-        "end": "2027-11-30",
-        "label": "入围现场展示月份",
-        "deadline": false
-      }
-    ],
-    "verified_at": "2026-12-06T05:29:55Z",
-    "basis": "2026 届于 5 月发布征集，7 月 17 日截件，入围作品随上海 WePlay 于 11 月展出。",
-    "notes": "线上提交，入围后现场展示。本届具体资格、平台、奖项与时间等候公告。",
-    "window_unit": "month",
-    "monitor_urls": [
-      "https://www.weplaymore.com/",
-      "https://www.ciga.me/indieplay"
-    ],
-    "additional_sources": [
-      "https://gmhub.com/special/indieplay2026",
-      "https://www.ciga.me/indieplay"
     ]
   },
   {
     "id": "indieplay-2026",
+    "pool": "archive",
     "series": "indieplay",
     "edition": "2026",
     "name": "indiePlay 中国独立游戏大赛 · 2026",
     "location": "国内线上",
     "eligibility": "不限身份",
-    "value_note": "可玩 Demo 能同时争取评委反馈和上海 WePlay 入围区试玩，另设学生作品奖。",
+    "value_note": "2026 届归档记录，供往年推理核验。",
     "source_url": "https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q",
     "category": "大赛",
     "status": "confirmed",
@@ -139,65 +772,22 @@
         "deadline": false
       }
     ],
-    "verified_at": "2026-12-06T05:45:06+00:00",
-    "notes": "征集截止为 7 月 17 日 24:00；官网未就此处核验的报名开始日提供精确日，故仅绘制截止节点。",
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "notes": "已结束归档。",
     "monitor_urls": [
       "https://www.weplaymore.com/",
       "https://www.ciga.me/indieplay"
-    ],
-    "additional_sources": [
-      "https://gmhub.com/special/indieplay2026",
-      "https://www.ciga.me/indieplay"
-    ]
-  },
-  {
-    "id": "taptap-spotlight-2027",
-    "series": "taptap-spotlight",
-    "edition": "2027",
-    "name": "TapTap 聚光灯 21 天游戏创作挑战 · 2027",
-    "location": "国内线上",
-    "eligibility": "不限身份",
-    "value_note": "三周完成可玩原型，2026 届设百万级总奖池，并提供面向 TapTap 玩家的展示机会。",
-    "source_url": "https://www.taptap.cn/moment/842437352541388887",
-    "category": "大赛",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "registration",
-        "start": "2027-09-01",
-        "end": "2027-09-30",
-        "label": "报名月份参考",
-        "deadline": false
-      },
-      {
-        "type": "submission",
-        "start": "2027-10-01",
-        "end": "2027-10-31",
-        "label": "限时创作月份",
-        "deadline": false
-      }
-    ],
-    "verified_at": "2026-12-06T05:29:55Z",
-    "basis": "2025、2026 两届都在 9 月招募、10 月开发。2027 新一届尚未核实到具体排期。",
-    "notes": "参赛身份沿用往届开放条件供筛选。",
-    "window_unit": "month",
-    "monitor_urls": [
-      "https://www.taptap.cn/app/710826/topic?type=official"
-    ],
-    "additional_sources": [
-      "https://www.taptap.cn/moment/843821543216645719",
-      "https://www.taptap.cn/app/710826/topic?type=official",
-      "https://www.taptap.cn/moment/713068868611869667"
     ]
   },
   {
     "id": "taptap-spotlight-2026",
+    "pool": "archive",
     "series": "taptap-spotlight",
     "edition": "2026",
     "name": "TapTap 聚光灯 21 天游戏创作挑战 · 2026",
     "location": "国内线上",
     "eligibility": "不限身份",
-    "value_note": "三周完成可玩原型，2026 届设百万级总奖池，并提供面向 TapTap 玩家的展示机会。",
+    "value_note": "2026 届投稿已于 10 月截止，仅剩 2027 年 1 月往届颁奖。",
     "source_url": "https://www.taptap.cn/moment/842437352541388887",
     "category": "大赛",
     "status": "confirmed",
@@ -221,65 +811,27 @@
         "type": "showcase",
         "start": "2027-01-01",
         "end": "2027-01-31",
-        "label": "颁奖月份 · 确切日期待定",
+        "label": "2026届颁奖月",
         "deadline": false,
         "status": "estimated",
         "precision": "month"
       }
     ],
     "verified_at": "2026-12-06T05:29:55Z",
-    "notes": "本届颁奖公布到 2027 年 1 月，灰色整月范围用来提示留意公告；具体日期待定。",
+    "notes": "2026 届投稿已截止，归档保留。",
     "monitor_urls": [
       "https://www.taptap.cn/app/710826/topic?type=official"
-    ],
-    "additional_sources": [
-      "https://www.taptap.cn/moment/843821543216645719",
-      "https://www.taptap.cn/app/710826/topic?type=official"
-    ]
-  },
-  {
-    "id": "gwb-2027",
-    "series": "gwb",
-    "edition": "2027",
-    "name": "腾讯 GWB 独立游戏大奖赛 · 2027",
-    "location": "全球线上",
-    "eligibility": "不限身份",
-    "value_note": "全球独立团队可免费投递可玩版本，入围可争取奖金和线上试玩展示。",
-    "source_url": "https://gameinstitute.tencent.com/awards2026",
-    "category": "大赛",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "submission",
-        "start": "2027-04-01",
-        "end": "2027-08-31",
-        "label": "全球作品征集月份",
-        "deadline": false
-      },
-      {
-        "type": "showcase",
-        "start": "2027-09-01",
-        "end": "2027-11-30",
-        "label": "评审月份参考",
-        "deadline": false
-      }
-    ],
-    "verified_at": "2026-12-06T05:29:55Z",
-    "basis": "2026 全球站从 4 月 18 日起征稿，延期后 8 月 15 日截稿，评审延续至 11 月。",
-    "notes": "2026 赛规要求申报使用 AI 的美术、音乐、功能或代码；请核对新一届对应条款。",
-    "window_unit": "month",
-    "additional_sources": [
-      "https://gameinstitute.tencent.com/awards2026/rule"
     ]
   },
   {
     "id": "gwb-2026",
+    "pool": "archive",
     "series": "gwb",
     "edition": "2026",
     "name": "腾讯 GWB 独立游戏大奖赛 · 2026",
     "location": "全球线上",
     "eligibility": "不限身份",
-    "value_note": "全球独立团队可免费投递可玩版本，入围可争取奖金和线上试玩展示。",
+    "value_note": "2026 届归档记录，供往年推理核验。",
     "source_url": "https://gameinstitute.tencent.com/awards2026",
     "category": "大赛",
     "status": "confirmed",
@@ -313,98 +865,18 @@
         "deadline": false
       }
     ],
-    "verified_at": "2026-12-06T05:45:06+00:00",
-    "notes": "此为腾讯 GWB 国际站赛程。参赛须持有素材权利，提交可玩版本，说明 AI 的使用情况。",
-    "additional_sources": [
-      "https://gameinstitute.tencent.com/awards2026/rule"
-    ]
-  },
-  {
-    "id": "gbits-2027",
-    "series": "gbits",
-    "edition": "2027",
-    "name": "吉比特未来游戏制作人大赛 · 2027",
-    "location": "国内线上",
-    "eligibility": "限在校生",
-    "value_note": "高校团队可以用 Demo 对接制作人导师，入围后有机会参加线下开发与评审。",
-    "source_url": "https://gameproducer.g-bits.com/pc/index.html",
-    "category": "大赛",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "registration",
-        "start": "2027-03-01",
-        "end": "2027-04-30",
-        "label": "留意高校招募",
-        "deadline": false
-      }
-    ],
-    "verified_at": "2026-12-06T05:29:55Z",
-    "basis": "2025 年第七届 3 月 3 日启动，受邀参赛嘉宾机核当天发布招生消息。吉比特第三届主办方公告的启动日为 2021 年 4 月 2 日。按两届启动月份留意 3–4 月招募。",
-    "notes": "官网标为面向全球高校生，线上提交初赛，过去曾在线下组织决赛。毕业资格以新届具体规则为准。",
-    "window_unit": "month",
-    "additional_sources": [
-      "https://www.g-bits.com/zh/news/616.html",
-      "https://www.gcores.com/articles/195548"
-    ],
-    "monitor_urls": [
-      "https://www.g-bits.com/zh/news/616.html"
-    ]
-  },
-  {
-    "id": "booom-2027",
-    "series": "booom",
-    "edition": "2027",
-    "name": "机核 BOOOM 暴造 · 春季 BOOOMJam · 2027",
-    "location": "国内线上",
-    "eligibility": "不限身份",
-    "value_note": "线上招募队友、限时做出游戏，再用机核试玩评选收集真实反馈。",
-    "source_url": "https://www.gcores.com/articles/212429",
-    "category": "大赛",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "registration",
-        "start": "2027-04-01",
-        "end": "2027-04-30",
-        "label": "春季组队月份",
-        "deadline": false
-      },
-      {
-        "type": "submission",
-        "start": "2027-04-01",
-        "end": "2027-05-31",
-        "label": "春季开发月份",
-        "deadline": false
-      },
-      {
-        "type": "showcase",
-        "start": "2027-05-01",
-        "end": "2027-05-31",
-        "label": "线上试玩月份",
-        "deadline": false
-      }
-    ],
-    "verified_at": "2026-12-06T05:29:55Z",
-    "basis": "2026 春季 4 月开放组队，4 月 24 日至 5 月 16 日开发，随后在 5 月线上试玩。",
-    "notes": "只投影春季 BOOOMJam，其他 BOOOM 征集的赛程另算。",
-    "window_unit": "month",
-    "monitor_urls": [
-      "https://www.gcores.com/booom/game_jam"
-    ],
-    "additional_sources": [
-      "https://site.gcores.com/booom2026/",
-      "https://www.gcores.com/topics/522"
-    ]
+    "verified_at": "2026-12-06T16:53:22+00:00",
+    "notes": "已结束归档。"
   },
   {
     "id": "booom-2026",
+    "pool": "archive",
     "series": "booom",
     "edition": "2026",
     "name": "机核 BOOOM 暴造 · 春季 BOOOMJam · 2026",
     "location": "国内线上",
     "eligibility": "不限身份",
-    "value_note": "线上招募队友、限时做出游戏，再用机核试玩评选收集真实反馈。",
+    "value_note": "2026 届归档记录，供往年推理核验。",
     "source_url": "https://www.gcores.com/articles/212429",
     "category": "大赛",
     "status": "confirmed",
@@ -432,322 +904,27 @@
       }
     ],
     "verified_at": "2026-12-06T05:29:55Z",
-    "notes": "交稿截止为 5 月 16 日 24:00。报名请按团队提交，主办方设有找搭档专区。",
-    "monitor_urls": [
-      "https://www.gcores.com/booom/game_jam"
-    ],
-    "additional_sources": [
-      "https://site.gcores.com/booom2026/",
-      "https://www.gcores.com/topics/522"
-    ]
-  },
-  {
-    "id": "ciga-shanghai-2027",
-    "series": "CiGA Game Jam",
-    "edition": "2027",
-    "name": "CiGA Game Jam · 上海站 · 2027",
-    "location": "上海线下",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "submission",
-        "start": "2027-07-01",
-        "end": "2027-07-31",
-        "label": "上海站开发月参考",
-        "deadline": false
-      }
-    ],
-    "value_note": "上海现场适合找程序、美术搭档，用一个周末磨合团队并做出试玩原型。",
-    "source_url": "https://www.ciga.me/",
-    "basis": "2026 届主办方列明 7 月 3–5 日；上海静安站由静安区政府确认在 7 月 3 日开场。以整个 7 月作观察窗口，2027 场地及日程待公布。",
-    "source_quote": "2026年7月3-7月5日",
-    "additional_sources": [
-      "https://www.shanghai.gov.cn/nw15343/20260706/94fa6867427248bf9afa2df06989ca45.html",
-      "https://www.gmhub.com/jams/cgj2026"
-    ],
-    "notes": "往届正式报名后还需申请具体线下站点，留意场地名额。",
-    "category": "GameJam",
-    "eligibility": "不限身份",
-    "verified_at": "2026-12-06T05:23:39Z",
-    "monitor_urls": [
-      "https://www.gmhub.com/jams/cgj2026"
-    ]
-  },
-  {
-    "id": "ggj-shanghai-2027",
-    "series": "Global Game Jam",
-    "edition": "2027",
-    "name": "Global Game Jam · 上海站 · 2027",
-    "location": "上海线下",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "submission",
-        "start": "2027-01-25",
-        "end": "2027-01-31",
-        "label": "上海场待定 · 全球活动周内观察",
-        "deadline": false
-      }
-    ],
-    "value_note": "上海站适合现场组队，在短时间内和本地开发者共同完成第一个原型。",
-    "source_url": "https://globalgamejam.org/map/2027",
-    "basis": "2026 上海嘉定站为 1 月 30 日至 2 月 1 日，当届站点要求 18 岁以上；2027 全球活动周为 1 月 25–31 日。该区间仅供查找上海场，本次未核到上海场地点、准入规则或起止时间。",
-    "additional_sources": [
-      "https://globalgamejam.org/",
-      "https://globalgamejam.org/jam-sites/2026/ggj-china-2026-ciga-shanghai-jiading"
-    ],
-    "notes": "请在 2027 年官方地图按上海或 Shanghai 查站点。",
-    "category": "GameJam",
-    "eligibility": "不限身份",
-    "verified_at": "2026-12-06T05:23:39Z"
-  },
-  {
-    "id": "ggj-global-2027",
-    "series": "Global Game Jam",
-    "edition": "2027",
-    "name": "Global Game Jam · 全球活动周 · 2027",
-    "location": "全球线上",
-    "status": "confirmed",
-    "phases": [
-      {
-        "type": "registration",
-        "start": "2026-12-01",
-        "end": "2026-12-01",
-        "label": "全球参与者报名开放",
-        "deadline": false,
-        "milestone": true
-      },
-      {
-        "type": "submission",
-        "start": "2027-01-25",
-        "end": "2027-01-31",
-        "label": "全球活动周 · 各站自行排期",
-        "deadline": false
-      }
-    ],
-    "value_note": "可在官方地图选择开放的线上站点，按所在站点的时段开发；线下上海站另行跟踪。",
-    "source_url": "https://globalgamejam.org/",
-    "source_quote": "25 - 31 January 2027",
-    "additional_sources": [
-      "https://globalgamejam.org/news/global-game-jam-2027-jammer-registration-now-open",
-      "https://globalgamejam.org/map/2027"
-    ],
-    "notes": "全球活动周包含线上和线下站点。报名开放日仅作节点，各站独立规定年龄、报名截止和交稿时间。",
-    "category": "GameJam",
-    "eligibility": "不限身份",
-    "verified_at": "2026-12-06T05:23:39Z"
-  },
-  {
-    "id": "gmtk-2027",
-    "series": "GMTK Game Jam",
-    "edition": "2027",
-    "name": "GMTK Game Jam · 2027",
-    "location": "全球线上",
-    "status": "confirmed",
-    "phases": [
-      {
-        "type": "submission",
-        "label": "开发与交稿",
-        "start": "2027-08-12",
-        "end": "2027-08-16",
-        "deadline": true,
-        "start_at": "2027-08-12T01:00:00+08:00",
-        "end_at": "2027-08-16T01:00:00+08:00",
-        "deadline_at": "2027-08-16T01:00:00+08:00"
-      }
-    ],
-    "value_note": "可用 Unity 做免费原型参与玩家互评；本届禁止为游戏美术、音频及 itch.io 封面使用生成式 AI。",
-    "source_url": "https://itch.io/jam/gmtk-2027",
-    "source_quote": "Submissions open from 2027-08-11 17:00:00 to 2027-08-15 17:00:00",
-    "notes": "交稿窗口使用上海时间。参赛游戏须支持键鼠，Windows 玩家可玩，上传至 itch.io。",
-    "category": "GameJam",
-    "eligibility": "不限身份",
-    "verified_at": "2026-12-06T05:47:08+00:00"
-  },
-  {
-    "id": "ludum-dare-61",
-    "series": "Ludum Dare",
-    "edition": "2027",
-    "name": "Ludum Dare · 春季 2027",
-    "location": "全球线上",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "submission",
-        "start": "2027-04-01",
-        "end": "2027-04-30",
-        "label": "主赛开发月参考",
-        "deadline": false
-      }
-    ],
-    "value_note": "独立或组队做限时原型，活动后可借社区互评检验核心玩法。",
-    "source_url": "https://ludumdare.com/",
-    "additional_sources": [
-      "https://ludumdare.io/events",
-      "https://ldjam.com/"
-    ],
-    "basis": "社区赛历列出 2025 年 4 月的第 57 届和 2026 年 4 月的第 59 届。用整个 4 月作观察窗口，正式日程待核。",
-    "notes": "MiniLD 是独立的小型活动，正赛日期须查看对应编号。",
-    "category": "GameJam",
-    "eligibility": "不限身份",
-    "verified_at": "2026-12-06T05:23:39Z",
-    "monitor_urls": [
-      "https://ludumdare.io/events"
-    ]
-  },
-  {
-    "id": "ludum-dare-62",
-    "series": "Ludum Dare",
-    "edition": "2027",
-    "name": "Ludum Dare · 秋季 2027",
-    "location": "全球线上",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "submission",
-        "start": "2027-10-01",
-        "end": "2027-10-31",
-        "label": "主赛开发月参考",
-        "deadline": false
-      }
-    ],
-    "value_note": "独立或组队做限时原型，活动后可借社区互评检验核心玩法。",
-    "source_url": "https://ludumdare.com/",
-    "additional_sources": [
-      "https://ludumdare.io/events",
-      "https://ldjam.com/"
-    ],
-    "basis": "社区赛历列出 2025 年 10 月的第 58 届和 2026 年 10 月的第 60 届。用整个 10 月作观察窗口，正式日程待核。",
-    "notes": "MiniLD 是独立的小型活动，正赛日期须查看对应编号。",
-    "category": "GameJam",
-    "eligibility": "不限身份",
-    "verified_at": "2026-12-06T05:23:39Z",
-    "monitor_urls": [
-      "https://ludumdare.io/events"
-    ]
-  },
-  {
-    "id": "steam-june-2027",
-    "name": "Steam 新品节 · 2027 年 6 月",
-    "category": "展会与新品节",
-    "location": "全球线上",
-    "eligibility": "不限身份",
-    "status": "confirmed",
-    "phases": [
-      {
-        "type": "registration",
-        "label": "报名截止",
-        "start": "2027-04-26",
-        "end": "2027-04-26",
-        "deadline": true,
-        "start_at": "2027-04-26T14:59:00+08:00",
-        "end_at": "2027-04-26T14:59:00+08:00",
-        "deadline_at": "2027-04-26T14:59:00+08:00",
-        "milestone": true
-      },
-      {
-        "type": "submission",
-        "label": "全部材料送审截止（官方列示日，时刻未公布）",
-        "start": "2027-05-24",
-        "end": "2027-05-24",
-        "deadline": true,
-        "milestone": true
-      },
-      {
-        "type": "showcase",
-        "label": "公开试玩",
-        "start": "2027-06-15",
-        "end": "2027-06-22",
-        "deadline": false,
-        "start_at": "2027-06-15T01:00:00+08:00",
-        "end_at": "2027-06-22T01:00:00+08:00"
-      }
-    ],
-    "value_note": "用可玩的 Demo 接触 Steam 玩家，收集反馈与愿望单。每款游戏只可参加一次新品节。",
-    "source_url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027",
-    "verified_at": "2026-12-06T05:47:08+00:00",
-    "edition": "2027-06",
-    "notes": "需有正常的 Steamworks 开发者账户、已公开商店页、开幕时可玩的 Demo，正式版须在闭幕后发布。时刻均已换算上海时间；只有日期的送审节点沿用官方列示日。",
-    "lifecycle": "scheduled",
-    "series": "Steam 新品节"
+    "notes": "已结束归档。"
   },
   {
     "id": "steam-february-2027",
-    "name": "Steam 新品节 · 2027 年 2 月",
+    "pool": "archive",
+    "name": "Steam 新品节 · 2027 年 2 月（已取消）",
     "category": "展会与新品节",
     "location": "全球线上",
     "eligibility": "不限身份",
     "status": "confirmed",
     "phases": [],
-    "value_note": "Valve 已取消本届；准备 Demo 时请查看后续场次。",
+    "value_note": "Valve 已取消本届；准备 Demo 请直接看 2027 年 6 月场。",
     "source_url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027",
     "verified_at": "2026-12-06T05:47:08+00:00",
     "edition": "2027-02",
     "lifecycle": "cancelled",
-    "additional_sources": [
-      "https://partner.steamgames.com/doc/marketing/upcoming_events",
-      "https://store.steampowered.com/news/group/4145017/view/696530069632320391"
-    ],
     "series": "Steam 新品节"
   },
   {
-    "id": "steam-oct-2027",
-    "name": "Steam 新品节 · 2027 年 10 月计划场",
-    "category": "展会与新品节",
-    "location": "全球线上",
-    "eligibility": "不限身份",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "showcase",
-        "start": "2027-10-01",
-        "end": "2027-10-31",
-        "label": "官方计划月份 · 展期待定",
-        "deadline": false
-      }
-    ],
-    "value_note": "可作为六月之后的 Demo 曝光备选，留意当届报名公告。",
-    "source_url": "https://partner.steamgames.com/doc/marketing/upcoming_events",
-    "verified_at": "2026-12-06T05:45:06+00:00",
-    "series": "Steam 新品节",
-    "edition": "2027-10",
-    "basis": "六月版 Steamworks 文档提到十月为下一场的计划月份，目前未核到十月具体展期和截止日。灰条覆盖整月。",
-    "additional_sources": [
-      "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027"
-    ]
-  },
-  {
-    "id": "weplay-shanghai-2027",
-    "name": "WePlay 文化展 · 上海独立游戏招募 2027",
-    "category": "展会与新品节",
-    "location": "上海线下",
-    "eligibility": "不限身份",
-    "status": "estimated",
-    "phases": [
-      {
-        "type": "showcase",
-        "start": "2027-11-01",
-        "end": "2027-11-30",
-        "label": "关注上海展期",
-        "deadline": false
-      }
-    ],
-    "value_note": "带试玩版到上海展位，可以当面观察玩家怎样理解操作和玩法。",
-    "source_url": "https://weplayexpo.com/",
-    "verified_at": "2026-12-06T05:45:06+00:00",
-    "basis": "2026 上海展期是 11 月 21–22 日，2027 上海展期及通用展商报名截止均待核。灰条仅标展出参考月份。",
-    "notes": "通过参展联系入口问询独立游戏展位。indiePlay 竞赛有独立的报名通道；2027 日本展有单独的招募安排。",
-    "additional_sources": [
-      "https://www.weplaymore.com/",
-      "https://weplayexpo.com/contact/"
-    ],
-    "monitor_urls": [
-      "https://weplayexpo.com/contact/",
-      "https://www.weplaymore.com/"
-    ]
-  },
-  {
     "id": "weplay-shanghai-2026",
+    "pool": "archive",
     "name": "WePlay 文化展 · 上海 2026",
     "category": "展会与新品节",
     "location": "上海线下",
@@ -762,76 +939,26 @@
         "deadline": false
       }
     ],
-    "value_note": "上海线下集中试玩与交流；本条记录本届已公布的展出日。",
+    "value_note": "2026 届归档记录。",
     "source_url": "https://www.weplaymore.com/",
     "verified_at": "2026-12-06T05:45:06+00:00"
   },
   {
     "id": "indienova-calendar",
+    "pool": "archive",
     "name": "indienova 活动日历",
     "category": "展会与新品节",
     "location": "国内线上",
     "eligibility": "不限身份",
     "status": "estimated",
     "phases": [],
-    "value_note": "从活动日历发现 Jam 和展会，查看更新记录里的候选链接，再按主办方公告确认是否参赛。",
+    "value_note": "后台信息源：巡检时读取官方日历与资讯 RSS 发现新赛事。",
     "source_url": "https://indienova.com/events",
     "verified_at": "2026-12-06T05:45:06+00:00",
     "kind": "directory",
-    "notes": "此项是全年活动信息源。官网日历逐项给出日期，没有统一的报名截止。刷新时读取官方日历数据及资讯 RSS。",
+    "notes": "全年信息源目录，不直接占甘特图行。",
     "monitor_urls": [
       "https://indienova.com/feed/"
-    ],
-    "additional_sources": [
-      "https://indienova.com/feed/"
     ]
-  },
-  {
-    "id": "itch-ai-browser-6",
-    "name": "AI Browser Game Jam 6",
-    "category": "GameJam",
-    "location": "全球线上",
-    "eligibility": "不限身份",
-    "status": "confirmed",
-    "phases": [
-      {
-        "type": "submission",
-        "label": "开发与交稿",
-        "start": "2026-12-19",
-        "end": "2027-01-04",
-        "deadline": true,
-        "start_at": "2026-12-19T12:00:00+08:00",
-        "end_at": "2027-01-04T12:00:00+08:00",
-        "deadline_at": "2027-01-04T12:00:00+08:00"
-      }
-    ],
-    "value_note": "适合实测 Unity Web 与 AI 工作流；要求作品免费、浏览器直接可玩，且大部分内容由 AI 辅助生成。",
-    "source_url": "https://itch.io/jam/ai-jam-6",
-    "verified_at": "2026-12-06T05:47:08+00:00",
-    "edition": "2026"
-  },
-  {
-    "id": "itch-cozy-winter-2026",
-    "name": "Cozy Winter Jam 2026",
-    "category": "GameJam",
-    "location": "全球线上",
-    "eligibility": "不限身份",
-    "status": "confirmed",
-    "phases": [
-      {
-        "type": "submission",
-        "label": "开发与交稿",
-        "start": "2026-12-18",
-        "end": "2026-12-21",
-        "deadline": true,
-        "start_at": "2026-12-18T05:00:00+08:00",
-        "end_at": "2026-12-21T05:00:00+08:00",
-        "deadline_at": "2026-12-21T05:00:00+08:00"
-      }
-    ],
-    "value_note": "三天做冬日主题小品，允许任意引擎；本届禁止生成式 AI 代码、美术以及作品页面素材。",
-    "source_url": "https://itch.io/jam/cozy-winter-jam-2026",
-    "verified_at": "2026-12-06T05:47:08+00:00",
-    "edition": "2026"
   }
 ]

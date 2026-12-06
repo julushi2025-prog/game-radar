@@ -1,10 +1,16 @@
-name: 每日自动刷新赛事雷达
+name: 变频自动巡检赛事雷达
 
 on:
   schedule:
-    # 每天北京时间 08:30 自动抓取官网更新
+    # 每天北京时间 08:30 唤醒一次，由脚本按距离自动变频：
+    # 距近期节点 <= 45 天的赛事每 2 天扫一次；> 45 天的每周扫一次
     - cron: '30 0 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: '忽略冷却周期，强制全量扫描'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -21,8 +27,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 联网核验最新赛事并重建网页
-        run: python -X utf8 update_events.py --budget 50
+      - name: 按距离变频核验最新赛事并重建网页
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python -X utf8 update_events.py --force --budget 60
+          else
+            python -X utf8 update_events.py --budget 55
+          fi
 
       - name: 如有变动则自动提交发布
         run: |
@@ -30,8 +41,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add events_data.json index.html 赛事雷达看板.html
           if ! git diff --cached --quiet; then
-            git commit -m "chore: 自动刷新赛事雷达 $(date -u +'%Y-%m-%d')"
+            git commit -m "chore: 变频巡检更新赛事雷达 $(date -u +'%Y-%m-%d')"
             git push
           else
-            echo "今日赛程无新变化，跳过提交。"
+            echo "今日按频巡检无新变化，跳过提交。"
           fi

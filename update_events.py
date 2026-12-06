@@ -1,8 +1,9 @@
 """本地赛事雷达 · Python 3.9+，仅使用标准库。
 
-python update_events.py                 联网核验，更新 JSON 及看板
+python update_events.py                 按距离变频巡检（45天内每2天、45天外每周），更新 JSON 及看板
+python update_events.py --force         无视冷却周期，强制全量联网复核
 python update_events.py --embed-only    手动编辑 JSON 后离线重新生成看板
-日志、候选链接和上次抓取摘要保存在看板的「联网更新记录」中。
+日志、候选链接、变更提醒和巡检时间戳保存在看板的 update-log 数据块中。
 """
 import argparse
 import calendar
@@ -32,6 +33,12 @@ ITCH = "https://itch.io/jams/upcoming"
 STEAM = "https://partner.steamgames.com/doc/marketing/upcoming_events"
 SH = timezone(timedelta(hours=8))
 STAGE = {"registration", "submission", "showcase"}
+POOLS = {"domestic_core", "global_extended", "archive"}
+AI_POLICIES = {"ok", "declare", "ai_focus", "banned", "unknown"}
+NEAR_WINDOW_DAYS = 45
+NEAR_CADENCE_DAYS = 2
+FAR_CADENCE_DAYS = 7
+ARCHIVE_CADENCE_DAYS = 30
 UTC_STAMP = r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d"
 MONTH = "(?:" + "|".join(calendar.month_name[1:]) + ")"
 MONTHS = {name: n for n, name in enumerate(calendar.month_name) if n}
@@ -77,6 +84,10 @@ def validate(records):
                                  ("status", {"confirmed", "estimated"})):
                 if row[key] not in allowed:
                     raise ValueError(key + " 枚举错误")
+            if "pool" in row and row["pool"] not in POOLS:
+                raise ValueError("pool 枚举错误")
+            if "ai_policy" in row and row["ai_policy"] not in AI_POLICIES:
+                raise ValueError("ai_policy 枚举错误")
             if not isinstance(row["phases"], list):
                 raise ValueError("phases 必须是数组")
             for p in row["phases"]:
@@ -89,6 +100,37 @@ def validate(records):
                     raise ValueError("截止时刻与上海截止日期不符")
         except (ValueError, KeyError, TypeError) as exc:
             raise ValueError(f"{name}：{exc}") from exc
+
+
+def event_cadence_days(row, today):
+    """距离近期节点 <= 45 天每 2 天巡检一次；超过 45 天每周巡检一次；归档项每 30 天检查。"""
+    if row.get("kind") == "directory":
+        return NEAR_CADENCE_DAYS
+    if row.get("pool") == "archive" or row.get("lifecycle") == "cancelled":
+        return ARCHIVE_CADENCE_DAYS
+    future_starts = []
+    for p in row.get("phases", []):
+        end = date.fromisoformat(p["end"])
+        if end >= today:
+            start = date.fromisoformat(p["start"])
+            future_starts.append(max(0, (start - today).days))
+    if not future_starts:
+        return ARCHIVE_CADENCE_DAYS
+    return NEAR_CADENCE_DAYS if min(future_starts) <= NEAR_WINDOW_DAYS else FAR_CADENCE_DAYS
+
+
+def is_due(url, cadence_days, url_checked_at, now_utc, force):
+    if force:
+        return True
+    prev_ts = url_checked_at.get(url)
+    if not prev_ts:
+        return True
+    try:
+        elapsed = (now_utc - instant(prev_ts)).total_seconds()
+    except (ValueError, TypeError):
+        return True
+    # 留出 1 小时定时漂移余量，避免每日 08:30 cron 因延迟几分钟漏检
+    return elapsed >= (cadence_days * 86400 - 3600)
 
 
 class Page(HTMLParser):
@@ -136,7 +178,6 @@ class Page(HTMLParser):
 
 
 def calendar_items(raw, today):
-    # The public JS feed is data, never execute it. Parse only its known schema.
     if not re.search(r"\bvar\s+events\s*=\s*\{", raw):
         raise ValueError("indienova 日历数据格式变化")
     blocks = re.findall(r"'(\d\d-\d\d-\d{4})'\s*:\s*\[(.*?)\]\s*[,}]", raw, re.S)
@@ -215,8 +256,8 @@ def fetch(url, timeout):
 
 
 def fetch_batch(urls, limit, timeout):
-    # Daemon workers have no file-writing responsibilities. DNS/slow-drip responses
-    # cannot delay startup beyond the total wall-clock budget.
+    if not urls:
+        return {}
     pending, results = Queue(), Queue()
     for url in urls:
         pending.put(url)
@@ -294,7 +335,6 @@ def steam_details(page, year):
         hour = int(h) % 12 + (12 if ap.upper() == "PM" else 0)
         return datetime(year, MONTHS[month.title()], int(d), hour, int(m), tzinfo=tz).astimezone(SH)
 
-    # A winter edition may have deadlines the previous calendar year.
     first, last = local(match.groups()[:6]), local(match.groups()[6:])
     if last <= first:
         raise ValueError("展期跨年或顺序异常，请核对")
@@ -305,7 +345,7 @@ def steam_details(page, year):
     if review_date > first.date():
         review_date = review_date.replace(year=year - 1)
     return [dated_stage("registration", "报名截止", cutoff, cutoff, True),
-            dated_stage("submission", "全部材料送审截止（官方列示日，时刻未公布）", review_date, review_date, True),
+            dated_stage("submission", "全部材料送审截止", review_date, review_date, True),
             dated_stage("showcase", "公开试玩", first, last)], "scheduled"
 
 
@@ -361,18 +401,19 @@ def update_lock():
             os.close(fd)
 
 
-def gwb_sources(records):
-    """年度路径只用于发现；URL 本身不足以核验当届日期。"""
-    return {
-        "https://gameinstitute.tencent.com/awards" + str(row["edition"]):
-        "腾讯 GWB · " + str(row["edition"]) + " 年官方赛程"
-        for row in records
-        if row.get("series") == "gwb" and re.fullmatch(r"20\d\d", str(row.get("edition", "")))
-    }
+def gwb_sources(records, today):
+    out = {}
+    cadence = {}
+    for row in records:
+        if row.get("series") == "gwb" and re.fullmatch(r"20\d\d", str(row.get("edition", ""))):
+            url = "https://gameinstitute.tencent.com/awards" + str(row["edition"])
+            out[url] = "腾讯 GWB · " + str(row["edition"]) + " 年官方赛程"
+            c = event_cadence_days(row, today)
+            cadence[url] = min(cadence.get(url, c), c)
+    return out, cadence
 
 
 def gwb_updates(records, page, stamp):
-    """返回 {赛事 id: 新记录}；错误抛 ValueError，所有输入保留原样。"""
     parsed = urlsplit(page.url)
     route = re.fullmatch(r"/awards(20\d\d)/?", parsed.path)
     if parsed.scheme != "https" or parsed.hostname != "gameinstitute.tencent.com" or not route:
@@ -386,8 +427,6 @@ def gwb_updates(records, page, stamp):
     if re.search(r"cancel(?:led|ed|lation)|postponed|provisional|tentative|to be (?:announced|confirmed)", page.body[:table.end()], re.I):
         raise ValueError("腾讯 GWB 公告出现取消、暂定或改期说明，请复核")
 
-    # Require the four explicit date ranges from a single timetable in order.
-    # A new or missing stage must be reviewed before changing the cache.
     months = {name.lower(): n for n, name in enumerate(calendar.month_name) if n}
     token = r"(" + "|".join(months) + r")\s+(\d{1,2})"
     interval = token + r"\s*[-–—]\s*" + token
@@ -413,7 +452,6 @@ def gwb_updates(records, page, stamp):
         phases.append({"type": kind, "label": label, "start": start.isoformat(),
                        "end": end.isoformat(), "deadline": kind == "submission"})
         last_end = end
-    # Check a separately announced extended deadline against the timetable.
     intro = page.body[:table.start()]
     if re.search(r"\b(?:extend(?:ed)?|extension)\b", intro, re.I):
         extension = re.search(r"\bsubmission deadline\b[^.!?]{0,150}?\bextended\b[^.!?]{0,65}?\bto\s+"
@@ -425,76 +463,126 @@ def gwb_updates(records, page, stamp):
     for row in records:
         if row.get("series") != "gwb" or str(row.get("edition")) != edition:
             continue
+        was_estimated = row["status"] == "estimated"
         updated = dict(row, status="confirmed", verified_at=stamp, phases=phases,
                        source_url="https://gameinstitute.tencent.com/awards" + edition)
-        if row["status"] == "estimated":
+        if was_estimated:
             updated.pop("basis", None)
             updated.pop("window_unit", None)
-            updated["notes"] = "已核到当届国际站征集和三段评审日程；具体参赛和 AI 申报要求请查看同届 Rules。"
-        patches[row["id"]] = updated
+            updated["notes"] = "已自动抓取并核实当届官方征集期与三段评审日程。"
+        patches[row["id"]] = (updated, was_estimated)
     return patches
 
 
 def indieplay_deadline(records, page, stamp):
-    # Only the organizer's edition-specific call for entries can promote a forecast.
     matches = re.findall(r"(20\d\d)\s*indiePlay\s*中国独立游戏大赛即日起开始报名[！!。]"
                          r"\s*活动面向全球独立游戏开发者[，,]\s*报名截止日期为\s*(\d{1,2})\s*月"
                          r"\s*(\d{1,2})\s*日\s*(\d{1,2})\s*点[。！!]", page.body)
     editions = set()
+    promoted = set()
     for year, m, d, h in set(matches):
-        if len({(a,b,c) for y,a,b,c in matches if y == year}) != 1 or int(h) > 24:
+        if len({(a, b, c) for y, a, b, c in matches if y == year}) != 1 or int(h) > 24:
             raise ValueError("同届截止日期表述有冲突，请核对公告")
-        cutoff = datetime(int(year),int(m),int(d),tzinfo=SH) + timedelta(hours=int(h))
+        cutoff = datetime(int(year), int(m), int(d), tzinfo=SH) + timedelta(hours=int(h))
         phase = dated_stage("registration", f"报名截止（官网 {m} 月 {d} 日 {h} 点）", cutoff, cutoff, True)
         for row in records:
             if row.get("series") != "indieplay" or str(row.get("edition")) != year:
                 continue
             others = [s for s in row["phases"] if s["type"] != "registration"]
             if row["status"] == "estimated":
-                others = []
+                others = [s for s in row["phases"] if s["type"] == "showcase"]
                 row.pop("basis", None)
                 row["source_url"] = page.url
-                row["notes"] = "主办方已发布本届报名截止时间，其他阶段等候本届公告。"
-            row.update(phases=[phase]+others, status="confirmed", verified_at=stamp)
+                row["notes"] = "主办方已官宣本届报名截止时间，WePlay 展期以官方后续通知为准。"
+                promoted.add(year)
+            row.update(phases=[phase] + others, status="confirmed", verified_at=stamp)
             editions.add(year)
-    return sorted(editions)
+    return sorted(editions), sorted(promoted)
 
 
-def sync(records, previous, budget):
-    stamp = utc_now()
+def sync(records, previous, budget, force=False):
+    now_utc = datetime.now(timezone.utc)
+    today = now_utc.astimezone(SH).date()
+    stamp = now_utc.isoformat(timespec="seconds")
+
     sources = {ITCH: "itch.io 热门即将开始的 Jam", STEAM: "Steamworks 新品节公告",
                CALENDAR: "indienova 活动日历数据"}
+    cadences = {ITCH: NEAR_CADENCE_DAYS, STEAM: NEAR_CADENCE_DAYS, CALENDAR: NEAR_CADENCE_DAYS}
+    active_urls = set()
+
     for row in records:
-        sources.setdefault(row["source_url"], row["name"])
-        for url in row.get("monitor_urls", []):
-            if web_url(url):
-                sources.setdefault(url, row["name"] + " · 公告入口")
-    sources.update(gwb_sources(records))
+        c = event_cadence_days(row, today)
+        is_active = row.get("pool") in {"domestic_core", "global_extended"}
+        urls = [row["source_url"]] + [u for u in row.get("monitor_urls", []) if web_url(u)]
+        for idx, url in enumerate(urls):
+            label = row["name"] if idx == 0 else (row["name"] + " · 公告入口")
+            sources.setdefault(url, label)
+            cadences[url] = min(cadences.get(url, c), c)
+            if is_active:
+                active_urls.add(url)
+
+    gwb_urls, gwb_cadences = gwb_sources(records, today)
+    sources.update(gwb_urls)
+    for url, c in gwb_cadences.items():
+        cadences[url] = min(cadences.get(url, c), c)
+        if url.endswith("2027"):
+            active_urls.add(url)
+
     weplay = "https://www.weplaymore.com/"
     if weplay in sources:
         sources[weplay] = "WePlay · indiePlay 官方征集公告"
+
+    url_checked_at = dict(previous.get("url_checked_at", {}))
+    due_urls = [url for url in sources if is_due(url, cadences[url], url_checked_at, now_utc, force)]
+    skipped_urls = [url for url in sources if url not in due_urls]
+
     limit = time.monotonic() + budget
-    pages = fetch_batch(sources, limit, min(7, budget))
-    index = pages[STEAM]
+    pages = fetch_batch(due_urls, limit, min(8, budget))
+
+    index = pages.get(STEAM)
     new_details = {}
     if isinstance(index, Page):
-        for url, title in index.links:
+        for url, _ in index.links:
             match = STEAM_PATH.fullmatch(urlsplit(url).path)
             if match and urlsplit(url).hostname == "partner.steamgames.com" and url not in sources:
                 new_details[url] = "Steam 新品节 · " + match[1] + " " + match[2]
         new_details = dict(list(new_details.items())[:12])
         sources.update(new_details)
-        pages.update(fetch_batch(new_details, limit, min(7, budget)))
+        for url in new_details:
+            cadences[url] = NEAR_CADENCE_DAYS
+            active_urls.add(url)
+        pages.update(fetch_batch(list(new_details.keys()), limit, min(8, budget)))
+
     entries = []
     discoveries = {d["url"]: d for d in previous.get("discoveries", []) if web_url(d.get("url"))}
     digests = dict(previous.get("page_digests", {}))
+    changes = list(previous.get("changes", []))
+
+    def record_change(kind, source_name, url, msg):
+        nonlocal changes
+        changes = [c for c in changes if not (c.get("url") == url and c.get("kind") == kind)]
+        changes.insert(0, {"at": stamp, "kind": kind, "source": source_name, "url": url, "message": msg})
+        changes = changes[:12]
+
+    for url in skipped_urls:
+        c = cadences[url]
+        entries.append({
+            "source": sources[url],
+            "url": url,
+            "status": "按频跳过",
+            "cadence_days": c,
+            "message": f"按距离变频巡检（每 {c} 天一次），距上次核验未到期",
+        })
+
     for url, page in pages.items():
         source = sources[url]
-        entry = {"source": source, "url": url}
+        c = cadences.get(url, FAR_CADENCE_DAYS)
+        entry = {"source": source, "url": url, "cadence_days": c}
         entries.append(entry)
         if not isinstance(page, Page):
-            entry.update(status="抓取失败", message=str(page) + "；沿用上次核验")
+            entry.update(status="抓取失败", message=str(page) + "；沿用上次核验，下次重抓")
             continue
+        url_checked_at[url] = stamp
         origin = urlsplit(url).hostname.removeprefix("www.")
         dest = urlsplit(page.url).hostname.removeprefix("www.")
         if origin != dest and not dest.endswith("." + origin):
@@ -525,6 +613,9 @@ def sync(records, previous, budget):
             entry["message"] += f"，提取 {len(links)} 条候选链接"
         elif url == CALENDAR:
             entry["message"] += "，当前无未结束的日历条目"
+        if changed and url in active_urls:
+            record_change("changed", source, url, "官网正文出现更新，建议点开确认 2027 新排期")
+
         rows = [r for r in records if r["source_url"] == url]
         sm = STEAM_PATH.fullmatch(urlsplit(url).path) if origin == "partner.steamgames.com" else None
         try:
@@ -539,34 +630,55 @@ def sync(records, previous, budget):
                     ident = f"steam-{sm[1]}-{sm[2]}"
                     if any(r["id"] == ident for r in records):
                         raise ValueError("同届 ID 已存在，请核对来源")
-                    row = {"id": ident, "name": f"Steam 新品节 · {sm[2]} 年 {month} 月",
-                           "source_url": url, "category": "展会与新品节", "location": "全球线上",
-                           "eligibility": "不限身份", "value_note": "发布可试玩的 Demo，积累愿望单和玩家反馈。"}
+                    row = {
+                        "id": ident,
+                        "pool": "global_extended",
+                        "name": f"Steam 新品节 · {sm[2]} 年 {month} 月",
+                        "format_tag": "Steam公开Demo冲愿望单",
+                        "source_url": url,
+                        "category": "展会与新品节",
+                        "location": "全球线上",
+                        "eligibility": "不限身份",
+                        "ai_policy": "declare",
+                        "ai_detail": "须在 Steamworks 商店后台如实填写 AI 内容披露声明。",
+                        "competes_on": "面向全球 Steam 玩家的免费可玩 Demo 集中曝光周，核心指标是愿望单与试玩反馈。",
+                        "restrictions": "需 Steamworks 开发者账号与公开商店页，每款游戏终生只能参加一次新品节。",
+                        "followup": "Steam 首页流量曝光与全球玩家试玩反馈。",
+                        "value_note": "发布可试玩的 Demo，积累愿望单和玩家反馈。",
+                    }
                     rows = [row]
                     records.append(row)
                 for row in rows:
+                    was_est = row.get("status") != "confirmed"
                     row.update(phases=phases, lifecycle=life, status="confirmed", verified_at=stamp,
                                series="Steam 新品节", edition=edition, source_url=url)
                     if row["name"].endswith("计划场"):
                         row["name"] = row["name"].removesuffix("计划场")
                     row.pop("basis", None)
+                    if was_est and phases:
+                        record_change("confirmed", row["name"], url, "官方已官宣确切日期，已从占位自动转正")
                 entry.update(status="日期已核验", message="Steamworks 当届文档已识别" if phases else "官方确认取消，已清除日程")
             elif origin == "gameinstitute.tencent.com" and re.fullmatch(r"/awards20\d\d/?", urlsplit(url).path):
                 changed_rows = gwb_updates(records, page, stamp)
                 for n, row in enumerate(records):
                     if row["id"] in changed_rows:
-                        records[n] = changed_rows[row["id"]]
+                        updated_row, was_est = changed_rows[row["id"]]
+                        records[n] = updated_row
+                        if was_est:
+                            record_change("confirmed", updated_row["name"], url, "2027 官方赛程已发布，已自动转正为实线日程")
                 if changed_rows:
                     entry.update(status="日期已核验", message="已读取当届征集期和三个评审阶段")
             elif url == weplay:
-                editions = indieplay_deadline(records, page, stamp)
+                editions, promoted = indieplay_deadline(records, page, stamp)
                 if editions:
                     entry.update(status="日期已核验", message="已核对 indiePlay " + "、".join(editions) + " 届报名截止")
+                for yr in promoted:
+                    record_change("confirmed", f"indiePlay 中国独立游戏大赛 · {yr}", url, "官方已公布报名截止时间，已自动转正")
             elif origin == "itch.io" and re.fullmatch(r"/jam/[\w-]+/?", urlsplit(url).path) and rows:
                 stage = itch_dates(page)
                 for row in rows:
                     if row.get("status") != "confirmed":
-                        continue  # 预计记录的 source_url 可能指往届。
+                        continue
                     old = row["phases"]
                     submissions = [p for p in old if p["type"] == "submission"]
                     if len(submissions) != 1:
@@ -576,14 +688,31 @@ def sync(records, previous, budget):
                     entry.update(status="日期已核验", message="已读取本届 itch.io 提交起止时刻")
         except (KeyError, ValueError, OverflowError) as exc:
             entry.update(status="解析待核", message=str(exc))
+
     sorted_links = sorted(discoveries.values(), key=lambda d: d.get("seen_at", ""), reverse=True)
-    return {"checked_at": stamp, "entries": entries, "discoveries": sorted_links[:90], "page_digests": digests}
+    return {
+        "checked_at": stamp,
+        "cadence": {
+            "near_window_days": NEAR_WINDOW_DAYS,
+            "near_interval_days": NEAR_CADENCE_DAYS,
+            "far_interval_days": FAR_CADENCE_DAYS,
+            "checked_count": len(pages),
+            "skipped_count": len(skipped_urls),
+            "forced": bool(force),
+        },
+        "changes": changes,
+        "entries": entries,
+        "discoveries": sorted_links[:90],
+        "page_digests": digests,
+        "url_checked_at": url_checked_at,
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--embed-only", action="store_true")
-    parser.add_argument("--budget", type=float, default=30, help="本轮全程联网时限（秒）")
+    parser.add_argument("--embed-only", action="store_true", help="离线重新嵌入 JSON 到网页")
+    parser.add_argument("--force", action="store_true", help="忽略变频冷却，强制全量抓取")
+    parser.add_argument("--budget", type=float, default=50, help="本轮全程联网时限（秒）")
     args = parser.parse_args()
     with update_lock():
         original = DATA.read_bytes()
@@ -593,13 +722,11 @@ def main():
         html = template_path.read_text(encoding="utf-8-sig")
         log = json.loads(blob_pattern("update-log").search(html)[2])
         if not args.embed_only:
-            log = sync(rows, log, max(1, min(120, args.budget)))
+            log = sync(rows, log, max(1, min(120, args.budget)), force=args.force)
             validate(rows)
         rendered = embed(embed(html, "events-data", rows), "update-log", log)
         if DATA.read_bytes() != original:
             raise ValueError("更新期间 JSON 被其他程序编辑，请重新运行")
-        # JSON is the source of truth. A later --embed-only repairs an interrupted
-        # HTML replacement. No partial byte stream is ever visible to the browser.
         encoded = (json.dumps(rows, indent=2, ensure_ascii=False) + "\n").encode()
         if not args.embed_only and encoded != original:
             replace(DATA, encoded)
@@ -607,8 +734,11 @@ def main():
         replace(BOARD, rendered_bytes)
         replace(INDEX, rendered_bytes)
         if not args.embed_only:
+            c = log.get("cadence", {})
+            print(f"变频巡检：本轮核查 {c.get('checked_count', 0)} 个来源，按频跳过 {c.get('skipped_count', 0)} 个来源。")
             for line in log["entries"]:
-                print(f"[{line['status']}] {line['source']}  {line['message']}")
+                if line["status"] != "按频跳过":
+                    print(f"[{line['status']}] {line['source']}  {line['message']}")
         print(f"已内嵌 {len(rows)} 条记录。")
 
 
