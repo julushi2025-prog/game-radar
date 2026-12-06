@@ -4,391 +4,349 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>赛事日历 · 2026—2027</title>
+<title>赛事时间轴 · 2026—2027</title>
 <style>
 :root{
-  --bg:#131314;
-  --surface:#1b1c1f;
-  --surface-hi:#26282e;
-  --grid:#2c2f36;
-  --text:#e3e3e3;
-  --text-2:#9aa0a6;
-  --text-3:#6e747c;
-  --g-blue:#8ab4f8;
-  --g-blue-bg:#1e3a5f;
-  --g-blue-ink:#d2e3fc;
-  --g-red:#f28b82;
-  --g-red-bg:#5c2424;
-  --g-red-ink:#fce8e6;
-  --g-est-bg:#24262b;
-  --g-est-bd:#5f6368;
-  --g-est-ink:#c4c7c5;
+  --bg:#0e0e10;
+  --side:#141416;
+  --card:#19191c;
+  --hover:#212125;
+  --active:#26262b;
+  --border:rgba(255,255,255,.075);
+  --border-hi:rgba(255,255,255,.14);
+  --text:#ececef;
+  --text-2:#9a9aa3;
+  --text-3:#63636c;
+  --accent:#285596;
+  --accent-hi:#7cb3ff;
+  --red:#e06c75;
   --mono:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
 }
 *{box-sizing:border-box}
 html,body{
   margin:0;padding:0;height:100%;
   background:var(--bg);color:var(--text);
-  font-family:"Google Sans","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  font-size:13.5px;line-height:1.45;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
 }
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
 
-/* Google Calendar Top Bar */
-.app{display:flex;flex-direction:column;min-height:100vh}
-.gbar{
-  position:sticky;top:0;z-index:30;
-  height:60px;padding:0 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:var(--surface);border-bottom:1px solid var(--grid);
-}
-.gbar-left{display:flex;align-items:center;gap:10px;min-width:0}
-.menu-btn{
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  color:var(--text-2);font-size:18px;
-}
-.menu-btn:hover{background:var(--surface-hi);color:var(--text)}
-.gbrand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;white-space:nowrap}
-.gcal-ico{
-  width:28px;height:28px;border-radius:6px;background:var(--g-blue-bg);border:1px solid var(--g-blue);
-  color:var(--g-blue-ink);font-family:var(--mono);font-size:12px;font-weight:700;
-  display:grid;place-items:center;
-}
-.gbtn{
-  height:34px;padding:0 14px;border-radius:18px;border:1px solid var(--grid);
-  background:transparent;color:var(--text);font-size:13px;font-weight:500;
-  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-}
-.gbtn:hover{background:var(--surface-hi)}
-.gbtn.primary{background:var(--g-blue);border-color:var(--g-blue);color:#062e6f;font-weight:600}
-.gbtn.primary:hover{background:#aecbfa}
-.nav-arrows{display:inline-flex;align-items:center;gap:2px}
-.ico-btn{
-  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
-  color:var(--text-2);font-size:18px;
-}
-.ico-btn:hover{background:var(--surface-hi);color:var(--text)}
-.cur-title{font-size:20px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;margin-left:4px}
+/* App Shell — Exact Antigravity / Codex 3-Pane Neutral Dark Layout */
+.shell{display:flex;height:100vh;width:100vw;overflow:hidden}
 
-.gbar-right{display:flex;align-items:center;gap:8px;flex:none}
-.vtabs{
-  display:inline-flex;border:1px solid var(--grid);border-radius:18px;padding:2px;background:var(--bg);
-}
-.vtabs button{
-  height:30px;padding:0 13px;border-radius:15px;font-size:13px;font-weight:500;color:var(--text-2);
-}
-.vtabs button[aria-pressed=true]{background:var(--surface-hi);color:var(--text)}
-
-/* Main Body Split (Google Calendar Left Sidebar + Right Calendar Canvas) */
-.body-wrap{display:flex;flex:1;min-height:calc(100vh - 60px)}
+/* Left Sidebar */
 .sidebar{
-  width:256px;flex:none;padding:16px 14px;
-  background:var(--surface);border-right:1px solid var(--grid);
-  display:flex;flex-direction:column;gap:18px;overflow-y:auto;
+  width:258px;flex:none;background:var(--side);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;height:100%;overflow:hidden;
 }
-.sidebar.collapsed{display:none}
-.create-fab{
-  height:44px;padding:0 18px;border-radius:22px;width:fit-content;
-  background:#282a2f;border:1px solid #3c4043;color:var(--text);
-  font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:10px;
-  box-shadow:0 2px 8px rgba(0,0,0,.35);
+.side-top{
+  padding:14px 12px 10px;display:flex;flex-direction:column;gap:6px;
+  border-bottom:1px solid var(--border);
 }
-.create-fab:hover{background:#32353c}
-.create-fab span.plus{font-size:20px;color:var(--g-blue);line-height:1}
+.brand-row{
+  display:flex;align-items:center;justify-content:space-between;padding:2px 8px 6px;
+}
+.brand{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.brand small{font-weight:500;font-size:11.5px;color:var(--text-3);margin-left:6px;font-family:var(--mono)}
+.side-action{
+  width:100%;height:34px;padding:0 10px;border-radius:8px;
+  display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;
+  color:var(--text);text-align:left;transition:background .12s;
+}
+.side-action:hover{background:var(--hover)}
+.side-action.active{background:var(--active);font-weight:600}
+.side-action .sym{width:18px;text-align:center;color:var(--text-2);font-size:15px}
 
-/* Mini Calendar in Sidebar */
-.mini-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 4px}
-.mini-head b{font-size:13px;font-weight:600}
-.mini-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}
-.mini-dow{font-size:11px;color:var(--text-3);padding:3px 0}
-.mini-day{
-  position:relative;height:28px;border-radius:50%;font-size:11.5px;color:var(--text);
-  display:grid;place-items:center;
+.side-scroll{flex:1;overflow-y:auto;padding:10px 8px 16px;scrollbar-color:#2e2e34 transparent}
+.side-group{margin-bottom:14px}
+.side-gtitle{
+  padding:4px 10px 6px;font-size:11.5px;font-weight:600;color:var(--text-3);
+  display:flex;justify-content:space-between;
 }
-.mini-day:hover{background:var(--surface-hi)}
-.mini-day.out{color:var(--text-3)}
-.mini-day.today{background:var(--g-blue);color:#062e6f;font-weight:700}
-.mini-day.has-ev::after{
-  content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--g-blue);
+.nav-item{
+  width:100%;padding:7px 10px;border-radius:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13px;color:var(--text-2);text-align:left;transition:background .1s,color .1s;
 }
-.mini-day.today.has-ev::after{background:#062e6f}
-.mini-day.has-dl::after{background:var(--g-red)}
+.nav-item:hover{background:var(--hover);color:var(--text)}
+.nav-item.active{background:var(--active);color:var(--text);font-weight:600}
+.nav-item.skipped{opacity:.38;text-decoration:line-through}
+.nav-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.nav-time{font-family:var(--mono);font-size:11.5px;color:var(--text-3);flex:none}
+.nav-item.active .nav-time{color:var(--text-2)}
+.nav-time.urgent{color:var(--accent-hi)}
 
-/* Sidebar Jump Months & Filters */
-.side-sec h3{margin:0 0 8px;padding:0 4px;font-size:12px;font-weight:600;color:var(--text-2)}
-.jump-list{display:flex;flex-direction:column;gap:2px}
-.jump-btn{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:6px 9px;border-radius:6px;font-size:12.5px;color:var(--text-2);text-align:left;
+.side-foot{
+  padding:10px 14px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--text-3);display:flex;justify-content:space-between;align-items:center;
 }
-.jump-btn:hover{background:var(--surface-hi);color:var(--text)}
-.jump-btn.active{background:#233146;color:var(--g-blue-ink);font-weight:600}
-.jump-btn small{font-family:var(--mono);font-size:11px;color:var(--text-3)}
-.jump-btn.active small{color:var(--g-blue)}
+.side-foot button{font-size:12px;color:var(--text-2);padding:3px 6px;border-radius:5px}
+.side-foot button:hover{background:var(--hover);color:var(--text)}
 
-.ck-group{display:flex;flex-direction:column;gap:6px;padding:0 4px}
-.ck-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text);cursor:pointer}
-.ck-row input{width:15px;height:15px;accent-color:var(--g-blue);cursor:pointer}
-.grad-note{
-  padding:9px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--grid);
-  font-size:12px;color:var(--text-2);line-height:1.5;
+/* Center Pane */
+.center{flex:1;min-width:0;display:flex;flex-direction:column;height:100%;background:var(--bg)}
+.cbar{
+  height:48px;flex:none;padding:0 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.grad-note b{color:var(--text)}
+.cbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.mob-menu{
+  display:none;width:32px;height:32px;border-radius:7px;
+  align-items:center;justify-content:center;color:var(--text-2);font-size:17px;
+}
+.mob-menu:hover{background:var(--hover);color:var(--text)}
+.crumb{
+  font-size:13px;font-weight:600;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.crumb span{color:var(--text-3);font-weight:400;margin-inline:6px}
+.cbar-right{display:flex;align-items:center;gap:8px;flex:none}
+.cbtn{
+  height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--border);
+  background:var(--card);color:var(--text-2);font-size:12px;font-weight:500;
+}
+.cbtn:hover{border-color:var(--border-hi);color:var(--text)}
+.cbtn.on{background:var(--active);border-color:var(--border-hi);color:var(--text)}
 
-/* Main Content Area */
-.canvas{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
-#view-month{flex:1;display:flex;flex-direction:column}
+.cscroll{flex:1;overflow-y:auto;padding:28px clamp(16px,4vw,44px) 56px;scrollbar-color:#2e2e34 transparent}
+.col{max-width:760px;margin:0 auto;width:100%}
 
-/* Month-level Reference Strip (like Google Calendar all-day/monthly banner) */
-.month-banner{
-  padding:10px 16px;background:#17181c;border-bottom:1px solid var(--grid);
-  display:flex;flex-direction:column;gap:6px;
+/* Overview: Clean Editorial Cross-Year Timeline */
+.ov-head{margin-bottom:26px}
+.ov-head h1{font-size:21px;font-weight:650;letter-spacing:-.02em}
+.ov-head p{margin-top:6px;font-size:13px;color:var(--text-2)}
+.ov-head code{
+  font-family:var(--mono);font-size:12px;padding:2px 6px;border-radius:5px;
+  background:var(--card);border:1px solid var(--border);color:var(--text);
 }
-.mb-label{font-size:11.5px;color:var(--text-2);font-weight:600}
-.mb-items{display:flex;flex-wrap:wrap;gap:6px}
-.mb-pill{
-  padding:4px 10px;border-radius:4px;font-size:12px;font-weight:500;
-  background:var(--g-est-bg);border:1px dashed var(--g-est-bd);color:var(--g-est-ink);
-  text-align:left;
-}
-.mb-pill:hover{border-color:var(--text);color:var(--text)}
 
-/* Google Calendar 7-Column Month Grid */
-.m-dow-row{
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  border-bottom:1px solid var(--grid);background:var(--bg);
+.month-block{position:relative;padding-left:24px;margin-bottom:28px}
+.month-block::before{
+  content:"";position:absolute;left:5px;top:10px;bottom:-18px;width:1px;background:var(--border-hi);
 }
-.m-dow{
-  padding:7px 8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--text-2);
-  border-right:1px solid var(--grid);
+.month-block:last-child::before{bottom:8px}
+.month-dot{
+  position:absolute;left:1px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--text-3);border:2px solid var(--bg);
 }
-.m-dow:last-child{border-right:0}
+.month-block.is-now .month-dot{background:var(--accent-hi);box-shadow:0 0 0 3px rgba(124,179,255,.2)}
+.month-title{
+  display:flex;align-items:baseline;gap:10px;margin-bottom:12px;
+}
+.month-title b{font-size:15px;font-weight:650;color:var(--text)}
+.month-title small{font-family:var(--mono);font-size:12px;color:var(--text-3)}
 
-.m-weeks{display:flex;flex-direction:column;flex:1}
-.m-week{
-  position:relative;flex:1;min-height:118px;
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  border-bottom:1px solid var(--grid);
+.ev-block{
+  padding:14px 16px;margin-bottom:10px;border-radius:10px;
+  background:var(--card);border:1px solid var(--border);
+  transition:border-color .12s,background .12s;cursor:pointer;
 }
-.m-cell{
-  border-right:1px solid var(--grid);padding:6px 4px 4px;min-width:0;
-  background:var(--bg);
-}
-.m-cell:last-child{border-right:0}
-.m-cell.out{background:#101012}
-.m-cell.past{opacity:.42}
-.m-daynum{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:24px;height:24px;padding:0 5px;border-radius:12px;
-  font-size:12px;font-weight:500;color:var(--text);margin-left:2px;
-}
-.m-cell.out .m-daynum{color:var(--text-3)}
-.m-cell.is-today .m-daynum{background:var(--g-blue);color:#062e6f;font-weight:700}
+.ev-block:hover{border-color:var(--border-hi);background:#1d1d21}
+.ev-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ev-title{font-size:14.5px;font-weight:650;color:var(--text)}
+.ev-meta{font-size:12px;color:var(--text-3)}
+.ev-meta .ban{color:var(--red)}
 
-/* Spanning Event Layer inside each Week Row */
-.m-ev-layer{
-  position:absolute;left:0;right:0;top:33px;bottom:4px;
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  grid-auto-rows:22px;row-gap:3px;column-gap:2px;
-  padding:0 3px;pointer-events:none;
+/* Each concrete task gets its own clean readable line! */
+.step-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.step-row{
+  display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:baseline;
+  padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.025);
+  font-size:13px;
 }
-.m-ev{
-  pointer-events:auto;
-  height:22px;padding:0 7px;border-radius:4px;
-  font-size:11.5px;font-weight:500;line-height:22px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;
-  background:var(--g-blue-bg);color:var(--g-blue-ink);border-left:3px solid var(--g-blue);
+.step-date{font-family:var(--mono);font-size:12px;color:var(--text-2);white-space:nowrap}
+.step-date.dl{color:var(--accent-hi);font-weight:600}
+.step-what{color:#dedee3;line-height:1.45}
+.step-what .dl-tag{
+  display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;
+  font-size:11px;background:rgba(224,108,117,.14);color:var(--red);font-weight:600;
 }
-.m-ev:hover{filter:brightness(1.18)}
-.m-ev.dl{background:var(--g-red-bg);color:var(--g-red-ink);border-left-color:var(--g-red)}
-.m-ev.est{background:var(--g-est-bg);color:var(--g-est-ink);border:1px dashed var(--g-est-bd);border-left-style:solid}
+.step-what .est-tag{
+  display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;
+  font-size:11px;background:rgba(255,255,255,.06);color:var(--text-3);
+}
+.ev-memo{
+  margin-top:8px;padding-top:8px;border-top:1px solid var(--border);
+  font-size:12.5px;color:var(--text-2);
+}
 
-/* Year Overview (Cross-Year 2026.12 + Full 2027) */
-.year-wrap{padding:20px 24px 48px;max-width:1320px;margin:0 auto;width:100%}
-.year-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.ym-card{
-  background:var(--surface);border:1px solid var(--grid);border-radius:10px;
-  padding:12px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;
+/* Single Competition Detail View (Codex Conversation Style) */
+.det-head{padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.det-head h1{font-size:20px;font-weight:650;line-height:1.35}
+.det-sub{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2)}
+.chip{
+  padding:2px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border);
+  font-size:12px;color:var(--text-2);
 }
-.ym-card:hover{border-color:var(--g-blue)}
-.ym-card.has-items{border-color:#3a4352}
-.ym-head{display:flex;justify-content:space-between;align-items:baseline}
-.ym-head b{font-size:14px;font-weight:600}
-.ym-head small{font-size:11.5px;color:var(--text-2)}
-.ym-list{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--grid);padding-top:8px}
-.ym-row{font-size:12px;color:var(--text);display:flex;gap:6px;align-items:baseline;line-height:1.4}
-.ym-row .d{font-family:var(--mono);font-size:11px;color:var(--g-blue);flex:none}
-.ym-row.dl .d{color:var(--g-red)}
-.ym-row.est .d{color:var(--text-2)}
-.ym-empty{font-size:12px;color:var(--text-3);padding-top:6px}
+.chip.ban{color:var(--red);border-color:rgba(224,108,117,.3)}
+.det-sec{margin-bottom:22px}
+.det-sec h2{font-size:12.5px;font-weight:600;color:var(--text-3);margin-bottom:10px}
+.det-prose{font-size:13.5px;color:#d6d6dc;line-height:1.65;white-space:pre-line}
 
-/* Schedule (Agenda) View - Strictly Future Only */
-.sched-wrap{max-width:900px;margin:0 auto;width:100%;padding:16px 20px 48px}
-.sc-month{margin-bottom:22px}
-.sc-mh{
-  font-size:14px;font-weight:600;color:var(--text-2);
-  padding:8px 0;border-bottom:1px solid var(--grid);margin-bottom:4px;
+/* Codex-style User Notes Thread + Bottom Composer */
+.notes-thread{display:flex;flex-direction:column;gap:8px}
+.note-bubble{
+  align-self:flex-end;max-width:88%;
+  padding:9px 14px;border-radius:14px;
+  background:var(--accent);color:#eef4ff;font-size:13.5px;line-height:1.45;
+  display:flex;align-items:center;gap:10px;
 }
-.sc-row{
-  display:grid;grid-template-columns:138px 1fr auto;gap:12px;align-items:baseline;
-  padding:11px 10px;border-bottom:1px solid #202227;border-radius:6px;cursor:pointer;
-}
-.sc-row:hover{background:var(--surface)}
-.sc-date{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--g-blue);white-space:nowrap}
-.sc-date.dl{color:var(--g-red)}
-.sc-date.est{color:var(--text-2);font-weight:400}
-.sc-title{font-size:14px;font-weight:600;color:var(--text)}
-.sc-do{font-size:13px;color:#c8cdd4;margin-top:2px}
-.sc-meta{font-size:11.5px;color:var(--text-3);margin-top:3px}
-.sc-meta .ban{color:var(--g-red)}
-.sc-open{font-size:12px;color:var(--g-blue);padding:4px 8px;border-radius:4px;white-space:nowrap}
-.sc-open:hover{background:var(--surface-hi)}
+.note-bubble button{color:rgba(255,255,255,.65);font-size:14px}
+.note-bubble button:hover{color:#fff}
 
-/* Google-style Event Popover / Modal */
-.mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6)}
-.dialog{
+.composer-wrap{
+  flex:none;padding:12px clamp(16px,4vw,44px) 16px;
+  border-top:1px solid var(--border);background:var(--bg);
+}
+.composer{
+  max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;
+  padding:6px 8px 6px 14px;border-radius:14px;
+  background:var(--card);border:1px solid var(--border-hi);
+}
+.composer input{flex:1;background:none;border:0;outline:0;font-size:13.5px;color:var(--text);height:34px}
+.composer input::placeholder{color:var(--text-3)}
+.send-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:15px;font-weight:700;
+  display:grid;place-items:center;flex:none;
+}
+.send-btn:hover{background:#3467b3}
+
+/* Right Info Rail (Exact Codex Right Sidebar Card) */
+.right-rail{
+  width:252px;flex:none;padding:16px 14px;background:var(--bg);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;gap:14px;overflow-y:auto;
+}
+.rcard{
+  padding:13px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;
+}
+.rcard h3{font-size:12px;font-weight:600;color:var(--text-3)}
+.rstat{font-size:13px;color:var(--text-2);line-height:1.55}
+.rstat b{color:var(--text);font-family:var(--mono)}
+.rlink{
+  display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2);
+  padding:5px 6px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.rlink:hover{background:var(--hover);color:var(--text)}
+.rbtn{
+  width:100%;height:32px;border-radius:8px;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text-2);font-size:12.5px;font-weight:500;
+}
+.rbtn:hover{border-color:var(--border-hi);color:var(--text);background:var(--hover)}
+.rbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Add Modal */
+.mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.68)}
+.modal{
   position:fixed;z-index:45;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:min(480px,calc(100vw - 24px));max-height:85vh;overflow-y:auto;
-  background:#202124;border:1px solid #3c4043;border-radius:12px;padding:18px 20px;
-  box-shadow:0 16px 48px rgba(0,0,0,.6);
+  width:min(460px,calc(100vw - 24px));background:var(--card);border:1px solid var(--border-hi);
+  border-radius:14px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.65);
 }
-.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
-.dlg-head h2{margin:0;font-size:17px;font-weight:600;line-height:1.35}
-.dlg-row{display:flex;gap:10px;padding:7px 0;font-size:13px;color:#d2d5da;border-top:1px solid #2e3035}
-.dlg-k{width:76px;flex:none;color:var(--text-2);font-size:12px}
-.dlg-v{flex:1;line-height:1.5;white-space:pre-line}
-.dlg-v .red{color:var(--g-red);font-weight:600}
-.dlg-inp{
-  width:100%;padding:8px 10px;border-radius:6px;background:#131314;border:1px solid #3c4043;
-  color:var(--text);font-size:13px;
-}
-.dlg-foot{margin-top:14px;padding-top:12px;border-top:1px solid #2e3035;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.dlg-grp{display:flex;gap:8px;flex-wrap:wrap}
-
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mhead h2{font-size:15.5px;font-weight:650}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ff{display:flex;flex-direction:column;gap:4px}
 .ff.full{grid-column:1/-1}
 .ff label{font-size:12px;color:var(--text-2)}
-.ff input,.ff select{padding:8px 10px;border-radius:6px;background:#131314;border:1px solid #3c4043;font-size:13px}
+.ff input,.ff select{
+  height:36px;padding:0 10px;border-radius:8px;
+  background:var(--bg);border:1px solid var(--border-hi);font-size:13px;
+}
+.mfoot{margin-top:16px;display:flex;justify-content:flex-end;gap:8px}
 
 .toast{
   position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;
-  background:#e3e3e3;color:#131314;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;
+  background:#ececef;color:#0e0e10;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:650;
 }
 
-@media(max-width:860px){
+@media(max-width:1080px){
+  .right-rail{display:none}
+}
+@media(max-width:780px){
   .sidebar{
-    position:fixed;left:0;top:60px;bottom:0;z-index:35;
-    box-shadow:8px 0 28px rgba(0,0,0,.6);
+    position:fixed;left:0;top:0;bottom:0;z-index:50;
+    transform:translateX(-100%);transition:transform .18s ease;
+    box-shadow:12px 0 36px rgba(0,0,0,.65);
   }
-  .gbar{padding:0 10px;gap:6px}
-  .gbrand span:last-child{display:none}
-  .cur-title{font-size:16px}
-  .gbtn{padding:0 10px;font-size:12px}
-  .vtabs button{padding:0 9px;font-size:12px}
-  .m-week{min-height:92px}
-  .m-ev{font-size:10.5px;padding:0 4px}
-  .sc-row{grid-template-columns:1fr;gap:4px}
+  .sidebar.open{transform:translateX(0)}
+  .mob-menu{display:inline-flex}
+  .step-row{grid-template-columns:1fr;gap:2px}
   .fgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="gbar">
-    <div class="gbar-left">
-      <button class="menu-btn" id="btn-menu" aria-label="展开或收起侧栏">☰</button>
-      <div class="gbrand"><span class="gcal-ico" id="ico-day">7</span><span>赛事日历</span></div>
-      <button class="gbtn" id="btn-today">今天</button>
-      <div class="nav-arrows">
-        <button class="ico-btn" id="btn-prev" aria-label="上个月">‹</button>
-        <button class="ico-btn" id="btn-next" aria-label="下个月">›</button>
+<div class="shell">
+  <!-- Left Sidebar (Antigravity / Codex Style) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-top">
+      <div class="brand-row">
+        <div class="brand">赛事工作台<small>26—27</small></div>
       </div>
-      <div class="cur-title" id="cur-title">2026年 12月</div>
+      <button class="side-action" id="btn-new"><span class="sym">＋</span> 新建比赛 / 节点</button>
+      <button class="side-action active" id="nav-overview"><span class="sym">≡</span> 跨年总时间轴</button>
     </div>
-    <div class="gbar-right">
-      <div class="vtabs" role="group" aria-label="日历视图">
-        <button id="tab-month" aria-pressed="true">月</button>
-        <button id="tab-year" aria-pressed="false">年</button>
-        <button id="tab-sched" aria-pressed="false">日程</button>
+    <div class="side-scroll" id="side-list"></div>
+    <div class="side-foot">
+      <span id="foot-today"></span>
+      <button id="btn-toggle-skip">显示已划掉</button>
+    </div>
+  </aside>
+
+  <!-- Center Main Reading & Action Column -->
+  <main class="center">
+    <div class="cbar">
+      <div class="cbar-left">
+        <button class="mob-menu" id="btn-mob-menu" aria-label="菜单">☰</button>
+        <div class="crumb" id="crumb">跨年总时间轴</div>
+      </div>
+      <div class="cbar-right">
+        <button class="cbtn" id="btn-filter-sh">只看上海线下</button>
+        <button class="cbtn" id="btn-filter-ai">隐藏禁AI</button>
       </div>
     </div>
-  </header>
 
-  <div class="body-wrap">
-    <aside class="sidebar" id="sidebar">
-      <button class="create-fab" id="btn-create"><span class="plus">＋</span> 创建日程 / 比赛</button>
+    <div class="cscroll" id="cscroll">
+      <div class="col" id="main-col"></div>
+    </div>
 
-      <div>
-        <div class="mini-head">
-          <b id="mini-title">2026年 12月</b>
-          <div style="display:flex;align-items:center;gap:2px">
-            <button class="ico-btn" style="width:24px;height:24px;font-size:15px" id="mini-prev">‹</button>
-            <button class="ico-btn" style="width:24px;height:24px;font-size:15px" id="mini-next">›</button>
-          </div>
-        </div>
-        <div class="mini-grid" id="mini-grid"></div>
-      </div>
+    <div class="composer-wrap" id="composer-wrap" hidden>
+      <form class="composer" id="note-form">
+        <input id="note-input" placeholder="给这场比赛记一条待办或备注，回车保存…" autocomplete="off">
+        <button type="submit" class="send-btn" aria-label="保存">↑</button>
+      </form>
+    </div>
+  </main>
 
-      <div class="side-sec">
-        <h3>有比赛的月份（点击直达）</h3>
-        <div class="jump-list" id="jump-list"></div>
-      </div>
-
-      <div class="side-sec">
-        <h3>显示筛选</h3>
-        <div class="ck-group">
-          <label class="ck-row"><input type="checkbox" id="ck-confirmed" checked> 已定确切日期</label>
-          <label class="ck-row"><input type="checkbox" id="ck-estimated" checked> 往年参考月份（待官宣）</label>
-          <label class="ck-row"><input type="checkbox" id="ck-aiban" checked> 显示明文禁 AI 的比赛</label>
-        </div>
-      </div>
-
-      <div class="grad-note" id="grad-note"></div>
-    </aside>
-
-    <main class="canvas">
-      <div id="view-month">
-        <div class="month-banner" id="month-banner" hidden></div>
-        <div class="m-dow-row">
-          <div class="m-dow">周一</div><div class="m-dow">周二</div><div class="m-dow">周三</div>
-          <div class="m-dow">周四</div><div class="m-dow">周五</div><div class="m-dow">周六</div><div class="m-dow">周日</div>
-        </div>
-        <div class="m-weeks" id="m-weeks"></div>
-      </div>
-
-      <div id="view-year" class="year-wrap" hidden></div>
-      <div id="view-sched" class="sched-wrap" hidden></div>
-    </main>
-  </div>
+  <!-- Right Context Rail (Codex Style Sources & Status) -->
+  <aside class="right-rail" id="right-rail"></aside>
 </div>
 
 <div class="mask" id="mask" hidden></div>
-<div class="dialog" id="detail-dlg" hidden role="dialog" aria-modal="true"></div>
-<div class="dialog" id="add-dlg" hidden role="dialog" aria-modal="true">
-  <div class="dlg-head">
-    <h2>添加到赛事日历</h2>
-    <button class="ico-btn" id="add-x">×</button>
+<div class="modal" id="add-modal" hidden role="dialog" aria-modal="true">
+  <div class="mhead">
+    <h2>新建比赛 / 个人时间节点</h2>
+    <button class="cbtn" id="add-x">关闭</button>
   </div>
   <form id="add-form">
     <div class="fgrid">
-      <div class="ff full"><label>比赛 / 事项名称 *</label><input id="fn" required placeholder="例如：GGJ 上海站 / 交 30 秒走廊样片"></div>
-      <div class="ff full"><label>具体要干什么 *</label><input id="fdo" required placeholder="例如：现场组队 48 小时开发并交稿"></div>
+      <div class="ff full"><label>比赛或事项名称 *</label><input id="fn" required placeholder="例如：GGJ 上海站 / 做出30秒干净走廊样片"></div>
+      <div class="ff full"><label>具体要干什么 *</label><input id="fdo" required placeholder="例如：去现场组队，48小时做完原型交稿"></div>
       <div class="ff"><label>开始日期 *</label><input type="date" id="fs" required></div>
       <div class="ff"><label>截止日期 *</label><input type="date" id="fe" required></div>
-      <div class="ff"><label>地点</label><select id="floc"><option>上海线下</option><option>国内线上</option><option>全球线上</option><option>自己安排</option></select></div>
-      <div class="ff"><label>是否截止死线</label><select id="fdl"><option value="1">是（红标死线）</option><option value="0">否（普通日程）</option></select></div>
+      <div class="ff"><label>地点</label><select id="floc"><option>上海线下</option><option>国内线上</option><option>全球线上</option><option>个人安排</option></select></div>
+      <div class="ff"><label>日期类型</label><select id="fst"><option value="confirmed">已定确切日期</option><option value="estimated">暂定 / 参考</option></select></div>
       <div class="ff full"><label>官网链接（选填）</label><input type="url" id="furl" placeholder="https://..."></div>
     </div>
-    <div class="dlg-foot">
-      <span></span>
-      <div class="dlg-grp">
-        <button type="button" class="gbtn" id="add-cancel">取消</button>
-        <button type="submit" class="gbtn primary">保存</button>
-      </div>
+    <div class="mfoot">
+      <button type="button" class="cbtn" id="add-cancel">取消</button>
+      <button type="submit" class="cbtn on" style="background:var(--accent);border-color:var(--accent);color:#fff">添加</button>
     </div>
   </form>
 </div>
@@ -401,7 +359,7 @@ a{color:inherit;text-decoration:none}
 'use strict';
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
-const STORE_KEY = 'hodfang.gcal.v4';
+const STORE_KEY = 'hodfang.codexui.v5';
 const baseRecords = JSON.parse($('events-data').textContent || '[]');
 const updateLog = JSON.parse($('update-log').textContent || '{}');
 
@@ -409,7 +367,6 @@ const SH_FMT = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'
 const SH_DT = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const dayN = iso => Math.floor(Date.parse(iso + 'T00:00:00Z') / DAY);
 const isoOf = n => new Date(n * DAY).toISOString().slice(0, 10);
-const ymd = (y, m, d) => Math.floor(Date.UTC(y, m, d) / DAY);
 const md = iso => iso.slice(5).replace('-', '.');
 function shToday() {
   const p = Object.fromEntries(SH_FMT.formatToParts(Date.now()).map(x => [x.type, x.value]));
@@ -418,89 +375,154 @@ function shToday() {
 function safeURL(u) { try { const x = new URL(u); return ['https:','http:'].includes(x.protocol) ? x.href : ''; } catch { return ''; } }
 function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
 
-const ACTION_MAP = {
-  'itch-cozy-winter-2026': { title: 'Cozy Winter Jam', act: () => '3天开发交稿（21日05:00截稿，禁AI）' },
-  'itch-ai-browser-6': { title: 'AI Browser Game Jam 6', act: () => '网页游戏开发交稿（1月4日12:00截稿，鼓励AI）' },
-  'ggj-shanghai-2027': { title: 'GGJ 2027 上海站', act: () => '盯上海线下站点，去现场48小时组队做原型交稿' },
-  'ggj-global-2027': { title: 'GGJ 2027 全球周', act: p => p.type === 'registration' ? '全球报名开放' : '全球活动周开发交稿' },
-  'cusga-2027': { title: 'CUSGA 大学生大赛', act: p => p.type === 'registration' ? '凭在校学籍报名组队（预计3月启动）' : '上海漕河泾决赛答辩' },
-  'gbits-2027': { title: '吉比特未来制作人', act: () => '在校生组队提交初赛Demo（预计3–4月）' },
-  'booom-2027': { title: '机核 BOOOM 春季 Jam', act: p => p.type === 'registration' ? '报名找搭档组队' : p.type === 'submission' ? '限时开发并交稿' : '线上试玩互评' },
-  'ludum-dare-61': { title: 'Ludum Dare 春季赛', act: () => '48/72小时限时开发交稿' },
-  'steam-june-2027': { title: 'Steam 新品节 6月场', act: p => p.type === 'registration' ? '14:59 报名截止' : p.type === 'submission' ? '全部材料送审截止' : 'Steam 公开试玩一周' },
-  'gwb-2027': { title: '腾讯 GWB 大奖赛', act: p => p.type === 'submission' ? '交可玩Demo参赛（须申报AI，预计8月截稿）' : '初审至终审' },
-  'indieplay-2027': { title: 'indiePlay 独立游戏大赛', act: p => p.type === 'registration' ? '提交参赛Demo（往年7月中截稿）' : '上海WePlay入围展出' },
-  'ciga-shanghai-2027': { title: 'CiGA Game Jam 上海站', act: () => '抢上海线下站点，48小时现场组队交稿' },
-  'gmtk-2027': { title: 'GMTK Game Jam 2027', act: () => '4天开发交稿（16日01:00截稿，禁AI）' },
-  'taptap-spotlight-2027': { title: 'TapTap 聚光灯 21天', act: p => p.type === 'registration' ? '报名找齐队友' : '21天极限开发并交稿' },
-  'ludum-dare-62': { title: 'Ludum Dare 秋季赛', act: () => '48/72小时限时开发交稿' },
-  'steam-oct-2027': { title: 'Steam 新品节 10月场', act: () => 'Steam 公开试玩（具体截止待官宣）' },
-  'weplay-shanghai-2027': { title: 'WePlay 文化展 上海', act: () => '带试玩包去上海现场展出' }
+/* Clear, human-readable action text for every single phase */
+const COPY = {
+  'itch-cozy-winter-2026': {
+    name: 'Cozy Winter Jam 2026',
+    act: () => '3 天限时开发并交稿（12月21日 05:00 截稿，明文禁AI）'
+  },
+  'itch-ai-browser-6': {
+    name: 'AI Browser Game Jam 6',
+    act: () => '做免费浏览器小游戏并交稿（1月4日 12:00 截稿，鼓励用AI）'
+  },
+  'ggj-shanghai-2027': {
+    name: 'Global Game Jam · 上海站',
+    act: () => '去官网抢上海线下站点名额，48 小时现场组队做原型并交稿'
+  },
+  'ggj-global-2027': {
+    name: 'Global Game Jam · 全球线上',
+    act: () => '全球活动周线上开发并交稿（若抢不到上海线下可走线上站）'
+  },
+  'cusga-2027': {
+    name: 'CUSGA 大学生游戏大赛 2027',
+    act: p => p.type === 'registration'
+      ? '凭在读学籍报名并组建团队（预计 3 月启动，你在校资格 6 月到期前最后一次）'
+      : '入围后去上海漕河泾决赛现场答辩展示'
+  },
+  'gbits-2027': {
+    name: '吉比特未来制作人大赛 2027',
+    act: () => '高校团队线上报名并提交初赛 Demo，对接制作人导师（预计 3–4 月启动）'
+  },
+  'booom-2027': {
+    name: '机核 BOOOM · 春季 Jam',
+    act: p => p.type === 'registration' ? '在机核专区报名并找程序 / 美术搭档组队'
+      : p.type === 'submission' ? '春季限时开发并提交可玩包'
+      : '线上试玩互评收集真实玩家反馈'
+  },
+  'ludum-dare-61': {
+    name: 'Ludum Dare · 春季 2027',
+    act: () => '48 / 72 小时极限做出核心原型并交稿互评'
+  },
+  'steam-june-2027': {
+    name: 'Steam 新品节 · 2027年6月场',
+    act: p => p.type === 'registration' ? '报名截止死线（4月26日 14:59 截止，需先建好商店页）'
+      : p.type === 'submission' ? '全部 Demo 与宣传材料送审截止死线（5月24日）'
+      : 'Steam 公开试玩一周，收愿望单与真实反馈'
+  },
+  'gwb-2027': {
+    name: '腾讯 GWB 独立游戏大奖赛',
+    act: p => p.type === 'submission' ? '提交可玩版本参赛（须如实申报 AI 使用，往年 8 月截稿）' : '初审、入围与终审阶段'
+  },
+  'indieplay-2027': {
+    name: 'indiePlay 中国独立游戏大赛',
+    act: p => p.type === 'registration' ? '线上提交可玩 Demo 报名（往年 7 月中截稿，另设学生奖）' : '入围作品随上海 WePlay 现场试玩展出'
+  },
+  'ciga-shanghai-2027': {
+    name: 'CiGA Game Jam · 上海站',
+    act: () => '抢上海线下站点名额，48 小时现场组队磨合做出原型并交稿'
+  },
+  'gmtk-2027': {
+    name: 'GMTK Game Jam 2027',
+    act: () => '4 天限时开发并上传 itch.io（8月16日 01:00 截稿，明文禁AI）'
+  },
+  'taptap-spotlight-2027': {
+    name: 'TapTap 聚光灯 21天挑战',
+    act: p => p.type === 'registration' ? '报名并拉齐程序与美术队友' : '21 天高强度冲出可玩原型并交稿'
+  },
+  'ludum-dare-62': {
+    name: 'Ludum Dare · 秋季 2027',
+    act: () => '48 / 72 小时极限做出核心原型并交稿互评'
+  },
+  'steam-oct-2027': {
+    name: 'Steam 新品节 · 2027年10月场',
+    act: () => '6 月若赶不及的备选档期，公开试玩 Demo（具体截止待官宣）'
+  },
+  'weplay-shanghai-2027': {
+    name: 'WePlay 文化展 · 上海',
+    act: () => '带试玩包到上海展位，当面观察真实玩家上手体验'
+  }
 };
 
-let store = { hidden: {}, notes: {}, custom: [] };
+let store = { skipped: {}, notes: {}, custom: [] };
 try {
   const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-  if (s) store = { hidden: s.hidden || {}, notes: s.notes || {}, custom: Array.isArray(s.custom) ? s.custom : [] };
+  if (s) store = { skipped: s.skipped || {}, notes: s.notes || {}, custom: Array.isArray(s.custom) ? s.custom : [] };
 } catch {}
 function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {} }
 
 const today = shToday();
-const todayDate = new Date(today * DAY);
-let view = 'month'; // Always stable 'month' default on BOTH desktop & mobile!
-let curYear = todayDate.getUTCFullYear();
-let curMonth = todayDate.getUTCMonth(); // 0..11
-
-if (window.innerWidth <= 860) $('sidebar').classList.add('collapsed');
+let selectedId = null; // null = 跨年总时间轴; string = 具体某一场比赛
+let onlyShanghai = false;
+let hideAIBan = false;
+let showSkipped = false;
 
 function isAIBan(e) { return /禁止.*AI|禁用.*AI/i.test([e.value_note, e.notes].join(' ')); }
 
-/* Build strictly FUTURE calendar items (ZERO past dates!) */
-function getFutureItems() {
-  const showConf = $('ck-confirmed').checked;
-  const showEst = $('ck-estimated').checked;
-  const showBan = $('ck-aiban').checked;
-  const all = [...store.custom.map(x => ({...x, _custom: true})), ...baseRecords];
+/* Strictly FUTURE phases only — ZERO past dates before today! */
+function cleanFutureEvents() {
+  const raw = [...store.custom.map(x => ({...x, _custom: true})), ...baseRecords];
   const out = [];
-
-  for (const e of all) {
+  for (const e of raw) {
     if (e.kind === 'directory' || e.lifecycle === 'cancelled' || e.id === 'taptap-spotlight-2026') continue;
-    if (store.hidden[e.id]) continue;
-    if (!showBan && isAIBan(e)) continue;
-    const cfg = ACTION_MAP[e.id];
-    const phases = Array.isArray(e.phases) ? e.phases : [];
-    for (let i = 0; i < phases.length; i++) {
-      const p = phases[i];
-      if (!p || !p.start || !p.end) continue;
-      const s = dayN(p.start), en = dayN(p.end);
-      // HARD RULE: strictly drop any phase that already ended BEFORE today!
-      if (en < today) continue;
-      const est = e.status === 'estimated' || p.status === 'estimated';
-      if (est && !showEst) continue;
-      if (!est && !showConf) continue;
+    const futurePhases = (Array.isArray(e.phases) ? e.phases : [])
+      .filter(p => p && p.start && p.end && dayN(p.end) >= today)
+      .sort((a, b) => dayN(a.start) - dayN(b.start));
+    if (!futurePhases.length) continue;
 
-      // Also clamp start to today if an ongoing window started before today
-      const effStart = Math.max(s, today);
-      const isWholeMonthEst = est && (en - s >= 20);
-      const title = cfg ? cfg.title : e.name;
-      const action = cfg ? cfg.act(p) : (p.label || p.type);
-      out.push({
-        key: `${e.id}:${i}`,
-        event: e,
-        phase: p,
-        title,
-        action,
-        start: effStart,
-        origStart: s,
-        end: en,
-        est,
-        isWholeMonthEst,
-        isDeadline: !est && !!p.deadline,
-        aiBan: isAIBan(e)
-      });
-    }
+    const cfg = COPY[e.id];
+    const first = futurePhases[0];
+    const firstStart = Math.max(dayN(first.start), today);
+    out.push({
+      ...e,
+      displayName: cfg ? cfg.name : e.name,
+      aiBan: isAIBan(e),
+      firstStart,
+      futurePhases: futurePhases.map(p => ({
+        ...p,
+        est: e.status === 'estimated' || p.status === 'estimated',
+        action: cfg ? cfg.act(p) : (p.label || p.type)
+      }))
+    });
   }
-  return out.sort((a, b) => a.start - b.start || a.end - b.end || a.title.localeCompare(b.title, 'zh'));
+  return out.sort((a, b) => a.firstStart - b.firstStart || a.displayName.localeCompare(b.displayName, 'zh'));
+}
+
+function visibleEvents(all) {
+  return all.filter(e => {
+    if (!showSkipped && store.skipped[e.id]) return false;
+    if (onlyShanghai && e.location !== '上海线下') return false;
+    if (hideAIBan && e.aiBan) return false;
+    return true;
+  });
+}
+
+function shortCountdown(e) {
+  const p = e.futurePhases[0];
+  const diff = dayN(p.start) - today;
+  if (p.est) return `${Number(p.start.slice(5, 7))}月`;
+  if (diff <= 0) return '进行中';
+  if (diff <= 60) return `${diff}天`;
+  return `${Number(p.start.slice(5, 7))}月`;
+}
+
+function phaseDateLabel(p) {
+  if (p.est) {
+    const m1 = Number(p.start.slice(5, 7)), m2 = Number(p.end.slice(5, 7));
+    if (p.end.slice(0, 7) === p.start.slice(0, 7) && dayN(p.end) - dayN(p.start) >= 20) return `${p.start.slice(0,4)}.${String(m1).padStart(2,'0')} 预计`;
+    if (m1 !== m2 && dayN(p.end) - dayN(p.start) >= 40) return `${p.start.slice(0,4)}.${m1}–${m2}月`;
+    return `${md(p.start)}–${md(p.end)}`;
+  }
+  return p.start === p.end ? `${p.start.slice(0,4)}.${md(p.start)}` : `${md(p.start)} – ${md(p.end)}`;
 }
 
 function toast(msg) {
@@ -508,323 +530,305 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(() => { $('toast').hidden = true; }, 2200);
 }
 
-/* Month Calendar Renderer (Google Calendar 7-column Grid with Multi-day Spanning Bars) */
-function renderMonth(items) {
-  $('cur-title').textContent = `${curYear}年 ${curMonth + 1}月`;
-  const mStart = ymd(curYear, curMonth, 1);
-  const mEnd = ymd(curYear, curMonth + 1, 1) - 1;
+/* Render Left Sidebar (Grouped like Antigravity / Codex) */
+function renderSidebar(list) {
+  $('nav-overview').classList.toggle('active', selectedId === null);
+  $('foot-today').textContent = `今天 ${isoOf(today).replaceAll('-','.')}`;
+  $('btn-toggle-skip').textContent = showSkipped ? '隐藏已划掉' : '显示已划掉';
 
-  // Separate "Whole-month estimated reference windows" into clean top strip (so daily cells stay super readable!)
-  const monthEsts = items.filter(it => it.isWholeMonthEst && it.start <= mEnd && it.end >= mStart);
-  const banner = $('month-banner');
-  banner.replaceChildren();
-  if (monthEsts.length) {
-    banner.hidden = false;
-    banner.append(el('div', 'mb-label', `本月待官宣 / 参考窗口（具体日期待官网公布，点击看详情）：`));
-    const wrap = el('div', 'mb-items');
-    for (const it of monthEsts) {
-      const b = el('button', 'mb-pill', `${it.title} · ${it.action}`);
-      b.addEventListener('click', () => openDetail(it));
-      wrap.append(b);
-    }
-    banner.append(wrap);
-  } else {
-    banner.hidden = true;
+  const groups = [
+    { label: '近期（12月 — 1月）', items: [] },
+    { label: '春季主战（3月 — 5月）', items: [] },
+    { label: '夏秋赛程（6月 — 12月）', items: [] }
+  ];
+  for (const e of list) {
+    const ym = e.futurePhases[0].start.slice(0, 7);
+    if (ym <= '2027-02') groups[0].items.push(e);
+    else if (ym <= '2027-05') groups[1].items.push(e);
+    else groups[2].items.push(e);
   }
 
-  // Exact dated items (including short estimated weeks like GGJ Jan 25-31) drawn directly on day cells!
-  const gridItems = items.filter(it => !it.isWholeMonthEst);
-
-  // Build Monday-first weeks covering the month
-  const firstDow = (new Date(mStart * DAY).getUTCDay() + 6) % 7; // Mon=0 .. Sun=6
-  const gridStart = mStart - firstDow;
-  const lastDow = (new Date(mEnd * DAY).getUTCDay() + 6) % 7;
-  const gridEnd = mEnd + (6 - lastDow);
-  const totalWeeks = Math.round((gridEnd - gridStart + 1) / 7);
-
-  const weeksBox = $('m-weeks');
-  weeksBox.replaceChildren();
-
-  for (let w = 0; w < totalWeeks; w++) {
-    const wStart = gridStart + w * 7;
-    const wEnd = wStart + 6;
-    const weekEl = el('div', 'm-week');
-
-    for (let d = 0; d < 7; d++) {
-      const dn = wStart + d;
-      const dt = new Date(dn * DAY);
-      const inM = dt.getUTCMonth() === curMonth && dt.getUTCFullYear() === curYear;
-      const cell = el('div', 'm-cell' + (!inM ? ' out' : '') + (dn < today ? ' past' : '') + (dn === today ? ' is-today' : ''));
-      const dayText = dt.getUTCDate() === 1 ? `${dt.getUTCMonth() + 1}月1日` : String(dt.getUTCDate());
-      cell.append(el('span', 'm-daynum', dayText));
-      weekEl.append(cell);
-    }
-
-    // Event bars spanning days in this week
-    const weekEvs = gridItems.filter(it => it.start <= wEnd && it.end >= wStart);
-    if (weekEvs.length) {
-      const layer = el('div', 'm-ev-layer');
-      for (const it of weekEvs) {
-        const c1 = Math.max(0, it.start - wStart) + 1; // 1..7
-        const c2 = Math.min(6, it.end - wStart) + 2;   // 2..8
-        const cls = 'm-ev' + (it.isDeadline ? ' dl' : it.est ? ' est' : '');
-        const continuesLeft = it.start < wStart;
-        const bar = el('button', cls, (continuesLeft ? '← ' : '') + `${it.title}：${it.action}`);
-        bar.style.gridColumn = `${c1} / ${c2}`;
-        bar.title = `${it.title} · ${it.action} (${isoOf(it.origStart)} — ${isoOf(it.end)})`;
-        bar.addEventListener('click', () => openDetail(it));
-        layer.append(bar);
-      }
-      weekEl.append(layer);
-    }
-    weeksBox.append(weekEl);
-  }
-}
-
-/* Cross-Year Overview (2026.12 + Full 2027 = 13 Months) */
-function renderYear(items) {
-  $('cur-title').textContent = '2026.12 — 2027 全年总览';
-  const box = $('view-year');
+  const box = $('side-list');
   box.replaceChildren();
-  const grid = el('div', 'year-grid');
-
-  for (let i = 0; i < 13; i++) {
-    const start = ymd(2026, 11 + i, 1);
-    const end = ymd(2026, 12 + i, 1) - 1;
-    const dt = new Date(start * DAY);
-    const y = dt.getUTCFullYear(), m = dt.getUTCMonth();
-    const mItems = items.filter(it => it.start <= end && it.end >= start);
-
-    const card = el('div', 'ym-card' + (mItems.length ? ' has-items' : ''));
-    const head = el('div', 'ym-head');
-    head.append(el('b', '', `${y}年 ${m + 1}月`), el('small', '', mItems.length ? `${mItems.length} 件事` : '空闲'));
-    card.append(head);
-
-    if (mItems.length) {
-      const list = el('div', 'ym-list');
-      for (const it of mItems) {
-        const r = el('div', 'ym-row' + (it.isDeadline ? ' dl' : it.est ? ' est' : ''));
-        const dTxt = it.isWholeMonthEst ? '本月参考' : (it.origStart === it.end ? md(isoOf(it.end)) : `${md(isoOf(it.origStart))}–${md(isoOf(it.end))}`);
-        r.append(el('span', 'd', dTxt), el('span', '', `${it.title} · ${it.action}`));
-        list.append(r);
-      }
-      card.append(list);
-    } else {
-      card.append(el('div', 'ym-empty', '本月无排期，适合专心打磨原型'));
-    }
-    card.addEventListener('click', () => { curYear = y; curMonth = m; view = 'month'; renderAll(); });
-    grid.append(card);
-  }
-  box.append(grid);
-}
-
-/* Schedule List View (Strictly Future, Month-grouped) */
-function renderSchedule(items) {
-  $('cur-title').textContent = '未来日程表（仅今天之后）';
-  const box = $('view-sched');
-  box.replaceChildren();
-  const groups = new Map();
-  for (const it of items) {
-    const ym = isoOf(it.start).slice(0, 7);
-    if (!groups.has(ym)) groups.set(ym, []);
-    groups.get(ym).push(it);
-  }
-  for (const [ym, list] of groups.entries()) {
-    const [y, m] = ym.split('-');
-    const sec = el('div', 'sc-month');
-    sec.append(el('div', 'sc-mh', `${y} 年 ${Number(m)} 月`));
-    for (const it of list) {
-      const row = el('div', 'sc-row');
-      const dTxt = it.isWholeMonthEst ? `${Number(m)}月参考` : (it.origStart === it.end ? md(isoOf(it.end)) : `${md(isoOf(it.origStart))} – ${md(isoOf(it.end))}`);
-      row.append(el('div', 'sc-date' + (it.isDeadline ? ' dl' : it.est ? ' est' : ''), dTxt));
-      const mid = el('div');
-      mid.append(el('div', 'sc-title', it.title), el('div', 'sc-do', it.action));
-      const meta = el('div', 'sc-meta');
-      meta.append(document.createTextNode(`${it.event.location || ''}${it.event.eligibility === '限在校生' ? ' · 限在校生' : ''}`));
-      if (it.aiBan) meta.append(el('span', 'ban', ' · 明文禁AI'));
-      if (store.notes[it.event.id]?.trim()) meta.append(document.createTextNode(` · 备注：${store.notes[it.event.id].trim()}`));
-      mid.append(meta);
-      row.append(mid);
-      if (safeURL(it.event.source_url)) {
-        const a = el('a', 'sc-open', '官网 ↗');
-        a.href = safeURL(it.event.source_url); a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.addEventListener('click', ev => ev.stopPropagation());
-        row.append(a);
-      }
-      row.addEventListener('click', () => openDetail(it));
-      sec.append(row);
+  for (const g of groups) {
+    if (!g.items.length) continue;
+    const sec = el('div', 'side-group');
+    const h = el('div', 'side-gtitle');
+    h.append(el('span', '', g.label), el('span', '', String(g.items.length)));
+    sec.append(h);
+    for (const e of g.items) {
+      const b = el('button', 'nav-item' + (selectedId === e.id ? ' active' : '') + (store.skipped[e.id] ? ' skipped' : ''));
+      const cd = shortCountdown(e);
+      const tCls = 'nav-time' + (/天|进行中/.test(cd) && dayN(e.futurePhases[0].start) - today <= 21 ? ' urgent' : '');
+      b.append(el('span', 'nav-name', e.displayName), el('span', tCls, cd));
+      b.addEventListener('click', () => {
+        selectedId = e.id;
+        $('sidebar').classList.remove('open');
+        renderAll();
+      });
+      sec.append(b);
     }
     box.append(sec);
   }
 }
 
-/* Sidebar Mini Calendar & Quick Month Jump */
-function renderSidebar(items) {
-  $('mini-title').textContent = `${curYear}年 ${curMonth + 1}月`;
-  const mg = $('mini-grid');
-  mg.replaceChildren();
-  for (const d of ['一','二','三','四','五','六','日']) mg.append(el('div', 'mini-dow', d));
-
-  const mStart = ymd(curYear, curMonth, 1);
-  const firstDow = (new Date(mStart * DAY).getUTCDay() + 6) % 7;
-  const gStart = mStart - firstDow;
-  const exactItems = items.filter(it => !it.isWholeMonthEst);
-
-  for (let i = 0; i < 42; i++) {
-    const dn = gStart + i;
-    const dt = new Date(dn * DAY);
-    const inM = dt.getUTCMonth() === curMonth;
-    const hit = exactItems.filter(it => it.start <= dn && it.end >= dn);
-    const hasDl = hit.some(it => it.isDeadline && it.end === dn);
-    const b = el('button', 'mini-day' + (!inM ? ' out' : '') + (dn === today ? ' today' : '') + (hit.length ? ' has-ev' : '') + (hasDl ? ' has-dl' : ''), String(dt.getUTCDate()));
-    b.addEventListener('click', () => {
-      curYear = dt.getUTCFullYear(); curMonth = dt.getUTCMonth(); view = 'month'; renderAll();
-    });
-    mg.append(b);
-  }
-
-  // Quick Jump Months with Events
-  const jl = $('jump-list');
-  jl.replaceChildren();
-  for (let i = 0; i < 13; i++) {
-    const start = ymd(2026, 11 + i, 1);
-    const end = ymd(2026, 12 + i, 1) - 1;
-    const dt = new Date(start * DAY);
-    const y = dt.getUTCFullYear(), m = dt.getUTCMonth();
-    const cnt = items.filter(it => it.start <= end && it.end >= start).length;
-    if (!cnt) continue;
-    const b = el('button', 'jump-btn' + (view === 'month' && curYear === y && curMonth === m ? ' active' : ''));
-    b.append(el('span', '', `${y}年 ${m + 1}月`), el('small', '', `${cnt} 项`));
-    b.addEventListener('click', () => {
-      curYear = y; curMonth = m; view = 'month';
-      if (window.innerWidth <= 860) $('sidebar').classList.add('collapsed');
-      renderAll();
-    });
-    jl.append(b);
-  }
+/* Render Center Overview: Clean Vertical Cross-Year Timeline */
+function renderOverview(list) {
+  $('crumb').innerHTML = `跨年总时间轴 <span>/</span> 2026.12 — 2027.12`;
+  $('composer-wrap').hidden = true;
+  const col = $('main-col');
+  col.replaceChildren();
 
   const gradLeft = dayN('2027-06-30') - today;
-  const syncTxt = updateLog.checked_at ? SH_DT.format(Date.parse(updateLog.checked_at)) : '本地';
-  $('grad-note').innerHTML = `今天 <b>${isoOf(today).replaceAll('-','.')}</b><br>在校资格剩余 <b>${gradLeft} 天</b>（至 2027.06）<br>上次自动更新：${syncTxt}`;
+  const head = el('div', 'ov-head');
+  head.append(el('h1', '', '跨年赛事行动时间轴'));
+  const p = el('p');
+  p.innerHTML = `只显示今天（<code>${isoOf(today)}</code>）以后的赛程 · 在校生资格还剩 <code>${gradLeft} 天</code>（至 2027.06）· 共 <code>${list.length} 场</code>`;
+  head.append(p);
+  col.append(head);
+
+  if (!list.length) {
+    col.append(el('p', 'det-prose', '当前筛选下没有赛事。'));
+    return;
+  }
+
+  // Group by the month each competition's next stage begins
+  const byMonth = new Map();
+  for (const e of list) {
+    const key = e.futurePhases[0].start.slice(0, 7);
+    if (!byMonth.has(key)) byMonth.set(key, []);
+    byMonth.get(key).push(e);
+  }
+
+  const nowYM = isoOf(today).slice(0, 7);
+  for (const [ym, evs] of byMonth.entries()) {
+    const [y, m] = ym.split('-');
+    const mb = el('section', 'month-block' + (ym === nowYM ? ' is-now' : ''));
+    mb.append(el('span', 'month-dot'));
+    const mt = el('div', 'month-title');
+    mt.append(el('b', '', `${y} 年 ${Number(m)} 月`), el('small', '', ym === nowYM ? '本月' : `${evs.length} 场`));
+    mb.append(mt);
+
+    for (const e of evs) {
+      const card = el('div', 'ev-block');
+      const top = el('div', 'ev-top');
+      top.append(el('div', 'ev-title', e.displayName));
+      const meta = el('div', 'ev-meta');
+      meta.append(document.createTextNode(`${e.location}${e.eligibility === '限在校生' ? ' · 限在校生' : ''}`));
+      if (e.aiBan) meta.append(el('span', 'ban', ' · 明文禁AI'));
+      top.append(meta);
+      card.append(top);
+
+      // List EVERY future stage on its own readable line!
+      const sl = el('div', 'step-list');
+      for (const ph of e.futurePhases) {
+        const sr = el('div', 'step-row');
+        const isDl = !ph.est && ph.deadline;
+        sr.append(el('div', 'step-date' + (isDl ? ' dl' : ''), phaseDateLabel(ph)));
+        const sw = el('div', 'step-what', ph.action);
+        if (isDl) sw.append(el('span', 'dl-tag', '死线'));
+        else if (ph.est) sw.append(el('span', 'est-tag', '往年参考'));
+        sr.append(sw);
+        sl.append(sr);
+      }
+      card.append(sl);
+
+      const userNotes = store.notes[e.id];
+      if (Array.isArray(userNotes) && userNotes.length) {
+        card.append(el('div', 'ev-memo', `我的记录（${userNotes.length} 条）：${userNotes[userNotes.length - 1]}`));
+      }
+      card.addEventListener('click', () => { selectedId = e.id; renderAll(); });
+      mb.append(card);
+    }
+    col.append(mb);
+  }
 }
 
-/* Detail Dialog */
-function openDetail(it) {
-  const e = it.event;
-  const dlg = $('detail-dlg');
-  dlg.replaceChildren();
+/* Render Center Single Competition View (Codex Thread Style) */
+function renderDetail(e) {
+  $('crumb').innerHTML = `<button id="back-ov" style="color:var(--text-2)">跨年总时间轴</button> <span>/</span> ${e.displayName}`;
+  $('back-ov').addEventListener('click', () => { selectedId = null; renderAll(); });
+  $('composer-wrap').hidden = false;
 
-  const head = el('div', 'dlg-head');
-  head.append(el('h2', '', e.name));
-  const xb = el('button', 'ico-btn', '×'); xb.addEventListener('click', closeDlgs);
-  head.append(xb);
-  dlg.append(head);
+  const col = $('main-col');
+  col.replaceChildren();
 
-  const addRow = (k, v, isHtml) => {
-    const r = el('div', 'dlg-row');
-    r.append(el('div', 'dlg-k', k));
-    const dv = el('div', 'dlg-v');
-    if (isHtml) dv.innerHTML = v; else dv.textContent = v;
-    r.append(dv);
-    dlg.append(r);
-  };
+  const dh = el('div', 'det-head');
+  dh.append(el('h1', '', e.name));
+  const sub = el('div', 'det-sub');
+  sub.append(el('span', 'chip', e.location || '线上'));
+  sub.append(el('span', 'chip', e.eligibility || '不限身份'));
+  sub.append(el('span', 'chip', e.status === 'confirmed' ? '已官宣确切日期' : '往年参考窗口，点官网核实'));
+  if (e.aiBan) sub.append(el('span', 'chip ban', '明文禁止生成式AI'));
+  dh.append(sub);
+  col.append(dh);
 
-  const p = it.phase;
-  const timeStr = (p.start === p.end ? p.start : `${p.start} 至 ${p.end}`) + (p.deadline_at ? `\n精确截止：${SH_DT.format(Date.parse(p.deadline_at))}（上海时间）` : '');
-  addRow('时间', timeStr);
-  addRow('要干什么', it.action);
-  addRow('硬条件', `${e.location || '未注明'} ｜ ${e.eligibility || '不限身份'}${it.aiBan ? ' ｜ <span class="red">明文禁止生成式AI</span>' : ''}`, true);
+  // Stage Table
+  const s1 = el('div', 'det-sec');
+  s1.append(el('h2', '', '接下来每个时间点要干什么'));
+  const sl = el('div', 'step-list');
+  for (const ph of e.futurePhases) {
+    const sr = el('div', 'step-row');
+    const isDl = !ph.est && ph.deadline;
+    const dText = ph.start === ph.end ? ph.start : `${ph.start} 至 ${ph.end}`;
+    sr.append(el('div', 'step-date' + (isDl ? ' dl' : ''), dText));
+    const sw = el('div', 'step-what', ph.action + (ph.deadline_at ? ` · 精确截止 ${SH_DT.format(Date.parse(ph.deadline_at))} 上海时间` : ''));
+    if (isDl) sw.append(el('span', 'dl-tag', '死线'));
+    sr.append(sw);
+    sl.append(sr);
+  }
+  s1.append(sl);
+  col.append(s1);
+
   if (e.value_note || e.basis || e.notes) {
-    addRow('详细说明', [e.value_note, e.basis, e.notes].filter(Boolean).join('\n'));
+    const s2 = el('div', 'det-sec');
+    s2.append(el('h2', '', '为什么打这场 & 规则说明'));
+    s2.append(el('p', 'det-prose', [e.value_note, e.basis, e.notes].filter(Boolean).join('\n\n')));
+    col.append(s2);
   }
 
-  const nr = el('div', 'dlg-row');
-  nr.append(el('div', 'dlg-k', '我的备注'));
-  const inp = el('input', 'dlg-inp');
-  inp.placeholder = '记一句自己的安排、找谁组队…（自动保存）';
-  inp.value = store.notes[e.id] || '';
-  inp.addEventListener('input', () => { store.notes[e.id] = inp.value; saveStore(); });
-  inp.addEventListener('change', renderAll);
-  const nv = el('div', 'dlg-v'); nv.append(inp); nr.append(nv);
-  dlg.append(nr);
-
-  const foot = el('div', 'dlg-foot');
-  const lg = el('div', 'dlg-grp');
-  const hideBtn = el('button', 'gbtn', '隐藏不打这场');
-  hideBtn.addEventListener('click', () => {
-    store.hidden[e.id] = true; saveStore(); closeDlgs(); renderAll(); toast('已从日历隐藏');
-  });
-  lg.append(hideBtn);
-  if (e._custom) {
-    const del = el('button', 'gbtn', '删除自建');
-    del.addEventListener('click', () => {
-      store.custom = store.custom.filter(x => x.id !== e.id); saveStore(); closeDlgs(); renderAll(); toast('已删除');
+  // Personal notes bubbles (Codex chat style)
+  const notes = Array.isArray(store.notes[e.id]) ? store.notes[e.id] : [];
+  if (notes.length) {
+    const s3 = el('div', 'det-sec');
+    s3.append(el('h2', '', '我的备忘与待办'));
+    const th = el('div', 'notes-thread');
+    notes.forEach((txt, idx) => {
+      const b = el('div', 'note-bubble');
+      b.append(el('span', '', txt));
+      const del = el('button', '', '×');
+      del.addEventListener('click', () => {
+        store.notes[e.id].splice(idx, 1); saveStore(); renderAll();
+      });
+      b.append(del);
+      th.append(b);
     });
-    lg.append(del);
+    s3.append(th);
+    col.append(s3);
   }
-  const rg = el('div', 'dlg-grp');
-  if (safeURL(e.source_url)) {
-    const a = el('a', 'gbtn primary', '打开官网 ↗');
-    a.href = safeURL(e.source_url); a.target = '_blank'; a.rel = 'noopener noreferrer';
-    rg.append(a);
-  }
-  foot.append(lg, rg);
-  dlg.append(foot);
-
-  $('mask').hidden = false; dlg.hidden = false;
 }
 
-function closeDlgs() {
-  $('mask').hidden = true; $('detail-dlg').hidden = true; $('add-dlg').hidden = true;
+/* Render Right Rail (Codex Style Output & Sources Panel) */
+function renderRightRail(all, current) {
+  const rail = $('right-rail');
+  rail.replaceChildren();
+
+  if (current) {
+    const c1 = el('div', 'rcard');
+    c1.append(el('h3', '', '操作'));
+    if (safeURL(current.source_url)) {
+      const a = el('a', 'rbtn primary', '打开官网 / 报名页 ↗');
+      a.href = safeURL(current.source_url); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.style.display = 'grid'; a.style.placeItems = 'center';
+      c1.append(a);
+    }
+    const sk = el('button', 'rbtn', store.skipped[current.id] ? '恢复显示这场' : '划掉（不打这场）');
+    sk.addEventListener('click', () => {
+      if (store.skipped[current.id]) delete store.skipped[current.id]; else store.skipped[current.id] = true;
+      saveStore();
+      if (store.skipped[current.id] && !showSkipped) selectedId = null;
+      renderAll();
+      toast(store.skipped[current.id] ? '已划掉这场' : '已恢复显示');
+    });
+    c1.append(sk);
+    if (current._custom) {
+      const dl = el('button', 'rbtn', '删除自建条目');
+      dl.addEventListener('click', () => {
+        store.custom = store.custom.filter(x => x.id !== current.id);
+        selectedId = null; saveStore(); renderAll(); toast('已删除');
+      });
+      c1.append(dl);
+    }
+    rail.append(c1);
+
+    const sources = [current.source_url, ...(current.additional_sources || [])].map(safeURL).filter((u, i, arr) => u && arr.indexOf(u) === i);
+    if (sources.length) {
+      const c2 = el('div', 'rcard');
+      c2.append(el('h3', '', '来源'));
+      for (const u of sources) {
+        const a = el('a', 'rlink', `↗ ${new URL(u).hostname}${new URL(u).pathname.slice(0, 22)}`);
+        a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        c2.append(a);
+      }
+      rail.append(c2);
+    }
+  } else {
+    const gradLeft = dayN('2027-06-30') - today;
+    const c1 = el('div', 'rcard');
+    c1.append(el('h3', '', '当前状态'));
+    const st = el('div', 'rstat');
+    st.innerHTML = `今天 <b>${isoOf(today).replaceAll('-','.')}</b><br>在校资格剩 <b>${gradLeft} 天</b><br>待关注比赛 <b>${all.length} 场</b>`;
+    c1.append(st);
+    rail.append(c1);
+
+    const c2 = el('div', 'rcard');
+    c2.append(el('h3', '', '常用来源'));
+    const fixed = [
+      ['indienova 活动日历', 'https://indienova.com/events'],
+      ['itch.io 热门 Jam', 'https://itch.io/jams/upcoming'],
+      ['GGJ 2027 地图', 'https://globalgamejam.org/map/2027'],
+      ['机核 BOOOM', 'https://www.gcores.com/booom/game_jam'],
+      ['CiGA / indiePlay', 'https://www.ciga.me/'],
+      ['Steamworks 新品节', 'https://partner.steamgames.com/doc/marketing/upcoming_events']
+    ];
+    for (const [name, u] of fixed) {
+      const a = el('a', 'rlink', `↗ ${name}`);
+      a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      c2.append(a);
+    }
+    rail.append(c2);
+
+    if (updateLog.checked_at) {
+      const c3 = el('div', 'rcard');
+      c3.append(el('h3', '', '自动同步'));
+      c3.append(el('div', 'rstat', `每日 08:30 自动抓官网\n上次：${SH_DT.format(Date.parse(updateLog.checked_at))}`));
+      c3.querySelector('.rstat').style.whiteSpace = 'pre-line';
+      rail.append(c3);
+    }
+  }
 }
 
 function renderAll() {
-  $('ico-day').textContent = String(todayDate.getUTCDate());
-  const items = getFutureItems();
-  renderSidebar(items);
-  $('view-month').hidden = view !== 'month';
-  $('view-year').hidden = view !== 'year';
-  $('view-sched').hidden = view !== 'sched';
-  $('tab-month').setAttribute('aria-pressed', String(view === 'month'));
-  $('tab-year').setAttribute('aria-pressed', String(view === 'year'));
-  $('tab-sched').setAttribute('aria-pressed', String(view === 'sched'));
-  if (view === 'month') renderMonth(items);
-  else if (view === 'year') renderYear(items);
-  else renderSchedule(items);
+  const all = cleanFutureEvents();
+  const vis = visibleEvents(all);
+  $('btn-filter-sh').classList.toggle('on', onlyShanghai);
+  $('btn-filter-ai').classList.toggle('on', hideAIBan);
+  renderSidebar(vis);
+  const current = selectedId ? all.find(x => x.id === selectedId) : null;
+  if (!current) selectedId = null;
+  if (current) renderDetail(current); else renderOverview(vis);
+  renderRightRail(vis, current);
 }
 
-/* Controls */
-$('btn-menu').addEventListener('click', () => $('sidebar').classList.toggle('collapsed'));
-$('btn-today').addEventListener('click', () => {
-  curYear = todayDate.getUTCFullYear(); curMonth = todayDate.getUTCMonth(); view = 'month'; renderAll();
-});
-function shiftMonth(delta) {
-  const d = new Date(Date.UTC(curYear, curMonth + delta, 1));
-  curYear = d.getUTCFullYear(); curMonth = d.getUTCMonth();
-  if (view !== 'month') view = 'month';
+/* Bindings */
+$('nav-overview').addEventListener('click', () => { selectedId = null; $('sidebar').classList.remove('open'); renderAll(); });
+$('btn-filter-sh').addEventListener('click', () => { onlyShanghai = !onlyShanghai; renderAll(); });
+$('btn-filter-ai').addEventListener('click', () => { hideAIBan = !hideAIBan; renderAll(); });
+$('btn-toggle-skip').addEventListener('click', () => { showSkipped = !showSkipped; renderAll(); });
+$('btn-mob-menu').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+
+$('note-form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  if (!selectedId) return;
+  const v = $('note-input').value.trim();
+  if (!v) return;
+  if (!Array.isArray(store.notes[selectedId])) store.notes[selectedId] = [];
+  store.notes[selectedId].push(v);
+  saveStore();
+  $('note-input').value = '';
   renderAll();
-}
-$('btn-prev').addEventListener('click', () => shiftMonth(-1));
-$('btn-next').addEventListener('click', () => shiftMonth(1));
-$('mini-prev').addEventListener('click', () => shiftMonth(-1));
-$('mini-next').addEventListener('click', () => shiftMonth(1));
-
-$('tab-month').addEventListener('click', () => { view = 'month'; renderAll(); });
-$('tab-year').addEventListener('click', () => { view = 'year'; renderAll(); });
-$('tab-sched').addEventListener('click', () => { view = 'sched'; renderAll(); });
-
-$('ck-confirmed').addEventListener('change', renderAll);
-$('ck-estimated').addEventListener('change', renderAll);
-$('ck-aiban').addEventListener('change', renderAll);
-
-$('btn-create').addEventListener('click', () => {
-  $('fs').value = isoOf(today + 3); $('fe').value = isoOf(today + 5);
-  $('mask').hidden = false; $('add-dlg').hidden = false;
 });
-$('add-x').addEventListener('click', closeDlgs);
-$('add-cancel').addEventListener('click', closeDlgs);
-$('mask').addEventListener('click', closeDlgs);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDlgs(); });
+
+function closeAdd() { $('mask').hidden = true; $('add-modal').hidden = true; }
+$('btn-new').addEventListener('click', () => {
+  $('sidebar').classList.remove('open');
+  $('fs').value = isoOf(today + 3); $('fe').value = isoOf(today + 5);
+  $('mask').hidden = false; $('add-modal').hidden = false;
+});
+$('add-x').addEventListener('click', closeAdd);
+$('add-cancel').addEventListener('click', closeAdd);
+$('mask').addEventListener('click', closeAdd);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAdd(); $('sidebar').classList.remove('open'); } });
 
 $('add-form').addEventListener('submit', ev => {
   ev.preventDefault();
@@ -836,18 +840,17 @@ $('add-form').addEventListener('submit', ev => {
     name: $('fn').value.trim(),
     location: $('floc').value,
     eligibility: '不限身份',
-    status: 'confirmed',
+    status: $('fst').value,
     source_url: $('furl').value.trim(),
     value_note: $('fdo').value.trim(),
-    phases: [{ type: 'submission', label: $('fdo').value.trim(), start: s, end: e, deadline: $('fdl').value === '1' }]
+    phases: [{ type: 'submission', label: $('fdo').value.trim(), start: s, end: e, deadline: true }]
   });
   saveStore();
   $('add-form').reset();
-  closeDlgs();
-  const dt = new Date(dayN(s) * DAY);
-  curYear = dt.getUTCFullYear(); curMonth = dt.getUTCMonth(); view = 'month';
+  closeAdd();
+  selectedId = id;
   renderAll();
-  toast('已添加到日历');
+  toast('已添加');
 });
 
 renderAll();
