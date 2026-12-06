@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>独立游戏赛事雷达 · 上海</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#111925;--panel2:#152031;--border:#293546;--fine:#202d3d;--text:#ebf1fa;--muted:#a4b1c2;--faint:#8a9bae;--lime:#b6ed8e;--blue:#83b5ff;--orange:#ffb277;--violet:#bd9bff;--red:#ff737a;--label-width:292px;--mono:Consolas,"SFMono-Regular","Courier New",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.5}
+button,a,select{font:inherit}
+button{color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+a{color:inherit}button:disabled{cursor:default;color:var(--faint);opacity:.65}
+[hidden]{display:none!important}
+.topbar{border-bottom:1px solid var(--fine);background:#0e151f}
+.wrap{width:min(1500px,100%);padding-inline:clamp(16px,3.6vw,64px);margin:auto}
+.topbar>.wrap,.brand,.brandmark,.nav,.header-actions,.date-place,.buttons,.section-head,.title-line,.metrics,.filter-options,.timeline-controls,.legend,.range-step,.legend-item,.axis-info,.item-title,.pop-top,.pop-link,.card-meta,.footline,.hero-meta,.empty-note{display:flex;align-items:center}
+.topbar>.wrap{min-height:64px;gap:28px}
+.brand{gap:11px;font-size:15px;font-weight:700;white-space:nowrap;letter-spacing:.02em}
+.brandmark{position:relative;width:32px;height:32px;border-radius:9px;justify-content:center;background:var(--lime);color:#1b3325;overflow:hidden}
+.brandmark i,.brandmark i::before{display:block;width:20px;height:20px;border:1.6px solid currentColor;border-radius:50%}
+.brandmark i::before{content:"";width:9px;height:9px;margin:4px}
+.brandmark::after{content:"";position:absolute;width:11px;height:2px;background:currentColor;transform:translate(4px,-4px) rotate(-45deg);box-shadow:0 1px 0 var(--lime)}
+.nav{gap:5px;align-self:stretch}
+.nav button{font-size:13px;padding:0 13px;position:relative;color:var(--muted)}
+.nav button[aria-pressed=true]{color:var(--text);font-weight:650}
+.nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:13px;right:13px;height:2px;border-radius:2px;background:var(--lime)}
+.header-actions{margin-left:auto;gap:14px}
+.date-place{font-size:12px;color:var(--muted);gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px #b6ed8e42;flex:none}
+.action,.small-action,.pill,.range-step button,.pop-close{border:1px solid var(--border);border-radius:7px;background:#1a2533}
+.action{padding:8px 13px;font-size:13px;display:inline-flex;gap:8px;align-items:center;font-weight:650}
+.action:hover,.small-action:hover,.range-step button:hover,.pop-close:hover{background:#27364a}
+.action .ico{font-size:17px;line-height:15px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:34px 0 26px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3vw,46px);font-weight:730;letter-spacing:-.065em;line-height:1.25}
+.hero-meta{flex-wrap:wrap;gap:8px 13px;font-size:12px;color:var(--muted);margin-top:11px}
+.hero-meta .student{padding:1px 7px;border:1px solid #375040;border-radius:4px;color:#c2dfa9;background:#15241d}
+.metrics{gap:clamp(20px,3vw,50px)}
+.metric strong{display:block;font:600 clamp(25px,2.4vw,35px)/1.2 var(--mono);letter-spacing:-.05em}
+.metric small{font-size:12px;color:var(--muted);white-space:nowrap}
+.metric:nth-child(2) strong{color:var(--lime)}
+.metric:nth-child(3) strong{color:#bec5d2}
+.section-head{justify-content:space-between;gap:14px;flex-wrap:wrap}
+h2{font-size:19px;letter-spacing:-.035em;font-weight:680}
+.section-head>.note,.note,.section-count{font-size:12px;color:var(--muted)}
+.title-line{gap:10px}
+.title-icon{width:8px;height:8px;background:var(--lime);border-radius:2px;transform:rotate(45deg)}
+.alert-section{margin-bottom:27px}
+.alert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:12px}
+.alert-card{--accent:var(--red);--wash:#281d25;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 12px;padding:15px 18px;text-align:left;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:linear-gradient(115deg,var(--wash),#131c29 75%)}
+.alert-card::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
+.alert-card:hover{border-color:var(--accent)}
+.alert-card:nth-child(2){--accent:#efc473;--wash:#29261e}
+.alert-card:nth-child(3){--accent:var(--lime);--wash:#1d2822}
+.alert-card h3{font-size:15px;font-weight:650;overflow-wrap:anywhere;line-height:1.5}
+.card-meta{gap:7px;font-size:12px;color:var(--muted);margin-top:7px;flex-wrap:wrap}
+.card-meta b{color:var(--accent);font-weight:550}
+.countdown{text-align:right;color:var(--accent);white-space:nowrap}
+.countdown b{font:600 30px/1.15 var(--mono);letter-spacing:-.06em}
+.countdown small{font-size:11px;margin-left:4px}
+.empty-note{border:1px dashed var(--border);border-radius:9px;padding:17px 18px;gap:13px;background:#101822;grid-column:1/-1}
+.empty-note strong{font-size:14px}.empty-note p{font-size:12px;color:var(--muted);margin-top:4px}
+.empty-symbol{font-size:23px;color:var(--faint)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:clip;scroll-margin-top:12px}
+.panel-head{padding:18px 20px 14px}
+.section-count{font-family:var(--mono);font-size:11px;padding:1px 6px;background:#202b38;color:#ced7e7;border-radius:4px;border:1px solid #354255}
+.buttons{gap:9px;flex-wrap:wrap}
+.view-switch{display:inline-flex;gap:3px;background:#0d141f;padding:3px;border-radius:7px;border:1px solid var(--border)}
+.view-switch button{padding:4px 12px;border-radius:4px;font-size:12px;color:var(--muted)}
+.view-switch button[aria-pressed=true]{background:#263a35;color:#d0f5b9;box-shadow:inset 0 0 0 1px #49664d}
+.small-action,.range-step button{padding:5px 9px;font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:11px 20px;padding:13px 20px;border-top:1px solid var(--fine);border-bottom:1px solid var(--fine);background:#101823}
+.filter-group{display:flex;align-items:center;gap:6px;min-height:28px}
+.filter-group>span{color:var(--faint);font-size:11px;white-space:nowrap}
+.filter-options{gap:2px}
+.filter-options button{padding:3px 6px;border-radius:4px;font-size:12px;color:var(--muted);white-space:nowrap;border:1px solid transparent}
+.filter-options button:hover{background:#202d3d}
+.filter-options button[aria-pressed=true]{color:#d4e6f8;background:#233347;border-color:#364d65}
+.timeline-controls{padding:12px 20px;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.range-step,.axis-info,.legend,.legend-item{gap:7px;flex-wrap:wrap}
+.range-step button{padding:1px 7px;background:transparent;color:var(--muted)}
+.range-step .prev,.range-step .next{font:17px/1.35 var(--mono)}
+.period{font:600 12px/1.4 var(--mono);color:#cfd9e8;white-space:nowrap}
+.legend{gap:10px 14px;color:var(--muted);font-size:11px}
+.legend-item{gap:5px;white-space:nowrap}
+.swatch{display:inline-block;width:13px;height:7px;border-radius:2px}
+.registration{--phase:var(--blue);--fill:#304e76}
+.submission{--phase:var(--orange);--fill:#6a4631}
+.showcase{--phase:var(--violet);--fill:#4f3d70}
+.swatch{background:var(--fill);border:1px solid var(--phase)}
+.swatch.estimated{background:#9eabbb2e;border:1px dashed #a2acba}
+.chart-scroll{overflow-x:auto;scrollbar-color:#425267 #101823}
+.chart{min-width:900px;position:relative;font-size:12px;--tick:#283545}
+.chart-line{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr)}
+.row-label,.axis-label{position:sticky;left:0;z-index:3;box-shadow:1px 0 var(--border)}
+.axis-label,.axis{height:53px;background:#172231;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.axis-label{display:flex;align-items:center;padding-left:19px;font-size:12px;color:var(--muted)}
+.axis{position:relative;overflow:hidden}
+.axis-month,.axis-day,.today-tag{position:absolute;white-space:nowrap}
+.axis-month{top:4px;font-size:11px;font-weight:650;color:#d9e2ef;padding-left:5px}
+.axis-day{bottom:5px;font:10px var(--mono);color:var(--faint);padding-left:5px;border-left:1px solid var(--border)}
+.today-tag{bottom:0;background:var(--red);color:#291116;padding:1px 5px;border-radius:4px 4px 0 0;font-size:10px;font-weight:700;z-index:2}
+.chart-row{border-bottom:1px solid var(--fine)}
+.row-label{display:flex;align-items:center;gap:9px;background:var(--panel);padding:9px 13px 9px 15px;min-width:0}
+.chart-row:hover .row-label,.chart-row:hover .plot{background-color:#16202d}
+.row-label.pinned{box-shadow:inset 2px 0 var(--lime),1px 0 var(--border)}
+.star{border:1px solid var(--border);border-radius:6px;width:27px;height:27px;flex:none;color:#8d9aae;font-size:19px;line-height:1;padding:0}
+.star[aria-pressed=true]{color:var(--lime);background:#233127;border-color:#485d41}
+.star:hover{border-color:var(--lime);color:var(--lime)}
+.row-body{min-width:0;text-align:left;padding:1px 0;display:block}
+.row-body b{display:block;font-size:13px;font-weight:620;line-height:1.45;overflow-wrap:anywhere}
+.row-body small{display:block;color:var(--faint);font-size:10px;margin-top:3px}
+.plot{position:relative;min-height:57px;background:#101823;overflow:hidden}
+.vgrid{position:absolute;inset-block:0;width:1px;background:var(--tick);opacity:.7;pointer-events:none}
+.today-line{position:absolute;inset-block:0;width:2px;background:var(--red);z-index:2;pointer-events:none;box-shadow:0 0 5px #ff737a36}
+.bar{position:absolute;z-index:1;height:20px;min-width:3px;padding:0;background:var(--fill);border:1px solid var(--phase);border-radius:4px;color:#f0f4fc;text-align:left;line-height:17px;overflow:hidden;white-space:nowrap}
+.bar .bar-text{font-size:10px;padding:0 5px}
+.bar:hover,.bar:focus-visible{filter:brightness(1.27);z-index:3}
+.bar.estimated{color:#d3dbe6;background:rgba(155,166,181,.2);border:1px dashed #98a4b4}
+.bar.milestone{min-width:7px;border-radius:3px}
+.offscreen{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#95a8bd;font-size:11px;line-height:1.4;padding:2px 6px;border-radius:4px;background:#142130}
+.offscreen:hover{color:var(--text);text-decoration:underline}
+.empty-results{padding:28px 18px;text-align:center;color:var(--muted);font-size:13px}
+.footline{padding:10px 20px;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.footline label{display:flex;align-items:center;gap:7px;cursor:pointer}
+input{accent-color:var(--lime)}
+.footline button{color:var(--lime);padding:2px 0}
+.page-foot{font-size:11px;color:var(--faint);padding:16px 1px 28px}
+.update-details{margin-top:12px;border:1px solid var(--border);border-radius:9px;background:var(--panel);font-size:12px;color:var(--muted)}
+.update-details summary{padding:10px 15px;cursor:pointer;color:var(--text)}
+.update-body{padding:0 15px 13px;overflow-wrap:anywhere}
+.update-body ul{padding-left:20px;margin:5px 0 10px}.update-body li{margin:5px 0}.update-body a{color:var(--blue)}
+.pop-backdrop{position:fixed;inset:0;z-index:11;background:rgba(4,8,14,.62);backdrop-filter:blur(2px)}
+.popover{position:fixed;z-index:12;width:min(370px,calc(100vw - 20px));max-height:min(530px,78vh);overflow:auto;overscroll-behavior:contain;padding:16px;border:1px solid #41546b;border-radius:11px;background:#192536;box-shadow:0 15px 55px #0008;color:var(--text)}
+.pop-top{align-items:flex-start;gap:12px;justify-content:space-between}
+.pop-top h3{font-size:16px;line-height:1.5}
+.pop-close{padding:0 6px;font-size:17px;line-height:24px}
+.pop-tags,.pop-verified{font-size:11px;color:var(--muted);margin:5px 0}
+.pop-value,.pop-note,.pop-basis{font-size:12px;margin:8px 0;line-height:1.55}
+.pop-basis{color:#c5d3e2;border-left:2px solid #7f92a8;padding-left:8px}
+.pop-note{color:var(--muted)}
+.pop-phases{margin:9px 0;padding:4px 0;border-block:1px solid #354356}
+.phase-detail{padding:4px 6px;margin-block:2px;border-radius:4px}
+.phase-detail.active{background:#2a3a50}
+.phase-detail strong,.phase-detail span{display:block;font-size:12px}
+.phase-detail span{color:#beccdd;font:11px/1.55 var(--mono)}
+.pop-link{width:fit-content;border-radius:5px;background:var(--lime);color:#1b331e;padding:5px 10px;text-decoration:none;font-size:12px;font-weight:680;gap:5px;margin-top:8px}
+.pop-sources{font-size:11px;color:var(--muted);margin-top:8px}.pop-sources summary{cursor:pointer}.pop-sources a{display:block;color:var(--blue);width:fit-content;margin:4px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:15;max-width:calc(100% - 24px);background:#233248;border:1px solid #48627b;border-radius:8px;color:var(--text);padding:9px 14px;font-size:13px;box-shadow:0 5px 20px #0005}
+@media(max-width:1100px){:root{--label-width:245px}.wrap{padding-inline:22px}.filters{gap:6px 13px}.filter-options button{padding-inline:5px}.date-place{display:none}}
+@media(max-width:720px){:root{--label-width:124px}.wrap{padding-inline:12px}.topbar>.wrap{gap:9px;min-height:52px}.brand{font-size:13px;gap:6px}.brandmark{width:27px;height:27px}.nav{gap:0}.nav button{padding-inline:7px;font-size:12px}.nav button[aria-pressed=true]::after{left:7px;right:7px}.header-actions{gap:0}.action{padding:5px 8px;font-size:11px;gap:4px}.hero{padding:22px 2px 18px;gap:15px;align-items:flex-start;flex-direction:column}.hero-meta{font-size:11px;margin-top:7px}.metrics{gap:23px}.metric{display:flex;align-items:baseline;gap:6px}.metric strong{font-size:21px}.metric small{font-size:11px}.alert-section{margin-bottom:17px}.alert-grid{gap:7px}.alert-card{padding:11px 14px}.alert-card h3{font-size:13px}.countdown b{font-size:24px}.panel-head,.filters,.timeline-controls,.footline{padding:11px 12px}.panel-head{gap:8px}.section-head>.note{font-size:10px}.view-switch button{padding:4px 7px;font-size:11px}.filters{gap:4px 13px}.filter-group{min-height:23px;gap:3px}.filter-options button{font-size:11px;padding:2px 4px}.legend{gap:7px}.chart{min-width:640px}.row-label{padding-inline:6px;gap:5px}.star{width:20px;height:22px;font-size:14px}.row-body b{font-size:11.5px;line-height:1.35}.axis-label{padding-left:8px;font-size:11px}.plot{min-height:53px}.period{font-size:11px}.timeline-controls{gap:7px}.pop-verified{overflow-wrap:anywhere}.popover{left:12px!important;right:12px!important;bottom:12px!important;top:auto!important;width:auto!important;max-height:76vh;border-radius:14px;padding:16px 16px 20px}}
+@media(max-width:400px){.nav button{padding-inline:4px}.brandmark{display:none}.nav button[aria-pressed=true]::after{left:3px;right:3px}.topbar>.wrap{gap:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+ <div class="brand"><span class="brandmark" aria-hidden="true"><i></i></span>开发者赛历</div>
+ <nav class="nav" aria-label="赛程范围"><button id="nav-all" aria-pressed="true">总览</button><button id="nav-saved" aria-pressed="false">我的赛程 <span id="saved-count">0</span></button></nav>
+ <div class="header-actions"><span class="date-place"><i class="dot"></i>上海时间</span><button id="export" class="action"><span class="ico" aria-hidden="true">⇩</span> 导出日历</button></div>
+</div></header>
+<main class="wrap">
+ <div class="hero"><div><h1>独立游戏赛事雷达</h1><div class="hero-meta"><span id="today-date"></span><span class="student">在校资格至 2027.06</span></div></div>
+ <div class="metrics" aria-label="赛程统计"><div class="metric"><strong id="metric-total">0</strong><small>跟踪赛程</small></div><div class="metric"><strong id="metric-yes">0</strong><small>已官宣</small></div><div class="metric"><strong id="metric-no">0</strong><small>待官宣</small></div></div></div>
+ <section class="alert-section" aria-labelledby="alert-title"><div class="section-head"><div class="title-line"><i class="title-icon" aria-hidden="true"></i><h2 id="alert-title">临近截止</h2></div><span class="note">全库最近的报名与交稿截止 · 上海时间</span></div><div class="alert-grid" id="alerts"></div></section>
+ <section class="panel" id="timeline" aria-labelledby="timeline-title">
+ <div class="section-head panel-head"><div class="title-line"><h2 id="timeline-title">赛事时间轴</h2><span class="section-count" id="result-count">0 场</span></div>
+ <div class="view-switch" aria-label="时间视窗"><button data-view="3" aria-pressed="false">未来 3 个月</button><button data-view="6" aria-pressed="true">未来 6 个月</button><button data-view="12" aria-pressed="false">全年</button></div></div>
+ <div id="filters" class="filters" aria-label="赛事筛选"></div>
+ <div class="timeline-controls"><div class="axis-info"><div class="range-step"><button class="prev" id="prev" aria-label="上一个时间窗口">‹</button><span class="period" id="period"></span><button class="next" id="next" aria-label="下一个时间窗口">›</button><button id="now">回到今天</button></div></div>
+ <div class="legend" aria-label="图例"><span class="legend-item"><i class="swatch registration"></i>报名</span><span class="legend-item"><i class="swatch submission"></i>开发交稿</span><span class="legend-item"><i class="swatch showcase"></i>评审展出</span><span class="legend-item"><i class="swatch estimated"></i>往年同期窗口，点官网核实</span></div></div>
+ <div class="chart-scroll" tabindex="0" aria-label="赛事时间轴，可横向滚动"><div class="chart" id="chart"></div></div>
+ <div class="footline"><label><input type="checkbox" id="history"> 显示已结束赛程</label><button id="reset" hidden>清除筛选</button><span>☆ 收藏后置顶，可导出日历</span></div>
+ </section><details class="update-details"><summary id="update-title">联网更新记录</summary><div class="update-body" id="update-body"></div></details>
+ <details class="update-details"><summary>如何添加我看中的比赛</summary><div class="update-body"><p>编辑仓库中的 events_data.json（在 GitHub 网页直接点编辑，或在本地用文本编辑器修改），复制一条赛事对象加到数组中，换成唯一的 id、比赛名称、举办地、身份要求、价值说明、当届官网 source_url 和核验时间 verified_at。</p><p>有官方日期填 confirmed，逐阶段填 start、end（YYYY-MM-DD）；只有往届参考时填 estimated 并注明依据。提交推送后 GitHub Actions 会自动刷新网页，也可每天早上定时自动抓新公告。</p></div></details><footer class="page-foot" id="freshness"></footer>
+</main>
+<div id="pop-backdrop" class="pop-backdrop" hidden></div><aside class="popover" id="popover" hidden role="dialog" aria-label="赛事详情"></aside><div id="toast" class="toast" role="status" hidden></div>
+<script type="application/json" id="events-data">[{"id":"cusga-2027","series":"cusga","edition":"2027","name":"CUSGA 中国大学生游戏开发创作大赛 · 2027","location":"国内线上","eligibility":"限在校生","value_note":"学生团队可用可玩作品参赛，决赛能向评委现场答辩并展示作品。","source_url":"https://www.ugdap.com/cusga","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-03-01","end":"2027-03-31","label":"留意学生组招募","deadline":false},{"type":"showcase","start":"2027-08-01","end":"2027-08-31","label":"决赛月份参考","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"第六届于 2026 年 3 月启动报名。主办方 UGDAP 公布上海决赛在 8 月 9 日。只展示往届启动与决赛月份。","notes":"2026 届以报名截止日的正式学籍核验全日制在读大学生、研究生。2027 届资格和截止日以新规为准。","window_unit":"month","additional_sources":["https://www.ciga.me/","https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924","https://www.taptap.cn/moment/836529449934523724?group_id=2999"]},{"id":"cusga-2026","series":"cusga","edition":"2026","name":"CUSGA 中国大学生游戏开发创作大赛 · 2026","location":"上海线下","eligibility":"限在校生","value_note":"学生团队可用可玩作品参赛，决赛能向评委现场答辩并展示作品。","source_url":"https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924","category":"大赛","status":"confirmed","phases":[{"type":"showcase","start":"2026-08-09","end":"2026-08-09","label":"上海漕河泾决赛","deadline":false,"milestone":true}],"verified_at":"2026-12-06T05:29:55Z","notes":"主办方 UGDAP 公告的决赛日。此行保留已核实日期；不以决赛日推算学生报名截止日。","monitor_urls":["https://www.ugdap.com/"],"additional_sources":["https://www.ciga.me/","https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924","https://www.taptap.cn/moment/836529449934523724?group_id=2999"]},{"id":"indieplay-2027","series":"indieplay","edition":"2027","name":"indiePlay 中国独立游戏大赛 · 2027","location":"国内线上","eligibility":"不限身份","value_note":"可玩 Demo 能同时争取评委反馈和上海 WePlay 入围区试玩，另设学生作品奖。","source_url":"https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-05-01","end":"2027-07-31","label":"参赛作品征集月份","deadline":false},{"type":"showcase","start":"2027-11-01","end":"2027-11-30","label":"入围现场展示月份","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2026 届于 5 月发布征集，7 月 17 日截件，入围作品随上海 WePlay 于 11 月展出。","notes":"线上提交，入围后现场展示。本届具体资格、平台、奖项与时间等候公告。","window_unit":"month","monitor_urls":["https://www.weplaymore.com/","https://www.ciga.me/indieplay"],"additional_sources":["https://gmhub.com/special/indieplay2026","https://www.ciga.me/indieplay"]},{"id":"indieplay-2026","series":"indieplay","edition":"2026","name":"indiePlay 中国独立游戏大赛 · 2026","location":"国内线上","eligibility":"不限身份","value_note":"可玩 Demo 能同时争取评委反馈和上海 WePlay 入围区试玩，另设学生作品奖。","source_url":"https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q","category":"大赛","status":"confirmed","phases":[{"type":"registration","label":"报名截止（官网 7 月 17 日 24 点）","start":"2026-07-18","end":"2026-07-18","deadline":true,"start_at":"2026-07-18T00:00:00+08:00","end_at":"2026-07-18T00:00:00+08:00","deadline_at":"2026-07-18T00:00:00+08:00","milestone":true},{"type":"showcase","start":"2026-11-21","end":"2026-11-22","label":"入围区现场展示","deadline":false}],"verified_at":"2026-12-06T05:45:06+00:00","notes":"征集截止为 7 月 17 日 24:00；官网未就此处核验的报名开始日提供精确日，故仅绘制截止节点。","monitor_urls":["https://www.weplaymore.com/","https://www.ciga.me/indieplay"],"additional_sources":["https://gmhub.com/special/indieplay2026","https://www.ciga.me/indieplay"]},{"id":"taptap-spotlight-2027","series":"taptap-spotlight","edition":"2027","name":"TapTap 聚光灯 21 天游戏创作挑战 · 2027","location":"国内线上","eligibility":"不限身份","value_note":"三周完成可玩原型，2026 届设百万级总奖池，并提供面向 TapTap 玩家的展示机会。","source_url":"https://www.taptap.cn/moment/842437352541388887","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-09-01","end":"2027-09-30","label":"报名月份参考","deadline":false},{"type":"submission","start":"2027-10-01","end":"2027-10-31","label":"限时创作月份","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2025、2026 两届都在 9 月招募、10 月开发。2027 新一届尚未核实到具体排期。","notes":"参赛身份沿用往届开放条件供筛选。","window_unit":"month","monitor_urls":["https://www.taptap.cn/app/710826/topic?type=official"],"additional_sources":["https://www.taptap.cn/moment/843821543216645719","https://www.taptap.cn/app/710826/topic?type=official","https://www.taptap.cn/moment/713068868611869667"]},{"id":"taptap-spotlight-2026","series":"taptap-spotlight","edition":"2026","name":"TapTap 聚光灯 21 天游戏创作挑战 · 2026","location":"国内线上","eligibility":"不限身份","value_note":"三周完成可玩原型，2026 届设百万级总奖池，并提供面向 TapTap 玩家的展示机会。","source_url":"https://www.taptap.cn/moment/842437352541388887","category":"大赛","status":"confirmed","phases":[{"type":"registration","start":"2026-09-01","end":"2026-09-30","label":"赛事报名","deadline":true},{"type":"submission","start":"2026-10-01","end":"2026-10-21","label":"21 天创作投稿","deadline":true,"deadline_at":"2026-10-21T12:00:00+08:00"},{"type":"showcase","start":"2027-01-01","end":"2027-01-31","label":"颁奖月份 · 确切日期待定","deadline":false,"status":"estimated","precision":"month"}],"verified_at":"2026-12-06T05:29:55Z","notes":"本届颁奖公布到 2027 年 1 月，灰色整月范围用来提示留意公告；具体日期待定。","monitor_urls":["https://www.taptap.cn/app/710826/topic?type=official"],"additional_sources":["https://www.taptap.cn/moment/843821543216645719","https://www.taptap.cn/app/710826/topic?type=official"]},{"id":"gwb-2027","series":"gwb","edition":"2027","name":"腾讯 GWB 独立游戏大奖赛 · 2027","location":"全球线上","eligibility":"不限身份","value_note":"全球独立团队可免费投递可玩版本，入围可争取奖金和线上试玩展示。","source_url":"https://gameinstitute.tencent.com/awards2026","category":"大赛","status":"estimated","phases":[{"type":"submission","start":"2027-04-01","end":"2027-08-31","label":"全球作品征集月份","deadline":false},{"type":"showcase","start":"2027-09-01","end":"2027-11-30","label":"评审月份参考","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2026 全球站从 4 月 18 日起征稿，延期后 8 月 15 日截稿，评审延续至 11 月。","notes":"2026 赛规要求申报使用 AI 的美术、音乐、功能或代码；请核对新一届对应条款。","window_unit":"month","additional_sources":["https://gameinstitute.tencent.com/awards2026/rule"]},{"id":"gwb-2026","series":"gwb","edition":"2026","name":"腾讯 GWB 独立游戏大奖赛 · 2026","location":"全球线上","eligibility":"不限身份","value_note":"全球独立团队可免费投递可玩版本，入围可争取奖金和线上试玩展示。","source_url":"https://gameinstitute.tencent.com/awards2026","category":"大赛","status":"confirmed","phases":[{"type":"submission","label":"全球作品征集","start":"2026-04-18","end":"2026-08-15","deadline":true},{"type":"showcase","label":"初审","start":"2026-08-16","end":"2026-09-15","deadline":false},{"type":"showcase","label":"入围评审","start":"2026-09-16","end":"2026-10-15","deadline":false},{"type":"showcase","label":"终审","start":"2026-10-16","end":"2026-11-24","deadline":false}],"verified_at":"2026-12-06T05:45:06+00:00","notes":"此为腾讯 GWB 国际站赛程。参赛须持有素材权利，提交可玩版本，说明 AI 的使用情况。","additional_sources":["https://gameinstitute.tencent.com/awards2026/rule"]},{"id":"gbits-2027","series":"gbits","edition":"2027","name":"吉比特未来游戏制作人大赛 · 2027","location":"国内线上","eligibility":"限在校生","value_note":"高校团队可以用 Demo 对接制作人导师，入围后有机会参加线下开发与评审。","source_url":"https://gameproducer.g-bits.com/pc/index.html","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-03-01","end":"2027-04-30","label":"留意高校招募","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2025 年第七届 3 月 3 日启动，受邀参赛嘉宾机核当天发布招生消息。吉比特第三届主办方公告的启动日为 2021 年 4 月 2 日。按两届启动月份留意 3–4 月招募。","notes":"官网标为面向全球高校生，线上提交初赛，过去曾在线下组织决赛。毕业资格以新届具体规则为准。","window_unit":"month","additional_sources":["https://www.g-bits.com/zh/news/616.html","https://www.gcores.com/articles/195548"],"monitor_urls":["https://www.g-bits.com/zh/news/616.html"]},{"id":"booom-2027","series":"booom","edition":"2027","name":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027","location":"国内线上","eligibility":"不限身份","value_note":"线上招募队友、限时做出游戏，再用机核试玩评选收集真实反馈。","source_url":"https://www.gcores.com/articles/212429","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-04-01","end":"2027-04-30","label":"春季组队月份","deadline":false},{"type":"submission","start":"2027-04-01","end":"2027-05-31","label":"春季开发月份","deadline":false},{"type":"showcase","start":"2027-05-01","end":"2027-05-31","label":"线上试玩月份","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2026 春季 4 月开放组队，4 月 24 日至 5 月 16 日开发，随后在 5 月线上试玩。","notes":"只投影春季 BOOOMJam，其他 BOOOM 征集的赛程另算。","window_unit":"month","monitor_urls":["https://www.gcores.com/booom/game_jam"],"additional_sources":["https://site.gcores.com/booom2026/","https://www.gcores.com/topics/522"]},{"id":"booom-2026","series":"booom","edition":"2026","name":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2026","location":"国内线上","eligibility":"不限身份","value_note":"线上招募队友、限时做出游戏，再用机核试玩评选收集真实反馈。","source_url":"https://www.gcores.com/articles/212429","category":"大赛","status":"confirmed","phases":[{"type":"registration","start":"2026-04-09","end":"2026-04-24","label":"线上报名与组队","deadline":true},{"type":"submission","start":"2026-04-24","end":"2026-05-16","label":"春季限时开发","deadline":true},{"type":"showcase","start":"2026-05-18","end":"2026-05-29","label":"线上试玩评选","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","notes":"交稿截止为 5 月 16 日 24:00。报名请按团队提交，主办方设有找搭档专区。","monitor_urls":["https://www.gcores.com/booom/game_jam"],"additional_sources":["https://site.gcores.com/booom2026/","https://www.gcores.com/topics/522"]},{"id":"ciga-shanghai-2027","series":"CiGA Game Jam","edition":"2027","name":"CiGA Game Jam · 上海站 · 2027","location":"上海线下","status":"estimated","phases":[{"type":"submission","start":"2027-07-01","end":"2027-07-31","label":"上海站开发月参考","deadline":false}],"value_note":"上海现场适合找程序、美术搭档，用一个周末磨合团队并做出试玩原型。","source_url":"https://www.ciga.me/","basis":"2026 届主办方列明 7 月 3–5 日；上海静安站由静安区政府确认在 7 月 3 日开场。以整个 7 月作观察窗口，2027 场地及日程待公布。","source_quote":"2026年7月3-7月5日","additional_sources":["https://www.shanghai.gov.cn/nw15343/20260706/94fa6867427248bf9afa2df06989ca45.html","https://www.gmhub.com/jams/cgj2026"],"notes":"往届正式报名后还需申请具体线下站点，留意场地名额。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z","monitor_urls":["https://www.gmhub.com/jams/cgj2026"]},{"id":"ggj-shanghai-2027","series":"Global Game Jam","edition":"2027","name":"Global Game Jam · 上海站 · 2027","location":"上海线下","status":"estimated","phases":[{"type":"submission","start":"2027-01-25","end":"2027-01-31","label":"上海场待定 · 全球活动周内观察","deadline":false}],"value_note":"上海站适合现场组队，在短时间内和本地开发者共同完成第一个原型。","source_url":"https://globalgamejam.org/map/2027","basis":"2026 上海嘉定站为 1 月 30 日至 2 月 1 日，当届站点要求 18 岁以上；2027 全球活动周为 1 月 25–31 日。该区间仅供查找上海场，本次未核到上海场地点、准入规则或起止时间。","additional_sources":["https://globalgamejam.org/","https://globalgamejam.org/jam-sites/2026/ggj-china-2026-ciga-shanghai-jiading"],"notes":"请在 2027 年官方地图按上海或 Shanghai 查站点。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z"},{"id":"ggj-global-2027","series":"Global Game Jam","edition":"2027","name":"Global Game Jam · 全球活动周 · 2027","location":"全球线上","status":"confirmed","phases":[{"type":"registration","start":"2026-12-01","end":"2026-12-01","label":"全球参与者报名开放","deadline":false,"milestone":true},{"type":"submission","start":"2027-01-25","end":"2027-01-31","label":"全球活动周 · 各站自行排期","deadline":false}],"value_note":"可在官方地图选择开放的线上站点，按所在站点的时段开发；线下上海站另行跟踪。","source_url":"https://globalgamejam.org/","source_quote":"25 - 31 January 2027","additional_sources":["https://globalgamejam.org/news/global-game-jam-2027-jammer-registration-now-open","https://globalgamejam.org/map/2027"],"notes":"全球活动周包含线上和线下站点。报名开放日仅作节点，各站独立规定年龄、报名截止和交稿时间。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z"},{"id":"gmtk-2027","series":"GMTK Game Jam","edition":"2027","name":"GMTK Game Jam · 2027","location":"全球线上","status":"confirmed","phases":[{"type":"submission","label":"开发与交稿","start":"2027-08-12","end":"2027-08-16","deadline":true,"start_at":"2027-08-12T01:00:00+08:00","end_at":"2027-08-16T01:00:00+08:00","deadline_at":"2027-08-16T01:00:00+08:00"}],"value_note":"可用 Unity 做免费原型参与玩家互评；本届禁止为游戏美术、音频及 itch.io 封面使用生成式 AI。","source_url":"https://itch.io/jam/gmtk-2027","source_quote":"Submissions open from 2027-08-11 17:00:00 to 2027-08-15 17:00:00","notes":"交稿窗口使用上海时间。参赛游戏须支持键鼠，Windows 玩家可玩，上传至 itch.io。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:47:08+00:00"},{"id":"ludum-dare-61","series":"Ludum Dare","edition":"2027","name":"Ludum Dare · 春季 2027","location":"全球线上","status":"estimated","phases":[{"type":"submission","start":"2027-04-01","end":"2027-04-30","label":"主赛开发月参考","deadline":false}],"value_note":"独立或组队做限时原型，活动后可借社区互评检验核心玩法。","source_url":"https://ludumdare.com/","additional_sources":["https://ludumdare.io/events","https://ldjam.com/"],"basis":"社区赛历列出 2025 年 4 月的第 57 届和 2026 年 4 月的第 59 届。用整个 4 月作观察窗口，正式日程待核。","notes":"MiniLD 是独立的小型活动，正赛日期须查看对应编号。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z","monitor_urls":["https://ludumdare.io/events"]},{"id":"ludum-dare-62","series":"Ludum Dare","edition":"2027","name":"Ludum Dare · 秋季 2027","location":"全球线上","status":"estimated","phases":[{"type":"submission","start":"2027-10-01","end":"2027-10-31","label":"主赛开发月参考","deadline":false}],"value_note":"独立或组队做限时原型，活动后可借社区互评检验核心玩法。","source_url":"https://ludumdare.com/","additional_sources":["https://ludumdare.io/events","https://ldjam.com/"],"basis":"社区赛历列出 2025 年 10 月的第 58 届和 2026 年 10 月的第 60 届。用整个 10 月作观察窗口，正式日程待核。","notes":"MiniLD 是独立的小型活动，正赛日期须查看对应编号。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z","monitor_urls":["https://ludumdare.io/events"]},{"id":"steam-june-2027","name":"Steam 新品节 · 2027 年 6 月","category":"展会与新品节","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[{"type":"registration","label":"报名截止","start":"2027-04-26","end":"2027-04-26","deadline":true,"start_at":"2027-04-26T14:59:00+08:00","end_at":"2027-04-26T14:59:00+08:00","deadline_at":"2027-04-26T14:59:00+08:00","milestone":true},{"type":"submission","label":"全部材料送审截止（官方列示日，时刻未公布）","start":"2027-05-24","end":"2027-05-24","deadline":true,"milestone":true},{"type":"showcase","label":"公开试玩","start":"2027-06-15","end":"2027-06-22","deadline":false,"start_at":"2027-06-15T01:00:00+08:00","end_at":"2027-06-22T01:00:00+08:00"}],"value_note":"用可玩的 Demo 接触 Steam 玩家，收集反馈与愿望单。每款游戏只可参加一次新品节。","source_url":"https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027","verified_at":"2026-12-06T05:47:08+00:00","edition":"2027-06","notes":"需有正常的 Steamworks 开发者账户、已公开商店页、开幕时可玩的 Demo，正式版须在闭幕后发布。时刻均已换算上海时间；只有日期的送审节点沿用官方列示日。","lifecycle":"scheduled","series":"Steam 新品节"},{"id":"steam-february-2027","name":"Steam 新品节 · 2027 年 2 月","category":"展会与新品节","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[],"value_note":"Valve 已取消本届；准备 Demo 时请查看后续场次。","source_url":"https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027","verified_at":"2026-12-06T05:47:08+00:00","edition":"2027-02","lifecycle":"cancelled","additional_sources":["https://partner.steamgames.com/doc/marketing/upcoming_events","https://store.steampowered.com/news/group/4145017/view/696530069632320391"],"series":"Steam 新品节"},{"id":"steam-oct-2027","name":"Steam 新品节 · 2027 年 10 月计划场","category":"展会与新品节","location":"全球线上","eligibility":"不限身份","status":"estimated","phases":[{"type":"showcase","start":"2027-10-01","end":"2027-10-31","label":"官方计划月份 · 展期待定","deadline":false}],"value_note":"可作为六月之后的 Demo 曝光备选，留意当届报名公告。","source_url":"https://partner.steamgames.com/doc/marketing/upcoming_events","verified_at":"2026-12-06T05:45:06+00:00","series":"Steam 新品节","edition":"2027-10","basis":"六月版 Steamworks 文档提到十月为下一场的计划月份，目前未核到十月具体展期和截止日。灰条覆盖整月。","additional_sources":["https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027"]},{"id":"weplay-shanghai-2027","name":"WePlay 文化展 · 上海独立游戏招募 2027","category":"展会与新品节","location":"上海线下","eligibility":"不限身份","status":"estimated","phases":[{"type":"showcase","start":"2027-11-01","end":"2027-11-30","label":"关注上海展期","deadline":false}],"value_note":"带试玩版到上海展位，可以当面观察玩家怎样理解操作和玩法。","source_url":"https://weplayexpo.com/","verified_at":"2026-12-06T05:45:06+00:00","basis":"2026 上海展期是 11 月 21–22 日，2027 上海展期及通用展商报名截止均待核。灰条仅标展出参考月份。","notes":"通过参展联系入口问询独立游戏展位。indiePlay 竞赛有独立的报名通道；2027 日本展有单独的招募安排。","additional_sources":["https://www.weplaymore.com/","https://weplayexpo.com/contact/"],"monitor_urls":["https://weplayexpo.com/contact/","https://www.weplaymore.com/"]},{"id":"weplay-shanghai-2026","name":"WePlay 文化展 · 上海 2026","category":"展会与新品节","location":"上海线下","eligibility":"不限身份","status":"confirmed","phases":[{"type":"showcase","start":"2026-11-21","end":"2026-11-22","label":"上海国家会展中心现场展出","deadline":false}],"value_note":"上海线下集中试玩与交流；本条记录本届已公布的展出日。","source_url":"https://www.weplaymore.com/","verified_at":"2026-12-06T05:45:06+00:00"},{"id":"indienova-calendar","name":"indienova 活动日历","category":"展会与新品节","location":"国内线上","eligibility":"不限身份","status":"estimated","phases":[],"value_note":"从活动日历发现 Jam 和展会，查看更新记录里的候选链接，再按主办方公告确认是否参赛。","source_url":"https://indienova.com/events","verified_at":"2026-12-06T05:45:06+00:00","kind":"directory","notes":"此项是全年活动信息源。官网日历逐项给出日期，没有统一的报名截止。刷新时读取官方日历数据及资讯 RSS。","monitor_urls":["https://indienova.com/feed/"],"additional_sources":["https://indienova.com/feed/"]},{"id":"itch-ai-browser-6","name":"AI Browser Game Jam 6","category":"GameJam","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[{"type":"submission","label":"开发与交稿","start":"2026-12-19","end":"2027-01-04","deadline":true,"start_at":"2026-12-19T12:00:00+08:00","end_at":"2027-01-04T12:00:00+08:00","deadline_at":"2027-01-04T12:00:00+08:00"}],"value_note":"适合实测 Unity Web 与 AI 工作流；要求作品免费、浏览器直接可玩，且大部分内容由 AI 辅助生成。","source_url":"https://itch.io/jam/ai-jam-6","verified_at":"2026-12-06T05:47:08+00:00","edition":"2026"},{"id":"itch-cozy-winter-2026","name":"Cozy Winter Jam 2026","category":"GameJam","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[{"type":"submission","label":"开发与交稿","start":"2026-12-18","end":"2026-12-21","deadline":true,"start_at":"2026-12-18T05:00:00+08:00","end_at":"2026-12-21T05:00:00+08:00","deadline_at":"2026-12-21T05:00:00+08:00"}],"value_note":"三天做冬日主题小品，允许任意引擎；本届禁止生成式 AI 代码、美术以及作品页面素材。","source_url":"https://itch.io/jam/cozy-winter-jam-2026","verified_at":"2026-12-06T05:47:08+00:00","edition":"2026"}]</script>
+<script type="application/json" id="update-log">{"checked_at":"2026-12-06T05:47:08+00:00","entries":[{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jams/upcoming","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"Steamworks 新品节公告","url":"https://partner.steamgames.com/doc/marketing/upcoming_events","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"indienova 活动日历数据","url":"https://indienova.com/farm/json/calendar.js","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"CUSGA 中国大学生游戏开发创作大赛 · 2027","url":"https://www.ugdap.com/cusga","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"CUSGA 中国大学生游戏开发创作大赛 · 2026","url":"https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"CUSGA 中国大学生游戏开发创作大赛 · 2026 · 公告入口","url":"https://www.ugdap.com/","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"indiePlay 中国独立游戏大赛 · 2027","url":"https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"WePlay · indiePlay 官方征集公告","url":"https://www.weplaymore.com/","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"indiePlay 中国独立游戏大赛 · 2027 · 公告入口","url":"https://www.ciga.me/indieplay","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027","url":"https://www.taptap.cn/moment/842437352541388887","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027 · 公告入口","url":"https://www.taptap.cn/app/710826/topic?type=official","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"腾讯 GWB · 2026 年官方赛程","url":"https://gameinstitute.tencent.com/awards2026","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"吉比特未来游戏制作人大赛 · 2027","url":"https://gameproducer.g-bits.com/pc/index.html","status":"抓取失败","message":"\u003curlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>；沿用上次核验"},{"source":"吉比特未来游戏制作人大赛 · 2027 · 公告入口","url":"https://www.g-bits.com/zh/news/616.html","status":"可访问","message":"已检查来源页面，提取 1 条候选链接"},{"source":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027","url":"https://www.gcores.com/articles/212429","status":"可访问","message":"已检查来源页面，提取 4 条候选链接"},{"source":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027 · 公告入口","url":"https://www.gcores.com/booom/game_jam","status":"可访问","message":"已检查来源页面，提取 1 条候选链接"},{"source":"CiGA Game Jam · 上海站 · 2027","url":"https://www.ciga.me/","status":"可访问","message":"已检查来源页面，提取 6 条候选链接"},{"source":"CiGA Game Jam · 上海站 · 2027 · 公告入口","url":"https://www.gmhub.com/jams/cgj2026","status":"抓取失败","message":"缺少可读正文，可能需要 JavaScript 或登录；沿用上次核验"},{"source":"Global Game Jam · 上海站 · 2027","url":"https://globalgamejam.org/map/2027","status":"抓取失败","message":"HTTP Error 403: Forbidden；沿用上次核验"},{"source":"Global Game Jam · 全球活动周 · 2027","url":"https://globalgamejam.org/","status":"抓取失败","message":"HTTP Error 403: Forbidden；沿用上次核验"},{"source":"GMTK Game Jam · 2027","url":"https://itch.io/jam/gmtk-2027","status":"日期已核验","message":"已读取本届 itch.io 提交起止时刻"},{"source":"Ludum Dare · 春季 2027","url":"https://ludumdare.com/","status":"可访问","message":"已检查来源页面，提取 4 条候选链接"},{"source":"Ludum Dare · 春季 2027 · 公告入口","url":"https://ludumdare.io/events","status":"可访问","message":"已检查来源页面，提取 6 条候选链接"},{"source":"Steam 新品节 · 2027 年 6 月","url":"https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027","status":"日期已核验","message":"Steamworks 当届文档已识别"},{"source":"Steam 新品节 · 2027 年 2 月","url":"https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027","status":"日期已核验","message":"官方确认取消，已清除日程"},{"source":"WePlay 文化展 · 上海独立游戏招募 2027","url":"https://weplayexpo.com/","status":"可访问","message":"已检查来源页面"},{"source":"WePlay 文化展 · 上海独立游戏招募 2027 · 公告入口","url":"https://weplayexpo.com/contact/","status":"可访问","message":"已检查来源页面"},{"source":"indienova 活动日历","url":"https://indienova.com/events","status":"可访问","message":"已检查来源页面，提取 2 条候选链接"},{"source":"indienova 活动日历 · 公告入口","url":"https://indienova.com/feed/","status":"抓取失败","message":"达到本轮联网总时限；沿用上次核验"},{"source":"AI Browser Game Jam 6","url":"https://itch.io/jam/ai-jam-6","status":"日期已核验","message":"已读取本届 itch.io 提交起止时刻"},{"source":"Cozy Winter Jam 2026","url":"https://itch.io/jam/cozy-winter-jam-2026","status":"日期已核验","message":"已读取本届 itch.io 提交起止时刻"},{"source":"腾讯 GWB · 2027 年官方赛程","url":"https://gameinstitute.tencent.com/awards2027","status":"抓取失败","message":"HTTP Error 404: Not Found；沿用上次核验"}],"discoveries":[{"source":"Cozy Winter Jam 2026","url":"https://itch.io/jams","title":"Game Jams","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"吉比特未来游戏制作人大赛 · 2027 · 公告入口","url":"https://www.g-bits.com/zh/news/1046.html","title":"吉比特建党105周年系列活动 | 追寻红色足迹 书香润泽苗乡","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027","url":"https://www.gcores.com/link?target=https%3A%2F%2Foi1d3nhtyc6.feishu.cn%2Fshare%2Fbase%2Fform%2FshrcndLrsvok49J9RAx3F55Roxe","title":"BOOOMJam 游戏创作挑战 | 报名入口 戳进来，立即报名","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027","url":"https://www.gcores.com/link?target=https%3A%2F%2Foi1d3nhtyc6.feishu.cn%2Fshare%2Fbase%2Fform%2Fshrcnpr1QWV7JjJSegzoc9KBBdd","title":"BOOOMSeek 移动端游戏征集 | 报名入口 戳进来，立刻报名","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027","url":"https://www.gcores.com/link?target=https%3A%2F%2Fsite.gcores.com%2Fbooom2026%2F","title":"BOOOM x 骁龙游戏创想大赛官网 戳进来，了解详情","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027","url":"https://www.gcores.com/topics/521","title":"「招募伙伴」话题入口","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027 · 公告入口","url":"https://www.gcores.com/link?target=https%3A%2F%2Fsite.gcores.com%2Fbooomlab%2F","title":"BOOOMLab 暴造实验室，我们会将一些轻量型的沙龙、workshop、快速jam等活动放在这里。","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"CiGA Game Jam · 上海站 · 2027","url":"https://www.ugdap.com/cusga","title":"大学生游戏开发创作大赛","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"CiGA Game Jam · 上海站 · 2027","url":"https://www.gmhub.com/special/gamecare2024","title":"好游善行公益主题活动","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"CiGA Game Jam · 上海站 · 2027","url":"https://www.ciga.me/indieplay","title":"indieplay独立游戏大赛","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"CiGA Game Jam · 上海站 · 2027","url":"https://www.ciga.me/gamejams","title":"GameJams","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"CiGA Game Jam · 上海站 · 2027","url":"https://mp.weixin.qq.com/s/yuVA-ihm8jY-HDubKgmCPQ","title":"2026 WePlay文化展迎来十周年！活动移至国家会展中心","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"CiGA Game Jam · 上海站 · 2027","url":"https://mp.weixin.qq.com/s/ZfQSSPPi03Xw9HrC1ck_zA","title":"2026 CiGA Game Jam报名开始","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027","url":"https://ludumdare.com/news/ludum-dare-57-is-back/","title":"Ludum Dare 57 is back! Sponsored by GameMaker","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027","url":"https://ludumdare.com/news/akamai-sponsors-ld-2022/","title":"Akamai and Linode sponsor Ludum Dare","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027","url":"https://ludumdare.com/news/core-sponsorship-ld49/","title":"Manticore Games sponsors Ludum Dare 49","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027","url":"https://ludumdare.com","title":"Ludum Dare","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027 · 公告入口","url":"https://ludumdare.io/event/ld60","title":"Ludum Dare 60","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027 · 公告入口","url":"https://ludumdare.io/event/ld59","title":"Ludum Dare 59","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027 · 公告入口","url":"https://ludumdare.io/event/ld58","title":"Ludum Dare 58","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027 · 公告入口","url":"https://ludumdare.io/event/ld57","title":"Ludum Dare 57","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027 · 公告入口","url":"https://ludumdare.io/event/ld56","title":"Ludum Dare 56","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"Ludum Dare · 春季 2027 · 公告入口","url":"https://ludumdare.io/event/ld55","title":"Ludum Dare 55","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"indienova 活动日历","url":"https://indienova.com/column/31","title":"Ludum Dare","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"indienova 活动日历","url":"https://indienova.com/column/13","title":"Global Game Jam","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"AI Browser Game Jam 6","url":"https://bsky.app/hashtag/AIGameJam","title":"#AIGameJam","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"AI Browser Game Jam 6","url":"https://itch.io/jam/ai-browser-game-jam/results","title":"Results from AI Browser Game Jam 1","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"AI Browser Game Jam 6","url":"https://itch.io/jam/ai-game-jam-2/results","title":"Results from AI Browser Game Jam 2","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"AI Browser Game Jam 6","url":"https://itch.io/jam/ai-game-jam-3/results","title":"Results from AI Browser Game Jam 3","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"AI Browser Game Jam 6","url":"https://itch.io/jam/ai-jam-4/results","title":"Results from AI Browser Game Jam 4","seen_at":"2026-12-06T05:47:08+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/gmtk-2027","title":"GMTK Game Jam 2027","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/brackeys-17","title":"Brackeys Game Jam 2027.1","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/ostcompjam","title":"OST Composing Jam NEWSLETTER","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/godot-wild-jam-100","title":"Godot Wild Jam #100","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/4-page-comic-jam-2027","title":"4 PAGE COMIC JAM 2027","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/yuri-comic-jam-2027","title":"Yuri Comic Jam 2027","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/gbjam-15","title":"GBJAM 15","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/ai-jam-6","title":"AI Browser Game Jam 6","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/comfy-jam-winter-2027","title":"Comfy Jam: Winter🗻","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/gdko-2027-round-1","title":"GDKO 2027 Round 1","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/quebles-jam-2027","title":"Queble's Jam - 2027 ($100 prize)","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"itch.io 热门即将开始的 Jam","url":"https://itch.io/jam/cozy-winter-jam-2026","title":"Cozy Winter Jam 2026 ⛄","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"indienova 活动日历数据","url":"https://unplugged.paxsite.com/en-us/registration.html","title":"2026-12-04 · PAX Unplugged 2026","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"indienova 活动日历数据","url":"https://geight.io/category/geight-official/","title":"2026-12-04 · G-EIGHT 游戏展 2026","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"indienova 活动日历数据","url":"https://thegameawards.com/","title":"2026-12-10 · TGA 2026","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"indienova 活动日历数据","url":"https://globalgamejam.org/","title":"2027-01-25 · Global Game Jam 2027 (Online) (EDU)","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"WePlay · indiePlay 官方征集公告","url":"http://www.indieplay.cn","title":"ePlay中国独立游戏大赛","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027 · 公告入口","url":"https://www.taptap.cn/poster/NIKiDS1YShdA?utm_content=aid2126","title":"试玩中 聚光灯 GameJam 10.25-12.10","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027","url":"https://www.taptap.cn/tag/%E8%81%9A%E5%85%89%E7%81%AFGameJam","title":"聚光灯GameJam","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027","url":"https://www.taptap.cn/app/710826","title":"聚光灯游戏创作挑战 8.9 聚光灯GameJam","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027","url":"https://www.taptap.cn/moment/855529363825757849","title":"[2026] GameJam (day1-day3)开发者日志1 说实话一开始看到“涌现”这个主题非常的迷茫，不知道到底该做什么，然后睡了一觉。醒来后突然就有了一点灵感，我想到小时候喜欢创建家园，喜欢玩创造类型的，于是就有了想法，我可以创造一个世界，然后里面有一群人来齐心协力做好这个世界，这样能体现","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027","url":"https://www.taptap.cn/moment/874260815589409985","title":"2026 聚光灯 21 天游戏创作挑战入围游戏名单公布！ 10 月 21 日投稿截止后，我们收到了近 2300 款投稿成功的游戏，经过内部评审委员会的试玩和复审，现将 30 款作品入围，由专业评委进行专业奖项的点评。\n可点击进入活动页面查看⬇\n名单如下（排名不分先后）：\n入围意味着什么？\n每款入围作","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027 · 公告入口","url":"https://www.taptap.cn/moment/874260815589409985?group_id=792849","title":"2026 聚光灯 21 天游戏创作挑战入围游戏名单公布！ 10 月 21 日投稿截止后，我们收到了近 2300 款投稿成功的游戏，经过内部评审委员会的试玩和复审，现将 30 款作品入围，由专业评委进行专业奖项的点评。 可点击进入活动页面查看⬇ 名单如下（排名不分先后）： 入围意味着什么？ 每款入围作","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027 · 公告入口","url":"https://www.taptap.cn/moment/868810344112326774?group_id=792849","title":"「制造新星 Game Jam」第 4 期今日启动！活动参与指南与答疑 大家好！第4期「制造新星 Game Jam」今天（11月9日）12:00 正式开启创作，收到报名成功通知的开发者，准备开造啦！ 本期主题与作品要求 本期主题为「体素」（Voxel），即体积像素，通俗点说就是3D的像素。参赛作品须围","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027 · 公告入口","url":"https://www.taptap.cn/moment/866271546321143189?group_id=792849","title":"「制造新星 Game Jam」第 4 期开造，一起搭出体素世界！ 【H5 活动页】 【注意！！！】 如果您参赛制作的游戏涉及联网功能（排行榜和云存档不视为联网功能），请尽量在 11月15日前 在开发者中心「资质认证」后台提交ICP核准申请。以避免游戏由于资质审核问题无法准时上线。 提交ICP核准时需","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027 · 公告入口","url":"https://www.taptap.cn/moment/863185971334611307?group_id=792849","title":"聚光灯全民试玩节！2000+ 款新游，你来选人气王👍 10 月 1 日，聚光灯 GameJam 公布了今年的主题「涌现」。21 天后，上万名参赛选手，六千多支团队交上了 2000 多款作品。 现在到了全民试玩节的时候了！这些游戏全部放在活动页里，直接可以玩！谁拿到的助力最多，谁就拿走「最佳人气奖」！","seen_at":"2026-12-06T05:45:06+00:00"},{"source":"TapTap 聚光灯 21 天游戏创作挑战 · 2027 · 公告入口","url":"https://www.taptap.cn/moment/862385200678570794?group_id=792849","title":"「桌游」主题游戏征集入选名单公示！一起来玩桌游吧～ 9 月底，我们发起了「桌游」主题游戏征集，邀请开发者把桌游搬到线上，做一款不用等人的线上桌游：好友联机可以随时开局；就算只有一个人，也能让 AI 坐进牌桌，先把这一局玩起来。 这段时间，我们收到了不少有意思的尝试：有人把熟悉的桌游搬到了线上，有人重","seen_at":"2026-12-06T05:45:06+00:00"}],"page_digests":{"https://itch.io/jams/upcoming":"e5face3aa6e398599bde24a7e2977e5416db60790e66a534d16bfbecbc1d208c","https://partner.steamgames.com/doc/marketing/upcoming_events":"176113cc34414bc95bfc2a2173bb2016ee5930cf1b92d81de725707b87121a68","https://indienova.com/farm/json/calendar.js":"975d76d23569e5b9323ca749e000ca9682d708ab63c6de2b4541c1c6f01d6a2b","https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924":"29ab6e6d35e3b65b668a63b4ae884f3e6d6fa1b00cc1d071d1708e76801b6827","https://www.weplaymore.com/":"7f307a801c346dfa9156d6420b5997734a70690c6f3452c4757f378c99cfb16d","https://www.ciga.me/indieplay":"e124dad83ae01b78513661e9390cb54ec40f028fbd9b8dea664ad53830e896b6","https://www.taptap.cn/moment/842437352541388887":"882b76f3a440f7f33d3f5b13ab29f597c0b2334c99ae1e93a2985346694a4e5d","https://www.taptap.cn/app/710826/topic?type=official":"3f3da8dd32d67cd49da01669b25e90bb5c5951a0630a9281814c669fdcf4888f","https://gameinstitute.tencent.com/awards2026":"e3a8d4a3ca726ceff82706accff0ed6f708f80b29675ef1d1cbb045f0fd838bf","https://www.g-bits.com/zh/news/616.html":"ed2274c614220927b35124a9695708da95829631f0e879b184861a309febd660","https://www.gcores.com/articles/212429":"155cda0272c5c91a575e388758feebf279b6c79b5e3463b74adc863db978e2d8","https://www.gcores.com/booom/game_jam":"171f860185f833ac62ae62428dfdd004d2ba15947829a67c957cb54f2f40687b","https://www.ciga.me/":"0f104d1534107dc933e481b0028688a80efb5d01f42bed8ea5c867e59e81edf4","https://itch.io/jam/gmtk-2027":"8cbfc12bebf89a6e67f14720ea8041afa81c03adb0415dd204a68890a96b35d5","https://ludumdare.com/":"5484865614aab3857e67d5353ed6a66e6b20748963d0cc39bdd6e7995c99d88a","https://ludumdare.io/events":"8548ae95bf12216c379310635c38c1d1ff29076fd77450b01346b99f21651442","https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027":"d555381c6092c36c2449aaf54a9afe4d97562ce92b0c52d04c2443728c853bf3","https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027":"0a1ab287b4f8a3b2be5419cbd052bba48baca43b63135a10b72f2e9b8c72b560","https://weplayexpo.com/":"35d6d76148203146d4d566ef8142d90866d5603bf8614d8e6cf5a7e7f4213c60","https://weplayexpo.com/contact/":"e80d732dbbb6a5ba33d66aed8ce1722681e091deed194d8df8ede5f04c1bf909","https://indienova.com/events":"416dc083e15cf1214b2ba1225dc768277d83ba88cdbeed21d6906b0021eb7091","https://indienova.com/feed/":"8278797b588ce3da5e7aa647460624a9b2f44c7e982d9321f234c682d501466d","https://itch.io/jam/ai-jam-6":"80d398c63a067a3a8ef5cab1081a2f54c2dc0d5ad94793adcde84d4cb6def8db","https://itch.io/jam/cozy-winter-jam-2026":"9fac03aefd1c0e34d5adad8ef9d4c8b5045c38d4d4978a1ce4075a62ab84a90a"}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const records = JSON.parse($('events-data').textContent);
+const updateLog = JSON.parse($('update-log').textContent);
+const dayMs = 86400000;
+const phaseName = {registration:'报名期',submission:'开发与交稿期',showcase:'评审 / 展出期'};
+const filterSpec = [
+ ['location','地点',[['上海线下','上海线下'],['国内线上','国内线上'],['全球线上','全球线上']]],
+ ['eligibility','身份',[['限在校生','限在校生'],['不限身份','不限身份']]],
+ ['category','类型',[['大赛','大赛'],['GameJam','Game Jam'],['展会与新品节','展会与新品节']]],
+ ['status','状态',[['confirmed','已官宣'],['estimated','待官宣']]]
+];
+const filter = Object.fromEntries(filterSpec.map(([key])=>[key,'']));
+const saveKey = 'indie-game-event-radar.saved.v1';
+let favorites;
+try { const list=JSON.parse(localStorage.getItem(saveKey)||'[]'); favorites=new Set(Array.isArray(list)?list:[]); } catch { favorites=new Set(); }
+let savedOnly=false, view=6, anchor=null, today, nowMs;
+let popupTarget=null, popupLocked=false, closeTimer, toastTimer;
+const shanghaiDate = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+const chinaInstant = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const dayNum = iso => Math.floor(Date.parse(iso+'T00:00:00Z')/dayMs);
+const isoDate = n => new Date(n*dayMs).toISOString().slice(0,10);
+const ymd = (year,month,date) => Math.floor(Date.UTC(year,month,date)/dayMs);
+function shanghaiDay(ms) {
+ const parts=Object.fromEntries(shanghaiDate.formatToParts(ms).map(p=>[p.type,p.value]));
+ return dayNum([parts.year,parts.month,parts.day].join('-'));
+}
+function shiftMonths(n,months) {
+ const d=new Date(n*dayMs), first=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+months,1));
+ const max=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+ return ymd(first.getUTCFullYear(),first.getUTCMonth(),Math.min(d.getUTCDate(),max));
+}
+function interval() {
+ const d=anchor===null?today:anchor, date=new Date(d*dayMs);
+ return view===12?[ymd(date.getUTCFullYear(),0,1),ymd(date.getUTCFullYear()+1,0,1)]:[d-7,shiftMonths(d,view)];
+}
+function node(tag,cls,content) {
+ const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;
+}
+function safeURL(url) {
+ try { const u=new URL(url);return ['https:','http:'].includes(u.protocol)?u.href:''; } catch { return ''; }
+}
+function link(label,url,cls) {
+ const a=node('a',cls,label);a.href=safeURL(url);a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function toast(message) {
+ clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;
+ toastTimer=setTimeout(()=>$('toast').hidden=true,3300);
+}
+function dateLabel(n) {return isoDate(n).replaceAll('-','.');}
+function timeLabel(value) {
+ if(!value)return '';
+ if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
+ const n=Date.parse(value);return Number.isFinite(n)?chinaInstant.format(n)+' 上海时间':String(value);
+}
+function getPhases(e) {return (Array.isArray(e.phases)?e.phases:[]).filter(p=>p&&phaseName[p.type]&&Number.isFinite(dayNum(p.start))&&dayNum(p.end)>=dayNum(p.start));}
+function isDeadline(p){return p.deadline===true&&['registration','submission'].includes(p.type);}
+function deadlineLabel(p){return p.type==='registration'?'报名截止':'交稿截止';}
+function eligibleInstant(s){return typeof s==='string'&&/T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(s)&&Number.isFinite(Date.parse(s));}
+function isCancelled(e){return e.lifecycle==='cancelled';}
+function editionText(e){const v=String(e.edition||'');if(!v||e.name.includes(v))return '';const ym=v.match(/^(\d{4})-(\d\d)$/);return ym&&e.name.includes(ym[1]+' 年 '+Number(ym[2])+' 月')?'':v;}
+function eventTitle(e){const v=editionText(e);return v?e.name+' · '+v:e.name;}
+function statusLabel(e){return e.kind==='directory'?'活动索引':isCancelled(e)?'已官宣取消':e.status==='estimated'?'待官宣':'已官宣';}
+function estimated(e,p) {return e.status==='estimated'||p.status==='estimated';}
+function done(e) {
+ const ps=getPhases(e);return ps.length>0&&ps.every(p=>dayNum(p.end)<today);
+}
+function showText(value){if(Array.isArray(value))return value.map(showText).filter(Boolean).join(' · ');if(typeof value==='object'&&value)return Object.values(value).map(showText).filter(Boolean).join(' · ');return value?String(value):'';}
+function renderClock(){
+ $('today-date').textContent='上海 · '+dateLabel(today)+' '+['周日','周一','周二','周三','周四','周五','周六'][new Date(today*dayMs).getUTCDay()];
+}
+function renderAlerts(){
+ const points=[];
+ for(const e of records){
+  if(e.status!=='confirmed'||isCancelled(e)||e.kind==='directory')continue;
+  for(const p of getPhases(e)){
+   if(!isDeadline(p)||estimated(e,p))continue;
+   const exact=eligibleInstant(p.deadline_at)?Date.parse(p.deadline_at):null;
+   const day=exact===null?dayNum(p.end):shanghaiDay(exact);
+   if(day<today||(exact!==null&&exact<nowMs))continue;
+   points.push({e,p,day,exact});
+  }
+ }
+ points.sort((a,b)=>a.day-b.day||(a.exact??Infinity)-(b.exact??Infinity)||a.e.name.localeCompare(b.e.name,'zh'));
+ const alerts=$('alerts');alerts.replaceChildren();
+ for(const {e,p,day,exact} of points.slice(0,3)){
+  const card=node('button','alert-card'),text=node('div'),meta=node('div','card-meta');
+  const displayDate=exact===null?dateLabel(day):timeLabel(p.deadline_at).replace(' 上海时间','');
+  text.append(node('h3','',eventTitle(e)));meta.append(node('b','',deadlineLabel(p)),node('span','',displayDate));text.append(meta);
+  const countdown=node('div','countdown');countdown.append(node('b','',day===today?'今天':String(day-today)));
+  if(day!==today)countdown.append(node('small','','天后'));
+  card.append(text,countdown);card.setAttribute('aria-label',e.name+'，'+deadlineLabel(p)+'，'+displayDate+'，'+(day-today)+'天后');
+  bindPopup(card,e,p);alerts.append(card);
+ }
+ if(!points.length){
+  const box=node('div','empty-note'),copy=node('div');copy.append(node('strong','','暂无已官宣的待截止节点'),node('p','','已公布的展期和往年参考窗口可在下方时间轴查看。'));
+  box.append(node('span','empty-symbol','◷'),copy);alerts.append(box);
+ }
+}
+function buildFilters(){
+ for(const [key,label,choices] of filterSpec){
+  const group=node('div','filter-group'),opts=node('div','filter-options');group.setAttribute('role','group');group.setAttribute('aria-label',label);
+  group.append(node('span','',label),opts);
+  for(const [value,title] of [['','全部'],...choices]){
+   const b=node('button','',title);b.dataset.filter=key;b.dataset.value=value;
+   b.addEventListener('click',()=>{filter[key]=filter[key]===value?'':value;renderChart();});opts.append(b);
+  }
+  $('filters').append(group);
+ }
+}
+function eventDateKey(e) {
+ const ps=getPhases(e),future=ps.filter(p=>dayNum(p.end)>=today);
+ return future.length?Math.min(...future.map(p=>Math.max(today,dayNum(p.start)))):ps.length?1000000-Math.max(...ps.map(p=>dayNum(p.end))):900000;
+}
+function visibleEvents(){
+ return records.filter(e=>(!savedOnly||favorites.has(e.id))&&(savedOnly||$('history').checked||!done(e))&&Object.entries(filter).every(([k,v])=>!v||e[k]===v))
+ .sort((a,b)=>Number(favorites.has(b.id))-Number(favorites.has(a.id))||eventDateKey(a)-eventDateKey(b)||a.name.localeCompare(b.name,'zh'));
+}
+function toggleFavorite(e){
+ const added=!favorites.has(e.id);if(added)favorites.add(e.id);else favorites.delete(e.id);
+ let message=added?'已加入我的赛程，并置顶显示':'已移出我的赛程';
+ try{localStorage.setItem(saveKey,JSON.stringify([...favorites]));}catch{message+='。浏览器限制了本地保存，本次打开期间有效';}
+ renderChart();toast(message);
+}
+function ticks(lo,hi){
+ const days=hi-lo,first=new Date(lo*dayMs),year=first.getUTCFullYear(),month=first.getUTCMonth(),months=[],minor=[],grid=[];
+ for(let i=0;ymd(year,month+i,1)<hi;i++){
+  const start=ymd(year,month+i,1),end=ymd(year,month+i+1,1),visible=Math.max(start,lo);
+  if((Math.min(hi,end)-visible)/days>0.044)months.push({n:visible,label:(new Date(start*dayMs).getUTCMonth()+1)+'月'});
+  if(start>=lo)grid.push(start);
+  const labels=days>300?[1]:days>130?[1,15]:[1,8,15,22];
+  for(const d of labels){
+   const n=start+d-1,m=new Date(n*dayMs).getUTCMonth();
+   if(n>=lo&&n<hi-1&&(days<=300||m%3===0))minor.push({n,label:days>300?'Q'+(m/3+1):String(d).padStart(2,'0')});
+  }
+ }
+ return {months,minor,grid};
+}
+const pos=(n,lo,hi)=>(n-lo)/(hi-lo)*100+'%';
+function at(el,n,lo,hi){el.style.left=pos(n,lo,hi);return el;}
+function renderAxis(el,lo,hi,t){
+ const row=node('div','chart-line'),left=node('div','axis-label','赛事 / 举办地'),axis=node('div','axis');
+ for(const m of t.months)axis.append(at(node('span','axis-month',m.label),m.n,lo,hi));
+ for(const d of t.minor)axis.append(at(node('span','axis-day',d.label),d.n,lo,hi));
+ if(today>=lo&&today<hi){
+  const tag=at(node('span','today-tag','今天'),today+.5,lo,hi);tag.style.transform=today>=hi-5?'translateX(-100%)':'translateX(-2px)';axis.append(tag);
+ }
+ row.append(left,axis);el.append(row);
+}
+function chartRow(e,lo,hi,t){
+ const row=node('div','chart-line chart-row'),starred=favorites.has(e.id);
+ const label=node('div','row-label'+(starred?' pinned':'')),star=node('button','star',starred?'★':'☆');
+ star.setAttribute('aria-pressed',String(starred));star.setAttribute('aria-label',(starred?'取消收藏 ':'我要打这场：')+e.name);star.title=starred?'取消收藏':'⭐ 我要打这场';star.addEventListener('click',()=>toggleFavorite(e));
+ const body=node('button','row-body');body.append(node('b','',e.name),node('small','',[editionText(e),e.location,statusLabel(e)].filter(Boolean).join(' · ')));bindPopup(body,e);label.append(star,body);
+ const plot=node('div','plot');for(const n of t.grid)plot.append(at(node('i','vgrid'),n,lo,hi));
+ if(today>=lo&&today<hi)plot.append(at(node('i','today-line'),today+.5,lo,hi));
+ const all=getPhases(e),ps=all.filter(p=>dayNum(p.start)<hi&&dayNum(p.end)>=lo).sort((a,b)=>dayNum(a.start)-dayNum(b.start));
+ const ends=[],bars=[];
+ for(const p of ps){
+  const s=Math.max(dayNum(p.start),lo),end=Math.min(dayNum(p.end)+1,hi);
+  let lane=ends.findIndex(n=>n<=s);if(lane<0)lane=ends.length;ends[lane]=end;
+  const est=estimated(e,p),bar=node('button','bar '+p.type+(est?' estimated':'')+(s+1===end?' milestone':''));
+  at(bar,s,lo,hi);bar.style.width=pos(end,s,s+(hi-lo));
+  const windowText=est?(p.precision==='month'?'已公布月份，具体日待定':'往年同期窗口，点官网核实'):p.label||phaseName[p.type];
+  if((end-s)/(hi-lo)>.085)bar.append(node('span','bar-text',windowText));
+  bar.setAttribute('aria-label',e.name+'，'+windowText+'，'+p.start+' 至 '+p.end);bindPopup(bar,e,p);bars.push({bar,lane});
+ }
+ const height=Math.max(55,ends.length*24+12);plot.style.minHeight=height+'px';
+ for(const {bar,lane} of bars){bar.style.top='calc(50% + '+(lane*24-(ends.length-1)*12-10)+'px)';plot.append(bar);}
+ if(!ps.length){
+  const nearest=[...all].sort((a,b)=>Math.min(Math.abs(dayNum(a.start)-lo),Math.abs(dayNum(a.end)-hi))-Math.min(Math.abs(dayNum(b.start)-lo),Math.abs(dayNum(b.end)-hi)))[0];
+  const msg=nearest?'定位 '+nearest.start.slice(0,7)+' 赛程 →':isCancelled(e)?'本届已取消 · 查看公告 ↗':e.kind==='directory'?'活动日历 · 打开索引 ↗':'暂无可绘制日期 · 查看详情';
+  const b=node('button','offscreen',msg);
+  if(nearest)b.addEventListener('click',()=>{anchor=dayNum(nearest.start);renderChart();});
+  else bindPopup(b,e);plot.append(b);
+ }
+ row.append(label,plot);return row;
+}
+function renderChart(){
+ closePopup();
+ const [lo,hi]=interval(),rows=visibleEvents(),c=$('chart'),t=ticks(lo,hi);c.replaceChildren();renderAxis(c,lo,hi,t);
+ for(const e of rows)c.append(chartRow(e,lo,hi,t));if(!rows.length)c.append(node('div','empty-results',savedOnly&&!favorites.size?'点赛事名称旁的 ☆，即可在这里查看自己的赛程。':'当前条件下没有赛事，可以清除筛选或显示已结束赛程。'));
+ $('result-count').textContent=rows.length+' 场';$('saved-count').textContent=favorites.size;
+ $('period').textContent=dateLabel(lo)+' — '+dateLabel(hi-1);
+ $('nav-all').setAttribute('aria-pressed',String(!savedOnly));$('nav-saved').setAttribute('aria-pressed',String(savedOnly));
+ $('history').disabled=savedOnly;
+ $('reset').hidden=!Object.values(filter).some(Boolean);
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.view)===view)));
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(filter[b.dataset.filter]===b.dataset.value)));
+}
+function closePopup(){clearTimeout(closeTimer);popupLocked=false;popupTarget=null;$('popover').hidden=true;$('pop-backdrop').hidden=true;}
+function armClose(){clearTimeout(closeTimer);if(!popupLocked)closeTimer=setTimeout(closePopup,250);}
+function isMobileSheet(){return innerWidth<=720;}
+function openPopup(target,e,selected,lock){
+ clearTimeout(closeTimer);const pop=$('popover');popupTarget=target;popupLocked=lock;
+ pop.replaceChildren();const top=node('div','pop-top'),close=node('button','pop-close','×');
+ close.setAttribute('aria-label','关闭详情');close.addEventListener('click',()=>{const ref=popupTarget;closePopup();if(ref){ref.focus({preventScroll:true});closePopup();}});
+ top.append(node('h3','',eventTitle(e)),close);pop.append(top,node('p','pop-tags',[e.category==='GameJam'?'Game Jam':e.category,e.location,e.eligibility,statusLabel(e)].join(' · ')),node('p','pop-value',e.value_note));
+ if(e.status==='estimated'&&e.kind!=='directory')pop.append(node('p','pop-basis',getPhases(e).length?'往年同期窗口，点官网核实':'新一届确切日期待官宣'));
+ const dates=node('div','pop-phases'),ps=getPhases(e);
+ if(!ps.length)dates.append(node('p','pop-note',isCancelled(e)?'本届已取消。':e.kind==='directory'?'活动索引全年可查。':'尚无可核实的时间段。'));
+ for(const p of ps){
+  const line=node('div','phase-detail'+(selected===p?' active':''));line.append(node('strong','',p.label||phaseName[p.type]),node('span','',p.start+(p.end===p.start?'':' — '+p.end)));
+  if(eligibleInstant(p.start_at)&&eligibleInstant(p.end_at)&&p.start_at!==p.end_at)line.append(node('span','',timeLabel(p.start_at)+' 至 '+timeLabel(p.end_at)));
+  else if(isDeadline(p)&&eligibleInstant(p.deadline_at))line.append(node('span','','截止 '+timeLabel(p.deadline_at)));dates.append(line);
+ }
+ pop.append(dates);
+ if(e.basis)pop.append(node('p','pop-note',showText(e.basis)));
+ if(e.notes)pop.append(node('p','pop-note',showText(e.notes)));
+ pop.append(node('p','pop-verified','核验于 '+timeLabel(e.verified_at)));
+ if(safeURL(e.source_url))pop.append(link('打开官网公告 ↗',e.source_url,'pop-link'));
+ const extras=[...new Set([e.watch_url,...(Array.isArray(e.additional_sources)?e.additional_sources:[]),...(Array.isArray(e.other_sources)?e.other_sources:[])].map(safeURL).filter(u=>u&&u!==safeURL(e.source_url)))];
+ if(extras.length){
+  const more=node('details','pop-sources');more.append(node('summary','','更多核验来源（'+extras.length+'）'));
+  extras.forEach((u,i)=>more.append(link('来源 '+(i+1)+' · '+new URL(u).hostname+' ↗',u)));pop.append(more);
+ }
+ pop.hidden=false;$('pop-backdrop').hidden=!(isMobileSheet()&&lock);
+ if(!isMobileSheet()){
+  const rect=target.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+  pop.style.left=Math.max(8,Math.min(innerWidth-w-8,rect.left))+'px';
+  const below=rect.bottom+5,above=rect.top-h-5;
+  pop.style.top=Math.max(8,Math.min(innerHeight-h-8,below+h<innerHeight?below:above>=8?above:below))+'px';
+ }
+}
+function bindPopup(target,e,p){
+ target.setAttribute('aria-haspopup','dialog');target.setAttribute('aria-controls','popover');
+ target.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse'&&!popupLocked)openPopup(target,e,p,false);});
+ target.addEventListener('pointerleave',armClose);
+ target.addEventListener('focus',()=>{if(!popupLocked)openPopup(target,e,p,false);});
+ target.addEventListener('blur',armClose);
+ target.addEventListener('click',()=>{openPopup(target,e,p,true);$('popover').querySelector('button').focus({preventScroll:true});});
+}
+function renderUpdates() {
+ const el=$('update-body'),entries=Array.isArray(updateLog.entries)?updateLog.entries:[],discoveries=Array.isArray(updateLog.discoveries)?updateLog.discoveries:[];
+ const pending=entries.filter(entry=>['抓取失败','跳转待核','解析待核'].includes(entry.status)).length;
+ if(updateLog.checked_at)$('update-title').textContent='联网更新记录 · '+timeLabel(updateLog.checked_at)+(pending?' · '+pending+' 个来源待核':'');
+ if(!entries.length)el.append(node('p','','运行刷新脚本后，这里将显示各来源的抓取结果。'));
+ if(entries.length){
+  const ul=node('ul');for(const entry of entries){const li=node('li');if(safeURL(entry.url))li.append(link(entry.source||'来源',entry.url));else li.append(node('strong','',entry.source||'来源'));li.append(document.createTextNode(' · '+[entry.status,entry.message].filter(Boolean).join(' · ')));ul.append(li);}el.append(ul);
+ }
+ if(discoveries.length){
+  el.append(node('strong','','新发现的活动与公告 · 点击来源核对日期'));const ul=node('ul');for(const d of discoveries){if(!safeURL(d.url))continue;const li=node('li');li.append(link(d.title||d.url,d.url),document.createTextNode(' · '+(d.source||'')));ul.append(li);}el.append(ul);
+ }
+ const latest=records.map(e=>e.verified_at).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
+ $('freshness').textContent=latest?'最近一条来源核验于 '+timeLabel(latest)+'。各条目的核验时间可在赛事详情中查看。':'双击刷新脚本后即可查看赛事数据。';
+}
+function icsText(value) {
+ return String(value??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'');
+}
+function foldLine(line){
+ const result=[],enc=new TextEncoder();let part='',bytes=0;
+ for(const ch of line){const size=enc.encode(ch).length;if(bytes+size>75){result.push(part);part=' ';bytes=1;}part+=ch;bytes+=size;}
+ result.push(part);return result.join('\r\n');
+}
+const compactDate=value=>value.replaceAll('-','');
+const utcStamp=ms=>new Date(ms).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+function calendarContent(events) {
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Indie Game Radar//Shanghai Calendar//ZH-CN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsText('独立游戏赛事雷达')];
+ let count=0,skipped=0;
+ const stamp=utcStamp(Date.now());
+ function add(e,p,key,title,exact,start,end,alarm){
+  const tentative=estimated(e,p);
+  const url=safeURL(e.source_url),details=[e.eligibility,e.value_note,tentative?'往年同期窗口，点官网核实':'',p.label,showText(e.basis),url].filter(Boolean).join('\n');
+  const heading=(tentative?(p.precision==='month'?'【月份已公布·日期待定】':'【参考窗口·待官宣】'):'')+eventTitle(e)+' · '+title;
+  lines.push('BEGIN:VEVENT','UID:'+encodeURIComponent(e.id)+'-'+key+'@indie-game-radar.local','DTSTAMP:'+stamp);
+  if(exact!==null)lines.push('DTSTART:'+utcStamp(exact),'DTEND:'+utcStamp(exact+60000));
+  else if(eligibleInstant(p.start_at)&&eligibleInstant(p.end_at)&&Date.parse(p.end_at)>Date.parse(p.start_at))lines.push('DTSTART:'+utcStamp(Date.parse(p.start_at)),'DTEND:'+utcStamp(Date.parse(p.end_at)));
+  else lines.push('DTSTART;VALUE=DATE:'+compactDate(start),'DTEND;VALUE=DATE:'+compactDate(end));
+  lines.push('SUMMARY:'+icsText(heading),'DESCRIPTION:'+icsText(details),'LOCATION:'+icsText(e.location),'STATUS:'+(tentative?'TENTATIVE':'CONFIRMED'),'TRANSP:TRANSPARENT');
+  if(url)lines.push('URL:'+url.replace(/[\r\n]/g,''));
+  if(alarm)lines.push('BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:'+icsText(heading),'END:VALARM');
+  lines.push('END:VEVENT');count++;
+ }
+ for(const e of events){
+  const phases=getPhases(e);if(!phases.length||isCancelled(e)||e.kind==='directory'){skipped++;continue;}
+  phases.forEach((p,index)=>{
+   const deadline=!estimated(e,p)&&isDeadline(p),exact=deadline&&eligibleInstant(p.deadline_at)?Date.parse(p.deadline_at):null;
+   const after=isoDate(dayNum(p.end)+1),key=p.type+'-'+index;
+   if(!deadline||p.start!==p.end)add(e,p,key,p.label||phaseName[p.type],null,p.start,after,!deadline);
+   if(deadline)add(e,p,key+'-deadline',deadlineLabel(p),exact,p.end,after,true);
+  });
+ }
+ lines.push('END:VCALENDAR');return {text:lines.map(foldLine).join('\r\n')+'\r\n',count,skipped};
+}
+function exportCalendar(){
+ const saved=records.filter(e=>favorites.has(e.id));if(!saved.length){toast('请先点赛事旁的 ☆，选好要导出的赛程');return;}
+ const ics=calendarContent(saved);if(!ics.count){toast('所选赛程暂无可导出的日期');return;}
+ const url=URL.createObjectURL(new Blob([ics.text],{type:'text/calendar;charset=utf-8'}));
+ const a=node('a');a.href=url;a.download='我的独立游戏赛程-'+isoDate(today)+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ toast('已导出 '+ics.count+' 个日历节点，提醒设在提前 3 天'+(ics.skipped?'；另有 '+ics.skipped+' 场暂无可用赛程':''));
+}
+function changeScope(mode){
+ savedOnly=mode;renderChart();if(mode)$('timeline').scrollIntoView({block:'start'});
+}
+function changeWindow(direction){
+ anchor=shiftMonths(anchor===null?today:anchor,direction*view);if(interval()[1]<=today)$('history').checked=true;renderChart();
+}
+function tickClock(force){
+ const previous=today;nowMs=Date.now();today=shanghaiDay(nowMs);
+ renderClock();renderAlerts();if(force||previous!==today)renderChart();
+}
+$('export').addEventListener('click',exportCalendar);
+$('nav-all').addEventListener('click',()=>changeScope(false));$('nav-saved').addEventListener('click',()=>changeScope(true));
+$('history').addEventListener('change',renderChart);
+$('prev').addEventListener('click',()=>changeWindow(-1));$('next').addEventListener('click',()=>changeWindow(1));
+$('now').addEventListener('click',()=>{anchor=null;renderChart();});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=Number(b.dataset.view);anchor=null;renderChart();}));
+$('reset').addEventListener('click',()=>{Object.keys(filter).forEach(k=>filter[k]='');renderChart();});
+$('popover').addEventListener('pointerenter',()=>clearTimeout(closeTimer));$('popover').addEventListener('pointerleave',armClose);
+$('popover').addEventListener('focusin',()=>clearTimeout(closeTimer));$('popover').addEventListener('focusout',armClose);
+document.addEventListener('pointerdown',e=>{if(!$('popover').hidden&&!$('popover').contains(e.target)&&e.target!==popupTarget&&!popupTarget?.contains(e.target))closePopup();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('popover').hidden){const target=popupTarget;closePopup();if(target){target.focus({preventScroll:true});closePopup();}}});
+$('pop-backdrop').addEventListener('click',closePopup);
+window.addEventListener('resize',()=>{if(!isMobileSheet())closePopup();});
+window.addEventListener('scroll',e=>{if(isMobileSheet()&&popupLocked)return;if(e.target!==$('popover')&&!$('popover').contains(e.target instanceof Node?e.target:null))closePopup();},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickClock(false);});
+buildFilters();renderUpdates();
+const validIds=new Set(records.map(e=>e.id));favorites=new Set([...favorites].filter(id=>validIds.has(id)));
+function renderMetrics(){
+ const active=records.filter(e=>!done(e));
+ $('metric-total').textContent=active.length;
+ $('metric-yes').textContent=active.filter(e=>e.status==='confirmed'&&!isCancelled(e)).length;
+ $('metric-no').textContent=active.filter(e=>e.status==='estimated').length;
+}
+tickClock(true);renderMetrics();setInterval(()=>{if(!document.hidden){tickClock(false);renderMetrics();}},30000);
+</script>
+</body>
+</html>
