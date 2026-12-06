@@ -36,7 +36,7 @@
   --radius:12px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 body{
   margin:0;
   background:var(--bg);
@@ -44,6 +44,7 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   line-height:1.5;
   font-size:14px;
+  overflow-x:clip;
 }
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
@@ -218,14 +219,14 @@ main{padding-top:20px;padding-bottom:48px}
   position:sticky;left:0;z-index:5;background:#141c29;
   padding:0 14px;display:flex;align-items:center;justify-content:space-between;
   font-size:12px;font-weight:650;color:var(--muted);
-  border-right:1px solid var(--border);height:46px;
+  border-right:1px solid var(--border);height:50px;
 }
-.g-axis{position:relative;height:46px;overflow:hidden}
+.g-axis{position:relative;height:50px;overflow:hidden}
 .ax-m{
-  position:absolute;top:5px;padding-left:6px;font-size:11.5px;font-weight:700;
-  color:#dce6f4;border-left:1px solid #2b394e;height:36px;white-space:nowrap;
+  position:absolute;top:4px;padding-left:6px;font-size:11.5px;font-weight:700;
+  color:#dce6f4;border-left:1px solid #2b394e;height:42px;white-space:nowrap;
 }
-.ax-m small{display:block;font-weight:500;font-size:10px;color:var(--faint);font-family:var(--mono);margin-top:2px}
+.ax-m small{display:inline;font-weight:600;font-size:10px;color:var(--faint);font-family:var(--mono);margin-left:3px}
 .today-flag{
   position:absolute;bottom:0;z-index:3;
   background:var(--red);color:#1f090d;font-size:10px;font-weight:800;
@@ -286,8 +287,12 @@ main{padding-top:20px;padding-bottom:48px}
   transform:translateX(-5px) rotate(45deg);height:10px;
 }
 .ms-label{
-  position:absolute;z-index:1;font-size:10.5px;font-weight:650;color:#dce8f8;
-  white-space:nowrap;pointer-events:none;transform:translate(10px,-50%);
+  position:absolute;z-index:1;font-size:10.5px;font-weight:650;color:#cfdcf0;
+  white-space:nowrap;pointer-events:none;transform:translate(8px,-50%);
+}
+.bar-out-label{
+  position:absolute;z-index:1;font-size:10.5px;font-weight:600;color:#b8c9df;
+  white-space:nowrap;pointer-events:none;transform:translate(6px,-50%);
 }
 .off-btn{
   position:absolute;left:12px;top:50%;transform:translateY(-50%);
@@ -497,24 +502,36 @@ details.log-box summary{padding:11px 16px;cursor:pointer;color:#cbd7e8;font-weig
   .focus-grid{grid-template-columns:1fr}
 }
 @media(max-width:720px){
-  :root{--label-w:126px}
+  :root{--label-w:122px}
+  .wrap{padding-inline:12px}
   .topbar-in{gap:8px}
+  .brand-box,.top-actions,.focus-card,.board,.ecard,.intel-strip{max-width:100%;min-width:0}
+  .focus-name,.ecard-title,.focus-desc,.ecard-val,.sec-sub{overflow-wrap:anywhere}
   .meta-pills{font-size:11px}
   .btn{height:34px;padding:0 10px;font-size:12px}
   .toolbar{padding:11px 12px}
-  .toolbar-right{width:100%;justify-content:space-between;margin-left:0}
-  .search-box{flex:1}
-  .search-box input{width:100%}
+  .toolbar-right{width:100%;display:flex;flex-wrap:wrap;gap:8px;margin-left:0}
+  .search-box{flex:1 1 160px;min-width:0}
+  .search-box input{width:100%;min-width:0}
+  .seg{flex:none}
   .chart{min-width:680px}
   .g-label{padding:8px 6px 8px 8px;gap:6px}
   .st-btn{width:24px;height:24px;font-size:12px}
   .g-namebtn b{font-size:12px}
-  .cards-wrap{padding:12px}
+  .cards-wrap{padding:12px;grid-template-columns:1fr}
+  .ecard-dates span{flex-wrap:wrap}
   .drawer{
     top:auto;left:0;right:0;bottom:0;width:100vw;max-height:86vh;
     border-left:0;border-top:1px solid var(--border-hi);border-radius:16px 16px 0 0;
   }
   .field-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .toolbar-right .search-box{flex:1 1 100%}
+  .toolbar-right .seg{width:100%}
+  .toolbar-right .seg button{flex:1}
+  .top-actions{width:100%}
+  .top-actions .btn{flex:1}
 }
 </style>
 </head>
@@ -958,17 +975,19 @@ function renderHeader() {
 function renderFocus() {
   const box = $('focus-grid');
   box.replaceChildren();
-  const candidates = allEvents().filter(e => !isDirectory(e) && !isCancelled(e) && !isEnded(e) && getUserStatus(e.id) !== 'skip');
+  const hasActionablePhase = e => getPhases(e).some(p => dayNum(p.end) >= today && p.type !== 'showcase');
+  const candidates = allEvents().filter(e => !isDirectory(e) && !isCancelled(e) && !isEnded(e) && getUserStatus(e.id) !== 'skip' && hasActionablePhase(e));
   candidates.sort((a, b) => {
     const ta = getUserStatus(a.id) === 'target' ? 0 : 1;
     const tb = getUserStatus(b.id) === 'target' ? 0 : 1;
     if (ta !== tb) return ta - tb;
-    const ca = a.status === 'confirmed' ? 0 : 1;
-    const cb = b.status === 'confirmed' ? 0 : 1;
-    const ma = getNextMoment(a).sortKey;
-    const mb = getNextMoment(b).sortKey;
-    // Prefer near confirmed or Shanghai offline
-    return (ma + ca * 20) - (mb + cb * 20);
+    const banA = detectAI(a).code === 'banned' ? 90 : 0;
+    const banB = detectAI(b).code === 'banned' ? 90 : 0;
+    const shA = a.location === '上海线下' ? -45 : 0;
+    const shB = b.location === '上海线下' ? -45 : 0;
+    const stuA = a.eligibility === '限在校生' ? -20 : 0;
+    const stuB = b.eligibility === '限在校生' ? -20 : 0;
+    return (getNextMoment(a).sortKey + banA + shA + stuA) - (getNextMoment(b).sortKey + banB + shB + stuB);
   });
   const top3 = candidates.slice(0, 3);
   if (!top3.length) {
@@ -1143,31 +1162,43 @@ function renderGantt(rows) {
     for (const p of ps) {
       const s = Math.max(dayNum(p.start), lo);
       const end = Math.min(dayNum(p.end) + 1, hi);
+      const isMs = p.milestone || p.start === p.end;
+      const wRatio = (end - s) / total;
+      const shortLbl = (p.label || p.type).replace(/（[^）]*）/g, '').trim();
+      const needsOutside = isMs || wRatio <= 0.068;
+      // Reserve extra horizontal space so outside labels never overlap neighboring bars/milestones
+      const labelDays = needsOutside ? Math.max(24, Math.ceil((shortLbl.length + 7) * (total / 135))) : 0;
+      const occupiedEnd = Math.min(hi + 60, end + labelDays);
       let lane = laneEnds.findIndex(x => x <= s);
       if (lane < 0) lane = laneEnds.length;
-      laneEnds[lane] = end;
-      placed.push({ p, s, end, lane });
+      laneEnds[lane] = occupiedEnd;
+      placed.push({ p, s, end, lane, isMs, wRatio, shortLbl, needsOutside });
     }
     const h = Math.max(54, laneEnds.length * 28 + 14);
     plot.style.minHeight = h + 'px';
 
-    for (const { p, s, end, lane } of placed) {
+    for (const { p, s, end, lane, isMs, wRatio, shortLbl, needsOutside } of placed) {
       const est = e.status === 'estimated' || p.status === 'estimated';
-      const isMs = p.milestone || p.start === p.end;
       const bar = el('button', `bar ${p.type}${est ? ' estimated' : ''}${isMs ? ' milestone' : ''}`);
       bar.style.left = pct(s);
-      const topExpr = `calc(50% + ${lane * 28 - (laneEnds.length - 1) * 14 - (isMs ? 5 : 12)}px)`;
-      bar.style.top = topExpr;
+      const centerOffset = lane * 28 - (laneEnds.length - 1) * 14;
+      bar.style.top = `calc(50% + ${centerOffset - (isMs ? 5 : 12)}px)`;
+      const mon = Number(p.start.slice(5, 7));
       if (!isMs) {
         bar.style.width = `max(8px, ${(end - s) / total * 100}%)`;
-        const wRatio = (end - s) / total;
-        const mon = Number(p.start.slice(5, 7));
-        const txt = est ? `预计 ${mon} 月 · ${p.label || '参考窗口'}` : `${shortMD(p.start)}–${shortMD(p.end)} ${p.label || ''}`;
-        if (wRatio > 0.055) bar.textContent = txt;
+        const txt = est ? `预计 ${mon} 月 · ${shortLbl}` : `${shortMD(p.start)}–${shortMD(p.end)} ${shortLbl}`;
+        if (!needsOutside) {
+          bar.textContent = txt;
+        } else {
+          const ol = el('span', 'bar-out-label', est ? `${mon}月` : `${shortMD(p.start)}–${shortMD(p.end)}`);
+          ol.style.left = pct(end);
+          ol.style.top = `calc(50% + ${centerOffset}px)`;
+          plot.append(ol);
+        }
       } else {
-        const lbl = el('span', 'ms-label', `${shortMD(p.start)} ${p.label || '截止'}`);
+        const lbl = el('span', 'ms-label', `${shortMD(p.start)} ${shortLbl}`);
         lbl.style.left = pct(s);
-        lbl.style.top = `calc(50% + ${lane * 28 - (laneEnds.length - 1) * 14}px)`;
+        lbl.style.top = `calc(50% + ${centerOffset}px)`;
         plot.append(lbl);
       }
       bar.title = `${e.name} · ${p.label || p.type} (${p.start} 至 ${p.end})`;
