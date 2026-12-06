@@ -4,279 +4,394 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>跨年赛事时间轴 · 2026—2027</title>
+<title>赛事日历 · 2026—2027</title>
 <style>
 :root{
-  --bg:#0c0d10;
-  --bg2:#13151a;
-  --bg3:#1a1d24;
-  --line:#242832;
-  --line2:#343a48;
-  --ink:#f0f2f5;
-  --ink2:#a3aab8;
-  --ink3:#6b7280;
-  --red:#e5484d;
-  --bar-solid:#e6e8ec;
-  --bar-solid-ink:#0c0d10;
-  --bar-sub:#b7becb;
-  --bar-sub-ink:#0c0d10;
-  --label-w:250px;
-  --month-w:210px;
+  --bg:#131314;
+  --surface:#1b1c1f;
+  --surface-hi:#26282e;
+  --grid:#2c2f36;
+  --text:#e3e3e3;
+  --text-2:#9aa0a6;
+  --text-3:#6e747c;
+  --g-blue:#8ab4f8;
+  --g-blue-bg:#1e3a5f;
+  --g-blue-ink:#d2e3fc;
+  --g-red:#f28b82;
+  --g-red-bg:#5c2424;
+  --g-red-ink:#fce8e6;
+  --g-est-bg:#24262b;
+  --g-est-bd:#5f6368;
+  --g-est-ink:#c4c7c5;
   --mono:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:13.5px;line-height:1.45;overflow-x:clip}
+html,body{
+  margin:0;padding:0;height:100%;
+  background:var(--bg);color:var(--text);
+  font-family:"Google Sans","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:13.5px;line-height:1.45;
+}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
 
-/* Minimal Header */
-.top{
+/* Google Calendar Top Bar */
+.app{display:flex;flex-direction:column;min-height:100vh}
+.gbar{
   position:sticky;top:0;z-index:30;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line);
+  height:60px;padding:0 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface);border-bottom:1px solid var(--grid);
 }
-.top-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.top-left h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em}
-.top-meta{font-family:var(--mono);font-size:12px;color:var(--ink2)}
-.top-meta b{color:var(--ink);font-weight:600}
-.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tbtn{
-  height:30px;padding:0 11px;border:1px solid var(--line2);border-radius:4px;
-  background:var(--bg2);color:var(--ink2);font-size:12px;font-weight:600;
+.gbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.menu-btn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  color:var(--text-2);font-size:18px;
 }
-.tbtn:hover{color:var(--ink);border-color:var(--ink2)}
-.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tbtn.add{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu-btn:hover{background:var(--surface-hi);color:var(--text)}
+.gbrand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;white-space:nowrap}
+.gcal-ico{
+  width:28px;height:28px;border-radius:6px;background:var(--g-blue-bg);border:1px solid var(--g-blue);
+  color:var(--g-blue-ink);font-family:var(--mono);font-size:12px;font-weight:700;
+  display:grid;place-items:center;
+}
+.gbtn{
+  height:34px;padding:0 14px;border-radius:18px;border:1px solid var(--grid);
+  background:transparent;color:var(--text);font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.gbtn:hover{background:var(--surface-hi)}
+.gbtn.primary{background:var(--g-blue);border-color:var(--g-blue);color:#062e6f;font-weight:600}
+.gbtn.primary:hover{background:#aecbfa}
+.nav-arrows{display:inline-flex;align-items:center;gap:2px}
+.ico-btn{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  color:var(--text-2);font-size:18px;
+}
+.ico-btn:hover{background:var(--surface-hi);color:var(--text)}
+.cur-title{font-size:20px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;margin-left:4px}
 
-/* Legend Strip */
-.subbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:7px 18px;background:var(--bg2);border-bottom:1px solid var(--line);
-  font-size:12px;color:var(--ink2);
+.gbar-right{display:flex;align-items:center;gap:8px;flex:none}
+.vtabs{
+  display:inline-flex;border:1px solid var(--grid);border-radius:18px;padding:2px;background:var(--bg);
 }
-.keys{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.k-solid{width:14px;height:8px;background:var(--bar-solid);border-radius:2px}
-.k-est{width:14px;height:8px;border:1px dashed var(--ink2);border-radius:2px}
-.k-red{width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
-.k-today{width:2px;height:12px;background:var(--red)}
+.vtabs button{
+  height:30px;padding:0 13px;border-radius:15px;font-size:13px;font-weight:500;color:var(--text-2);
+}
+.vtabs button[aria-pressed=true]{background:var(--surface-hi);color:var(--text)}
 
-/* Cross-Year Horizontal Timeline */
-.tl-wrap{
-  width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
-  scrollbar-color:#3b4150 var(--bg);
+/* Main Body Split (Google Calendar Left Sidebar + Right Calendar Canvas) */
+.body-wrap{display:flex;flex:1;min-height:calc(100vh - 60px)}
+.sidebar{
+  width:256px;flex:none;padding:16px 14px;
+  background:var(--surface);border-right:1px solid var(--grid);
+  display:flex;flex-direction:column;gap:18px;overflow-y:auto;
 }
-.tl{position:relative}
-.tl-row{display:grid;grid-template-columns:var(--label-w) 1fr;border-bottom:1px solid var(--line)}
-.tl-row:hover .tl-left,.tl-row:hover .tl-track{background:#14171f}
-.tl-row.is-skip{opacity:.38}
-.tl-row.is-skip .tl-name{text-decoration:line-through}
+.sidebar.collapsed{display:none}
+.create-fab{
+  height:44px;padding:0 18px;border-radius:22px;width:fit-content;
+  background:#282a2f;border:1px solid #3c4043;color:var(--text);
+  font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.create-fab:hover{background:#32353c}
+.create-fab span.plus{font-size:20px;color:var(--g-blue);line-height:1}
 
-/* Sticky Header Row */
-.tl-head{position:sticky;top:0;z-index:10;background:var(--bg2);border-bottom:1px solid var(--line2)}
-.tl-corner{
-  position:sticky;left:0;z-index:12;background:var(--bg2);border-right:1px solid var(--line2);
-  padding:0 14px;height:62px;display:flex;align-items:center;justify-content:space-between;
-  font-size:12px;color:var(--ink2);font-weight:600;
+/* Mini Calendar in Sidebar */
+.mini-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 4px}
+.mini-head b{font-size:13px;font-weight:600}
+.mini-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}
+.mini-dow{font-size:11px;color:var(--text-3);padding:3px 0}
+.mini-day{
+  position:relative;height:28px;border-radius:50%;font-size:11.5px;color:var(--text);
+  display:grid;place-items:center;
 }
-.tl-axis{position:relative;height:62px;overflow:hidden}
-.yr-band{
-  position:absolute;top:0;height:22px;padding:3px 8px;
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
-  color:var(--ink);border-left:2px solid var(--ink2);background:#181b22;
+.mini-day:hover{background:var(--surface-hi)}
+.mini-day.out{color:var(--text-3)}
+.mini-day.today{background:var(--g-blue);color:#062e6f;font-weight:700}
+.mini-day.has-ev::after{
+  content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--g-blue);
 }
-.yr-band.y2027{border-left-color:var(--ink);background:#1d212b}
-.mo-tick{
-  position:absolute;top:22px;height:40px;padding:4px 8px 0;
-  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink2);
-  border-left:1px solid var(--line);white-space:nowrap;
-}
-.today-pill{
-  position:absolute;bottom:0;z-index:5;transform:translateX(-50%);
-  background:var(--red);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;
-  padding:1px 6px;border-radius:3px 3px 0 0;white-space:nowrap;
-}
+.mini-day.today.has-ev::after{background:#062e6f}
+.mini-day.has-dl::after{background:var(--g-red)}
 
-/* Row Left Cell */
-.tl-left{
-  position:sticky;left:0;z-index:6;background:var(--bg);border-right:1px solid var(--line2);
-  padding:10px 12px 10px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px;
-  text-align:left;cursor:pointer;
+/* Sidebar Jump Months & Filters */
+.side-sec h3{margin:0 0 8px;padding:0 4px;font-size:12px;font-weight:600;color:var(--text-2)}
+.jump-list{display:flex;flex-direction:column;gap:2px}
+.jump-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 9px;border-radius:6px;font-size:12.5px;color:var(--text-2);text-align:left;
 }
-.tl-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
-.tl-sub{font-size:11.5px;color:var(--ink3);display:flex;gap:6px;flex-wrap:wrap}
-.tl-sub .warn{color:var(--red);font-weight:600}
-.tl-user-note{font-size:11px;color:#d1d5db;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jump-btn:hover{background:var(--surface-hi);color:var(--text)}
+.jump-btn.active{background:#233146;color:var(--g-blue-ink);font-weight:600}
+.jump-btn small{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+.jump-btn.active small{color:var(--g-blue)}
 
-/* Track */
-.tl-track{position:relative;background:var(--bg);min-height:66px}
-.vline{position:absolute;inset-block:0;width:1px;background:#1a1d25;pointer-events:none}
-.vline.newyear{width:2px;background:#3a4152}
-.today-v{position:absolute;inset-block:0;width:2px;background:var(--red);z-index:4;pointer-events:none}
+.ck-group{display:flex;flex-direction:column;gap:6px;padding:0 4px}
+.ck-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text);cursor:pointer}
+.ck-row input{width:15px;height:15px;accent-color:var(--g-blue);cursor:pointer}
+.grad-note{
+  padding:9px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--grid);
+  font-size:12px;color:var(--text-2);line-height:1.5;
+}
+.grad-note b{color:var(--text)}
 
-/* Task Bars on Timeline */
-.tbar{
-  position:absolute;z-index:2;height:24px;border-radius:3px;
-  display:inline-flex;align-items:center;padding:0 8px;
-  font-size:11.5px;font-weight:600;white-space:nowrap;
-  cursor:pointer;transition:opacity .12s;
-}
-.tbar:hover{opacity:.88;z-index:5}
-.tbar.confirmed{background:var(--bar-solid);color:var(--bar-solid-ink)}
-.tbar.confirmed.deadline-end{border-right:4px solid var(--red)}
-.tbar.estimated{background:#151820;border:1px dashed #6b7385;color:#cfd4de}
-.tbar.short-bar{min-width:10px;padding:0}
-.tbar-out{
-  position:absolute;z-index:2;font-size:11.5px;font-weight:600;color:var(--ink);
-  white-space:nowrap;padding-left:7px;cursor:pointer;line-height:24px;
-}
-.tbar-out.estimated{color:var(--ink2)}
-.tbar-out:hover{text-decoration:underline}
+/* Main Content Area */
+.canvas{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+#view-month{flex:1;display:flex;flex-direction:column}
 
-.tms{
-  position:absolute;z-index:3;width:10px;height:10px;
-  background:var(--red);transform:translate(-5px,-50%) rotate(45deg);cursor:pointer;
+/* Month-level Reference Strip (like Google Calendar all-day/monthly banner) */
+.month-banner{
+  padding:10px 16px;background:#17181c;border-bottom:1px solid var(--grid);
+  display:flex;flex-direction:column;gap:6px;
 }
-.tms.non-dl{background:var(--ink)}
-.tms-lbl{
-  position:absolute;z-index:3;font-size:11.5px;font-weight:700;color:var(--ink);
-  white-space:nowrap;transform:translate(9px,-50%);cursor:pointer;
+.mb-label{font-size:11.5px;color:var(--text-2);font-weight:600}
+.mb-items{display:flex;flex-wrap:wrap;gap:6px}
+.mb-pill{
+  padding:4px 10px;border-radius:4px;font-size:12px;font-weight:500;
+  background:var(--g-est-bg);border:1px dashed var(--g-est-bd);color:var(--g-est-ink);
+  text-align:left;
 }
-.tms-lbl .dl-date{color:var(--red);font-family:var(--mono);margin-right:4px}
+.mb-pill:hover{border-color:var(--text);color:var(--text)}
 
-/* Vertical Monthly Schedule View */
-.agenda{max-width:960px;margin:0 auto;padding:18px 16px 48px}
-.ag-month{margin-bottom:24px}
-.ag-mhead{
-  font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink);
-  padding:6px 0;border-bottom:2px solid var(--line2);margin-bottom:8px;
-  display:flex;justify-content:space-between;align-items:baseline;
+/* Google Calendar 7-Column Month Grid */
+.m-dow-row{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  border-bottom:1px solid var(--grid);background:var(--bg);
 }
-.ag-mhead small{font-family:inherit;font-size:11.5px;color:var(--ink3);font-weight:500}
-.ag-item{
-  display:grid;grid-template-columns:126px 1fr auto;gap:12px;align-items:baseline;
-  padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;
+.m-dow{
+  padding:7px 8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--text-2);
+  border-right:1px solid var(--grid);
 }
-.ag-item:hover{background:var(--bg2)}
-.ag-item.is-skip{opacity:.35;text-decoration:line-through}
-.ag-date{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
-.ag-date.is-dl{color:var(--red)}
-.ag-date.is-est{color:var(--ink2);font-weight:500}
-.ag-main b{display:block;font-size:14px;color:var(--ink);line-height:1.35}
-.ag-main .ag-do{display:block;font-size:13px;color:#d6dae2;margin-top:2px}
-.ag-main .ag-meta{display:block;font-size:11.5px;color:var(--ink3);margin-top:3px}
-.ag-main .ag-meta .warn{color:var(--red);font-weight:600}
-.ag-link{font-size:12px;color:var(--ink2);border:1px solid var(--line2);padding:3px 8px;border-radius:3px;white-space:nowrap;justify-self:start;width:fit-content}
-.ag-link:hover{color:var(--ink);border-color:var(--ink)}
+.m-dow:last-child{border-right:0}
 
-/* Minimal Detail Drawer / Modal */
-.mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7)}
-.panel{
+.m-weeks{display:flex;flex-direction:column;flex:1}
+.m-week{
+  position:relative;flex:1;min-height:118px;
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  border-bottom:1px solid var(--grid);
+}
+.m-cell{
+  border-right:1px solid var(--grid);padding:6px 4px 4px;min-width:0;
+  background:var(--bg);
+}
+.m-cell:last-child{border-right:0}
+.m-cell.out{background:#101012}
+.m-cell.past{opacity:.42}
+.m-daynum{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:24px;padding:0 5px;border-radius:12px;
+  font-size:12px;font-weight:500;color:var(--text);margin-left:2px;
+}
+.m-cell.out .m-daynum{color:var(--text-3)}
+.m-cell.is-today .m-daynum{background:var(--g-blue);color:#062e6f;font-weight:700}
+
+/* Spanning Event Layer inside each Week Row */
+.m-ev-layer{
+  position:absolute;left:0;right:0;top:33px;bottom:4px;
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-auto-rows:22px;row-gap:3px;column-gap:2px;
+  padding:0 3px;pointer-events:none;
+}
+.m-ev{
+  pointer-events:auto;
+  height:22px;padding:0 7px;border-radius:4px;
+  font-size:11.5px;font-weight:500;line-height:22px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;
+  background:var(--g-blue-bg);color:var(--g-blue-ink);border-left:3px solid var(--g-blue);
+}
+.m-ev:hover{filter:brightness(1.18)}
+.m-ev.dl{background:var(--g-red-bg);color:var(--g-red-ink);border-left-color:var(--g-red)}
+.m-ev.est{background:var(--g-est-bg);color:var(--g-est-ink);border:1px dashed var(--g-est-bd);border-left-style:solid}
+
+/* Year Overview (Cross-Year 2026.12 + Full 2027) */
+.year-wrap{padding:20px 24px 48px;max-width:1320px;margin:0 auto;width:100%}
+.year-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.ym-card{
+  background:var(--surface);border:1px solid var(--grid);border-radius:10px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;
+}
+.ym-card:hover{border-color:var(--g-blue)}
+.ym-card.has-items{border-color:#3a4352}
+.ym-head{display:flex;justify-content:space-between;align-items:baseline}
+.ym-head b{font-size:14px;font-weight:600}
+.ym-head small{font-size:11.5px;color:var(--text-2)}
+.ym-list{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--grid);padding-top:8px}
+.ym-row{font-size:12px;color:var(--text);display:flex;gap:6px;align-items:baseline;line-height:1.4}
+.ym-row .d{font-family:var(--mono);font-size:11px;color:var(--g-blue);flex:none}
+.ym-row.dl .d{color:var(--g-red)}
+.ym-row.est .d{color:var(--text-2)}
+.ym-empty{font-size:12px;color:var(--text-3);padding-top:6px}
+
+/* Schedule (Agenda) View - Strictly Future Only */
+.sched-wrap{max-width:900px;margin:0 auto;width:100%;padding:16px 20px 48px}
+.sc-month{margin-bottom:22px}
+.sc-mh{
+  font-size:14px;font-weight:600;color:var(--text-2);
+  padding:8px 0;border-bottom:1px solid var(--grid);margin-bottom:4px;
+}
+.sc-row{
+  display:grid;grid-template-columns:138px 1fr auto;gap:12px;align-items:baseline;
+  padding:11px 10px;border-bottom:1px solid #202227;border-radius:6px;cursor:pointer;
+}
+.sc-row:hover{background:var(--surface)}
+.sc-date{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--g-blue);white-space:nowrap}
+.sc-date.dl{color:var(--g-red)}
+.sc-date.est{color:var(--text-2);font-weight:400}
+.sc-title{font-size:14px;font-weight:600;color:var(--text)}
+.sc-do{font-size:13px;color:#c8cdd4;margin-top:2px}
+.sc-meta{font-size:11.5px;color:var(--text-3);margin-top:3px}
+.sc-meta .ban{color:var(--g-red)}
+.sc-open{font-size:12px;color:var(--g-blue);padding:4px 8px;border-radius:4px;white-space:nowrap}
+.sc-open:hover{background:var(--surface-hi)}
+
+/* Google-style Event Popover / Modal */
+.mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6)}
+.dialog{
   position:fixed;z-index:45;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:min(540px,calc(100vw - 24px));max-height:86vh;overflow-y:auto;
-  background:var(--bg2);border:1px solid var(--line2);border-radius:6px;padding:18px 20px;
+  width:min(480px,calc(100vw - 24px));max-height:85vh;overflow-y:auto;
+  background:#202124;border:1px solid #3c4043;border-radius:12px;padding:18px 20px;
+  box-shadow:0 16px 48px rgba(0,0,0,.6);
 }
-.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.p-head h2{margin:0;font-size:16px;line-height:1.35}
-.xbtn{font-size:20px;color:var(--ink2);padding:0 6px;line-height:1}
-.xbtn:hover{color:var(--ink)}
-.p-sec{margin-top:14px}
-.p-sec h3{margin:0 0 6px;font-size:11.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
-.p-table{width:100%;border-collapse:collapse;font-size:13px}
-.p-table td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.p-table td:first-child{font-family:var(--mono);color:var(--ink2);width:140px;padding-right:10px;white-space:nowrap}
-.p-table td.dl{color:var(--red);font-weight:700}
-.p-note{font-size:13px;color:#cfd4de;line-height:1.55;margin:0}
-.p-input{
-  width:100%;padding:8px 10px;background:var(--bg);border:1px solid var(--line2);
-  border-radius:4px;font-size:13px;color:var(--ink);
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.dlg-head h2{margin:0;font-size:17px;font-weight:600;line-height:1.35}
+.dlg-row{display:flex;gap:10px;padding:7px 0;font-size:13px;color:#d2d5da;border-top:1px solid #2e3035}
+.dlg-k{width:76px;flex:none;color:var(--text-2);font-size:12px}
+.dlg-v{flex:1;line-height:1.5;white-space:pre-line}
+.dlg-v .red{color:var(--g-red);font-weight:600}
+.dlg-inp{
+  width:100%;padding:8px 10px;border-radius:6px;background:#131314;border:1px solid #3c4043;
+  color:var(--text);font-size:13px;
 }
-.p-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-.p-foot-grp{display:flex;gap:8px;flex-wrap:wrap}
+.dlg-foot{margin-top:14px;padding-top:12px;border-top:1px solid #2e3035;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dlg-grp{display:flex;gap:8px;flex-wrap:wrap}
 
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.fcol{display:flex;flex-direction:column;gap:4px}
-.fcol.full{grid-column:1/-1}
-.fcol label{font-size:12px;color:var(--ink2)}
-.fcol input,.fcol select{padding:7px 9px;background:var(--bg);border:1px solid var(--line2);border-radius:4px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ff{display:flex;flex-direction:column;gap:4px}
+.ff.full{grid-column:1/-1}
+.ff label{font-size:12px;color:var(--text-2)}
+.ff input,.ff select{padding:8px 10px;border-radius:6px;background:#131314;border:1px solid #3c4043;font-size:13px}
 
 .toast{
-  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;
-  background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:4px;font-size:12.5px;font-weight:700;
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;
+  background:#e3e3e3;color:#131314;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;
 }
 
-@media(max-width:720px){
-  :root{--label-w:140px;--month-w:165px}
-  .top{padding:9px 12px}
-  .subbar{padding:6px 12px}
-  .tl-left{padding:8px 8px 8px 10px}
-  .tl-name{font-size:12px}
-  .ag-item{grid-template-columns:1fr;gap:4px}
+@media(max-width:860px){
+  .sidebar{
+    position:fixed;left:0;top:60px;bottom:0;z-index:35;
+    box-shadow:8px 0 28px rgba(0,0,0,.6);
+  }
+  .gbar{padding:0 10px;gap:6px}
+  .gbrand span:last-child{display:none}
+  .cur-title{font-size:16px}
+  .gbtn{padding:0 10px;font-size:12px}
+  .vtabs button{padding:0 9px;font-size:12px}
+  .m-week{min-height:92px}
+  .m-ev{font-size:10.5px;padding:0 4px}
+  .sc-row{grid-template-columns:1fr;gap:4px}
   .fgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+<div class="app">
+  <header class="gbar">
+    <div class="gbar-left">
+      <button class="menu-btn" id="btn-menu" aria-label="展开或收起侧栏">☰</button>
+      <div class="gbrand"><span class="gcal-ico" id="ico-day">7</span><span>赛事日历</span></div>
+      <button class="gbtn" id="btn-today">今天</button>
+      <div class="nav-arrows">
+        <button class="ico-btn" id="btn-prev" aria-label="上个月">‹</button>
+        <button class="ico-btn" id="btn-next" aria-label="下个月">›</button>
+      </div>
+      <div class="cur-title" id="cur-title">2026年 12月</div>
+    </div>
+    <div class="gbar-right">
+      <div class="vtabs" role="group" aria-label="日历视图">
+        <button id="tab-month" aria-pressed="true">月</button>
+        <button id="tab-year" aria-pressed="false">年</button>
+        <button id="tab-sched" aria-pressed="false">日程</button>
+      </div>
+    </div>
+  </header>
 
-<header class="top">
-  <div class="top-left">
-    <h1>跨年赛事时间轴 · 2026.12 — 2027.12</h1>
-    <span class="top-meta" id="meta-clock"></span>
-  </div>
-  <div class="top-right">
-    <button class="tbtn" id="btn-view-tl" aria-pressed="true">横向时间轴</button>
-    <button class="tbtn" id="btn-view-ag" aria-pressed="false">逐月行动表</button>
-    <button class="tbtn" id="btn-hide-skip" aria-pressed="true">隐藏已划掉</button>
-    <button class="tbtn" id="btn-today">定位今天</button>
-    <button class="tbtn add" id="btn-add">+ 加一条</button>
-  </div>
-</header>
+  <div class="body-wrap">
+    <aside class="sidebar" id="sidebar">
+      <button class="create-fab" id="btn-create"><span class="plus">＋</span> 创建日程 / 比赛</button>
 
-<div class="subbar">
-  <div class="keys">
-    <span class="key"><i class="k-solid"></i>已定日期（实条）</span>
-    <span class="key"><i class="k-est"></i>往年参考月份（虚框，届时查官网）</span>
-    <span class="key"><i class="k-red"></i>截止死线</span>
-    <span class="key"><i class="k-today"></i>今天</span>
+      <div>
+        <div class="mini-head">
+          <b id="mini-title">2026年 12月</b>
+          <div style="display:flex;align-items:center;gap:2px">
+            <button class="ico-btn" style="width:24px;height:24px;font-size:15px" id="mini-prev">‹</button>
+            <button class="ico-btn" style="width:24px;height:24px;font-size:15px" id="mini-next">›</button>
+          </div>
+        </div>
+        <div class="mini-grid" id="mini-grid"></div>
+      </div>
+
+      <div class="side-sec">
+        <h3>有比赛的月份（点击直达）</h3>
+        <div class="jump-list" id="jump-list"></div>
+      </div>
+
+      <div class="side-sec">
+        <h3>显示筛选</h3>
+        <div class="ck-group">
+          <label class="ck-row"><input type="checkbox" id="ck-confirmed" checked> 已定确切日期</label>
+          <label class="ck-row"><input type="checkbox" id="ck-estimated" checked> 往年参考月份（待官宣）</label>
+          <label class="ck-row"><input type="checkbox" id="ck-aiban" checked> 显示明文禁 AI 的比赛</label>
+        </div>
+      </div>
+
+      <div class="grad-note" id="grad-note"></div>
+    </aside>
+
+    <main class="canvas">
+      <div id="view-month">
+        <div class="month-banner" id="month-banner" hidden></div>
+        <div class="m-dow-row">
+          <div class="m-dow">周一</div><div class="m-dow">周二</div><div class="m-dow">周三</div>
+          <div class="m-dow">周四</div><div class="m-dow">周五</div><div class="m-dow">周六</div><div class="m-dow">周日</div>
+        </div>
+        <div class="m-weeks" id="m-weeks"></div>
+      </div>
+
+      <div id="view-year" class="year-wrap" hidden></div>
+      <div id="view-sched" class="sched-wrap" hidden></div>
+    </main>
   </div>
-  <span id="meta-sync">点任意行看官网、划掉不打或写备注</span>
 </div>
 
-<section id="sec-tl" class="tl-wrap">
-  <div class="tl" id="tl"></div>
-</section>
-
-<section id="sec-ag" class="agenda" hidden></section>
-
 <div class="mask" id="mask" hidden></div>
-<div class="panel" id="detail-panel" hidden role="dialog" aria-modal="true"></div>
-<div class="panel" id="add-panel" hidden role="dialog" aria-modal="true">
-  <div class="p-head">
-    <h2>往时间轴加一条事情 / 比赛</h2>
-    <button class="xbtn" id="add-close">×</button>
+<div class="dialog" id="detail-dlg" hidden role="dialog" aria-modal="true"></div>
+<div class="dialog" id="add-dlg" hidden role="dialog" aria-modal="true">
+  <div class="dlg-head">
+    <h2>添加到赛事日历</h2>
+    <button class="ico-btn" id="add-x">×</button>
   </div>
   <form id="add-form">
     <div class="fgrid">
-      <div class="fcol full"><label>比赛或事情名称 *</label><input id="fn" required placeholder="例：GGJ 上海站 / 做出 30 秒干净走廊样片"></div>
-      <div class="fcol full"><label>具体要干什么 *</label><input id="fdo" required placeholder="例：去现场组队，48 小时做出原型并交稿"></div>
-      <div class="fcol"><label>开始日期 *</label><input type="date" id="fs" required></div>
-      <div class="fcol"><label>截止 / 结束日期 *</label><input type="date" id="fe" required></div>
-      <div class="fcol"><label>地点</label><select id="floc"><option>上海线下</option><option>国内线上</option><option>全球线上</option><option>自己安排</option></select></div>
-      <div class="fcol"><label>是否已定日期</label><select id="fst"><option value="confirmed">已定确切日期</option><option value="estimated">暂定 / 参考</option></select></div>
-      <div class="fcol full"><label>官网链接（选填）</label><input type="url" id="furl" placeholder="https://..."></div>
+      <div class="ff full"><label>比赛 / 事项名称 *</label><input id="fn" required placeholder="例如：GGJ 上海站 / 交 30 秒走廊样片"></div>
+      <div class="ff full"><label>具体要干什么 *</label><input id="fdo" required placeholder="例如：现场组队 48 小时开发并交稿"></div>
+      <div class="ff"><label>开始日期 *</label><input type="date" id="fs" required></div>
+      <div class="ff"><label>截止日期 *</label><input type="date" id="fe" required></div>
+      <div class="ff"><label>地点</label><select id="floc"><option>上海线下</option><option>国内线上</option><option>全球线上</option><option>自己安排</option></select></div>
+      <div class="ff"><label>是否截止死线</label><select id="fdl"><option value="1">是（红标死线）</option><option value="0">否（普通日程）</option></select></div>
+      <div class="ff full"><label>官网链接（选填）</label><input type="url" id="furl" placeholder="https://..."></div>
     </div>
-    <div class="p-foot">
+    <div class="dlg-foot">
       <span></span>
-      <div class="p-foot-grp">
-        <button type="button" class="tbtn" id="add-cancel">取消</button>
-        <button type="submit" class="tbtn add">写入时间轴</button>
+      <div class="dlg-grp">
+        <button type="button" class="gbtn" id="add-cancel">取消</button>
+        <button type="submit" class="gbtn primary">保存</button>
       </div>
     </div>
   </form>
 </div>
-
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="events-data">[{"id":"cusga-2027","series":"cusga","edition":"2027","name":"CUSGA 中国大学生游戏开发创作大赛 · 2027","location":"国内线上","eligibility":"限在校生","value_note":"学生团队可用可玩作品参赛，决赛能向评委现场答辩并展示作品。","source_url":"https://www.ugdap.com/cusga","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-03-01","end":"2027-03-31","label":"留意学生组招募","deadline":false},{"type":"showcase","start":"2027-08-01","end":"2027-08-31","label":"决赛月份参考","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"第六届于 2026 年 3 月启动报名。主办方 UGDAP 公布上海决赛在 8 月 9 日。只展示往届启动与决赛月份。","notes":"2026 届以报名截止日的正式学籍核验全日制在读大学生、研究生。2027 届资格和截止日以新规为准。","window_unit":"month","additional_sources":["https://www.ciga.me/","https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924","https://www.taptap.cn/moment/836529449934523724?group_id=2999"]},{"id":"cusga-2026","series":"cusga","edition":"2026","name":"CUSGA 中国大学生游戏开发创作大赛 · 2026","location":"上海线下","eligibility":"限在校生","value_note":"学生团队可用可玩作品参赛，决赛能向评委现场答辩并展示作品。","source_url":"https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924","category":"大赛","status":"confirmed","phases":[{"type":"showcase","start":"2026-08-09","end":"2026-08-09","label":"上海漕河泾决赛","deadline":false,"milestone":true}],"verified_at":"2026-12-06T05:29:55Z","notes":"主办方 UGDAP 公告的决赛日。此行保留已核实日期；不以决赛日推算学生报名截止日。","monitor_urls":["https://www.ugdap.com/"],"additional_sources":["https://www.ciga.me/","https://www.bilibili.com/list/625746694?bvid=BV1h83i6UEpJ&oid=116996201123924","https://www.taptap.cn/moment/836529449934523724?group_id=2999"]},{"id":"indieplay-2027","series":"indieplay","edition":"2027","name":"indiePlay 中国独立游戏大赛 · 2027","location":"国内线上","eligibility":"不限身份","value_note":"可玩 Demo 能同时争取评委反馈和上海 WePlay 入围区试玩，另设学生作品奖。","source_url":"https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-05-01","end":"2027-07-31","label":"参赛作品征集月份","deadline":false},{"type":"showcase","start":"2027-11-01","end":"2027-11-30","label":"入围现场展示月份","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2026 届于 5 月发布征集，7 月 17 日截件，入围作品随上海 WePlay 于 11 月展出。","notes":"线上提交，入围后现场展示。本届具体资格、平台、奖项与时间等候公告。","window_unit":"month","monitor_urls":["https://www.weplaymore.com/","https://www.ciga.me/indieplay"],"additional_sources":["https://gmhub.com/special/indieplay2026","https://www.ciga.me/indieplay"]},{"id":"indieplay-2026","series":"indieplay","edition":"2026","name":"indiePlay 中国独立游戏大赛 · 2026","location":"国内线上","eligibility":"不限身份","value_note":"可玩 Demo 能同时争取评委反馈和上海 WePlay 入围区试玩，另设学生作品奖。","source_url":"https://mp.weixin.qq.com/s/eB66Pgj3HOnt3SHUTCzn1Q","category":"大赛","status":"confirmed","phases":[{"type":"registration","label":"报名截止（官网 7 月 17 日 24 点）","start":"2026-07-18","end":"2026-07-18","deadline":true,"start_at":"2026-07-18T00:00:00+08:00","end_at":"2026-07-18T00:00:00+08:00","deadline_at":"2026-07-18T00:00:00+08:00","milestone":true},{"type":"showcase","start":"2026-11-21","end":"2026-11-22","label":"入围区现场展示","deadline":false}],"verified_at":"2026-12-06T16:53:22+00:00","notes":"征集截止为 7 月 17 日 24:00；官网未就此处核验的报名开始日提供精确日，故仅绘制截止节点。","monitor_urls":["https://www.weplaymore.com/","https://www.ciga.me/indieplay"],"additional_sources":["https://gmhub.com/special/indieplay2026","https://www.ciga.me/indieplay"]},{"id":"taptap-spotlight-2027","series":"taptap-spotlight","edition":"2027","name":"TapTap 聚光灯 21 天游戏创作挑战 · 2027","location":"国内线上","eligibility":"不限身份","value_note":"三周完成可玩原型，2026 届设百万级总奖池，并提供面向 TapTap 玩家的展示机会。","source_url":"https://www.taptap.cn/moment/842437352541388887","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-09-01","end":"2027-09-30","label":"报名月份参考","deadline":false},{"type":"submission","start":"2027-10-01","end":"2027-10-31","label":"限时创作月份","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2025、2026 两届都在 9 月招募、10 月开发。2027 新一届尚未核实到具体排期。","notes":"参赛身份沿用往届开放条件供筛选。","window_unit":"month","monitor_urls":["https://www.taptap.cn/app/710826/topic?type=official"],"additional_sources":["https://www.taptap.cn/moment/843821543216645719","https://www.taptap.cn/app/710826/topic?type=official","https://www.taptap.cn/moment/713068868611869667"]},{"id":"taptap-spotlight-2026","series":"taptap-spotlight","edition":"2026","name":"TapTap 聚光灯 21 天游戏创作挑战 · 2026","location":"国内线上","eligibility":"不限身份","value_note":"三周完成可玩原型，2026 届设百万级总奖池，并提供面向 TapTap 玩家的展示机会。","source_url":"https://www.taptap.cn/moment/842437352541388887","category":"大赛","status":"confirmed","phases":[{"type":"registration","start":"2026-09-01","end":"2026-09-30","label":"赛事报名","deadline":true},{"type":"submission","start":"2026-10-01","end":"2026-10-21","label":"21 天创作投稿","deadline":true,"deadline_at":"2026-10-21T12:00:00+08:00"},{"type":"showcase","start":"2027-01-01","end":"2027-01-31","label":"颁奖月份 · 确切日期待定","deadline":false,"status":"estimated","precision":"month"}],"verified_at":"2026-12-06T05:29:55Z","notes":"本届颁奖公布到 2027 年 1 月，灰色整月范围用来提示留意公告；具体日期待定。","monitor_urls":["https://www.taptap.cn/app/710826/topic?type=official"],"additional_sources":["https://www.taptap.cn/moment/843821543216645719","https://www.taptap.cn/app/710826/topic?type=official"]},{"id":"gwb-2027","series":"gwb","edition":"2027","name":"腾讯 GWB 独立游戏大奖赛 · 2027","location":"全球线上","eligibility":"不限身份","value_note":"全球独立团队可免费投递可玩版本，入围可争取奖金和线上试玩展示。","source_url":"https://gameinstitute.tencent.com/awards2026","category":"大赛","status":"estimated","phases":[{"type":"submission","start":"2027-04-01","end":"2027-08-31","label":"全球作品征集月份","deadline":false},{"type":"showcase","start":"2027-09-01","end":"2027-11-30","label":"评审月份参考","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2026 全球站从 4 月 18 日起征稿，延期后 8 月 15 日截稿，评审延续至 11 月。","notes":"2026 赛规要求申报使用 AI 的美术、音乐、功能或代码；请核对新一届对应条款。","window_unit":"month","additional_sources":["https://gameinstitute.tencent.com/awards2026/rule"]},{"id":"gwb-2026","series":"gwb","edition":"2026","name":"腾讯 GWB 独立游戏大奖赛 · 2026","location":"全球线上","eligibility":"不限身份","value_note":"全球独立团队可免费投递可玩版本，入围可争取奖金和线上试玩展示。","source_url":"https://gameinstitute.tencent.com/awards2026","category":"大赛","status":"confirmed","phases":[{"type":"submission","label":"全球作品征集","start":"2026-04-18","end":"2026-08-15","deadline":true},{"type":"showcase","label":"初审","start":"2026-08-16","end":"2026-09-15","deadline":false},{"type":"showcase","label":"入围评审","start":"2026-09-16","end":"2026-10-15","deadline":false},{"type":"showcase","label":"终审","start":"2026-10-16","end":"2026-11-24","deadline":false}],"verified_at":"2026-12-06T16:53:22+00:00","notes":"此为腾讯 GWB 国际站赛程。参赛须持有素材权利，提交可玩版本，说明 AI 的使用情况。","additional_sources":["https://gameinstitute.tencent.com/awards2026/rule"]},{"id":"gbits-2027","series":"gbits","edition":"2027","name":"吉比特未来游戏制作人大赛 · 2027","location":"国内线上","eligibility":"限在校生","value_note":"高校团队可以用 Demo 对接制作人导师，入围后有机会参加线下开发与评审。","source_url":"https://gameproducer.g-bits.com/pc/index.html","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-03-01","end":"2027-04-30","label":"留意高校招募","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2025 年第七届 3 月 3 日启动，受邀参赛嘉宾机核当天发布招生消息。吉比特第三届主办方公告的启动日为 2021 年 4 月 2 日。按两届启动月份留意 3–4 月招募。","notes":"官网标为面向全球高校生，线上提交初赛，过去曾在线下组织决赛。毕业资格以新届具体规则为准。","window_unit":"month","additional_sources":["https://www.g-bits.com/zh/news/616.html","https://www.gcores.com/articles/195548"],"monitor_urls":["https://www.g-bits.com/zh/news/616.html"]},{"id":"booom-2027","series":"booom","edition":"2027","name":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2027","location":"国内线上","eligibility":"不限身份","value_note":"线上招募队友、限时做出游戏，再用机核试玩评选收集真实反馈。","source_url":"https://www.gcores.com/articles/212429","category":"大赛","status":"estimated","phases":[{"type":"registration","start":"2027-04-01","end":"2027-04-30","label":"春季组队月份","deadline":false},{"type":"submission","start":"2027-04-01","end":"2027-05-31","label":"春季开发月份","deadline":false},{"type":"showcase","start":"2027-05-01","end":"2027-05-31","label":"线上试玩月份","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","basis":"2026 春季 4 月开放组队，4 月 24 日至 5 月 16 日开发，随后在 5 月线上试玩。","notes":"只投影春季 BOOOMJam，其他 BOOOM 征集的赛程另算。","window_unit":"month","monitor_urls":["https://www.gcores.com/booom/game_jam"],"additional_sources":["https://site.gcores.com/booom2026/","https://www.gcores.com/topics/522"]},{"id":"booom-2026","series":"booom","edition":"2026","name":"机核 BOOOM 暴造 · 春季 BOOOMJam · 2026","location":"国内线上","eligibility":"不限身份","value_note":"线上招募队友、限时做出游戏，再用机核试玩评选收集真实反馈。","source_url":"https://www.gcores.com/articles/212429","category":"大赛","status":"confirmed","phases":[{"type":"registration","start":"2026-04-09","end":"2026-04-24","label":"线上报名与组队","deadline":true},{"type":"submission","start":"2026-04-24","end":"2026-05-16","label":"春季限时开发","deadline":true},{"type":"showcase","start":"2026-05-18","end":"2026-05-29","label":"线上试玩评选","deadline":false}],"verified_at":"2026-12-06T05:29:55Z","notes":"交稿截止为 5 月 16 日 24:00。报名请按团队提交，主办方设有找搭档专区。","monitor_urls":["https://www.gcores.com/booom/game_jam"],"additional_sources":["https://site.gcores.com/booom2026/","https://www.gcores.com/topics/522"]},{"id":"ciga-shanghai-2027","series":"CiGA Game Jam","edition":"2027","name":"CiGA Game Jam · 上海站 · 2027","location":"上海线下","status":"estimated","phases":[{"type":"submission","start":"2027-07-01","end":"2027-07-31","label":"上海站开发月参考","deadline":false}],"value_note":"上海现场适合找程序、美术搭档，用一个周末磨合团队并做出试玩原型。","source_url":"https://www.ciga.me/","basis":"2026 届主办方列明 7 月 3–5 日；上海静安站由静安区政府确认在 7 月 3 日开场。以整个 7 月作观察窗口，2027 场地及日程待公布。","source_quote":"2026年7月3-7月5日","additional_sources":["https://www.shanghai.gov.cn/nw15343/20260706/94fa6867427248bf9afa2df06989ca45.html","https://www.gmhub.com/jams/cgj2026"],"notes":"往届正式报名后还需申请具体线下站点，留意场地名额。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z","monitor_urls":["https://www.gmhub.com/jams/cgj2026"]},{"id":"ggj-shanghai-2027","series":"Global Game Jam","edition":"2027","name":"Global Game Jam · 上海站 · 2027","location":"上海线下","status":"estimated","phases":[{"type":"submission","start":"2027-01-25","end":"2027-01-31","label":"上海场待定 · 全球活动周内观察","deadline":false}],"value_note":"上海站适合现场组队，在短时间内和本地开发者共同完成第一个原型。","source_url":"https://globalgamejam.org/map/2027","basis":"2026 上海嘉定站为 1 月 30 日至 2 月 1 日，当届站点要求 18 岁以上；2027 全球活动周为 1 月 25–31 日。该区间仅供查找上海场，本次未核到上海场地点、准入规则或起止时间。","additional_sources":["https://globalgamejam.org/","https://globalgamejam.org/jam-sites/2026/ggj-china-2026-ciga-shanghai-jiading"],"notes":"请在 2027 年官方地图按上海或 Shanghai 查站点。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z"},{"id":"ggj-global-2027","series":"Global Game Jam","edition":"2027","name":"Global Game Jam · 全球活动周 · 2027","location":"全球线上","status":"confirmed","phases":[{"type":"registration","start":"2026-12-01","end":"2026-12-01","label":"全球参与者报名开放","deadline":false,"milestone":true},{"type":"submission","start":"2027-01-25","end":"2027-01-31","label":"全球活动周 · 各站自行排期","deadline":false}],"value_note":"可在官方地图选择开放的线上站点，按所在站点的时段开发；线下上海站另行跟踪。","source_url":"https://globalgamejam.org/","source_quote":"25 - 31 January 2027","additional_sources":["https://globalgamejam.org/news/global-game-jam-2027-jammer-registration-now-open","https://globalgamejam.org/map/2027"],"notes":"全球活动周包含线上和线下站点。报名开放日仅作节点，各站独立规定年龄、报名截止和交稿时间。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z"},{"id":"gmtk-2027","series":"GMTK Game Jam","edition":"2027","name":"GMTK Game Jam · 2027","location":"全球线上","status":"confirmed","phases":[{"type":"submission","label":"开发与交稿","start":"2027-08-12","end":"2027-08-16","deadline":true,"start_at":"2027-08-12T01:00:00+08:00","end_at":"2027-08-16T01:00:00+08:00","deadline_at":"2027-08-16T01:00:00+08:00"}],"value_note":"可用 Unity 做免费原型参与玩家互评；本届禁止为游戏美术、音频及 itch.io 封面使用生成式 AI。","source_url":"https://itch.io/jam/gmtk-2027","source_quote":"Submissions open from 2027-08-11 17:00:00 to 2027-08-15 17:00:00","notes":"交稿窗口使用上海时间。参赛游戏须支持键鼠，Windows 玩家可玩，上传至 itch.io。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:47:08+00:00"},{"id":"ludum-dare-61","series":"Ludum Dare","edition":"2027","name":"Ludum Dare · 春季 2027","location":"全球线上","status":"estimated","phases":[{"type":"submission","start":"2027-04-01","end":"2027-04-30","label":"主赛开发月参考","deadline":false}],"value_note":"独立或组队做限时原型，活动后可借社区互评检验核心玩法。","source_url":"https://ludumdare.com/","additional_sources":["https://ludumdare.io/events","https://ldjam.com/"],"basis":"社区赛历列出 2025 年 4 月的第 57 届和 2026 年 4 月的第 59 届。用整个 4 月作观察窗口，正式日程待核。","notes":"MiniLD 是独立的小型活动，正赛日期须查看对应编号。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z","monitor_urls":["https://ludumdare.io/events"]},{"id":"ludum-dare-62","series":"Ludum Dare","edition":"2027","name":"Ludum Dare · 秋季 2027","location":"全球线上","status":"estimated","phases":[{"type":"submission","start":"2027-10-01","end":"2027-10-31","label":"主赛开发月参考","deadline":false}],"value_note":"独立或组队做限时原型，活动后可借社区互评检验核心玩法。","source_url":"https://ludumdare.com/","additional_sources":["https://ludumdare.io/events","https://ldjam.com/"],"basis":"社区赛历列出 2025 年 10 月的第 58 届和 2026 年 10 月的第 60 届。用整个 10 月作观察窗口，正式日程待核。","notes":"MiniLD 是独立的小型活动，正赛日期须查看对应编号。","category":"GameJam","eligibility":"不限身份","verified_at":"2026-12-06T05:23:39Z","monitor_urls":["https://ludumdare.io/events"]},{"id":"steam-june-2027","name":"Steam 新品节 · 2027 年 6 月","category":"展会与新品节","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[{"type":"registration","label":"报名截止","start":"2027-04-26","end":"2027-04-26","deadline":true,"start_at":"2027-04-26T14:59:00+08:00","end_at":"2027-04-26T14:59:00+08:00","deadline_at":"2027-04-26T14:59:00+08:00","milestone":true},{"type":"submission","label":"全部材料送审截止（官方列示日，时刻未公布）","start":"2027-05-24","end":"2027-05-24","deadline":true,"milestone":true},{"type":"showcase","label":"公开试玩","start":"2027-06-15","end":"2027-06-22","deadline":false,"start_at":"2027-06-15T01:00:00+08:00","end_at":"2027-06-22T01:00:00+08:00"}],"value_note":"用可玩的 Demo 接触 Steam 玩家，收集反馈与愿望单。每款游戏只可参加一次新品节。","source_url":"https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027","verified_at":"2026-12-06T05:47:08+00:00","edition":"2027-06","notes":"需有正常的 Steamworks 开发者账户、已公开商店页、开幕时可玩的 Demo，正式版须在闭幕后发布。时刻均已换算上海时间；只有日期的送审节点沿用官方列示日。","lifecycle":"scheduled","series":"Steam 新品节"},{"id":"steam-february-2027","name":"Steam 新品节 · 2027 年 2 月","category":"展会与新品节","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[],"value_note":"Valve 已取消本届；准备 Demo 时请查看后续场次。","source_url":"https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027","verified_at":"2026-12-06T05:47:08+00:00","edition":"2027-02","lifecycle":"cancelled","additional_sources":["https://partner.steamgames.com/doc/marketing/upcoming_events","https://store.steampowered.com/news/group/4145017/view/696530069632320391"],"series":"Steam 新品节"},{"id":"steam-oct-2027","name":"Steam 新品节 · 2027 年 10 月计划场","category":"展会与新品节","location":"全球线上","eligibility":"不限身份","status":"estimated","phases":[{"type":"showcase","start":"2027-10-01","end":"2027-10-31","label":"官方计划月份 · 展期待定","deadline":false}],"value_note":"可作为六月之后的 Demo 曝光备选，留意当届报名公告。","source_url":"https://partner.steamgames.com/doc/marketing/upcoming_events","verified_at":"2026-12-06T05:45:06+00:00","series":"Steam 新品节","edition":"2027-10","basis":"六月版 Steamworks 文档提到十月为下一场的计划月份，目前未核到十月具体展期和截止日。灰条覆盖整月。","additional_sources":["https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027"]},{"id":"weplay-shanghai-2027","name":"WePlay 文化展 · 上海独立游戏招募 2027","category":"展会与新品节","location":"上海线下","eligibility":"不限身份","status":"estimated","phases":[{"type":"showcase","start":"2027-11-01","end":"2027-11-30","label":"关注上海展期","deadline":false}],"value_note":"带试玩版到上海展位，可以当面观察玩家怎样理解操作和玩法。","source_url":"https://weplayexpo.com/","verified_at":"2026-12-06T05:45:06+00:00","basis":"2026 上海展期是 11 月 21–22 日，2027 上海展期及通用展商报名截止均待核。灰条仅标展出参考月份。","notes":"通过参展联系入口问询独立游戏展位。indiePlay 竞赛有独立的报名通道；2027 日本展有单独的招募安排。","additional_sources":["https://www.weplaymore.com/","https://weplayexpo.com/contact/"],"monitor_urls":["https://weplayexpo.com/contact/","https://www.weplaymore.com/"]},{"id":"weplay-shanghai-2026","name":"WePlay 文化展 · 上海 2026","category":"展会与新品节","location":"上海线下","eligibility":"不限身份","status":"confirmed","phases":[{"type":"showcase","start":"2026-11-21","end":"2026-11-22","label":"上海国家会展中心现场展出","deadline":false}],"value_note":"上海线下集中试玩与交流；本条记录本届已公布的展出日。","source_url":"https://www.weplaymore.com/","verified_at":"2026-12-06T05:45:06+00:00"},{"id":"indienova-calendar","name":"indienova 活动日历","category":"展会与新品节","location":"国内线上","eligibility":"不限身份","status":"estimated","phases":[],"value_note":"从活动日历发现 Jam 和展会，查看更新记录里的候选链接，再按主办方公告确认是否参赛。","source_url":"https://indienova.com/events","verified_at":"2026-12-06T05:45:06+00:00","kind":"directory","notes":"此项是全年活动信息源。官网日历逐项给出日期，没有统一的报名截止。刷新时读取官方日历数据及资讯 RSS。","monitor_urls":["https://indienova.com/feed/"],"additional_sources":["https://indienova.com/feed/"]},{"id":"itch-ai-browser-6","name":"AI Browser Game Jam 6","category":"GameJam","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[{"type":"submission","label":"开发与交稿","start":"2026-12-19","end":"2027-01-04","deadline":true,"start_at":"2026-12-19T12:00:00+08:00","end_at":"2027-01-04T12:00:00+08:00","deadline_at":"2027-01-04T12:00:00+08:00"}],"value_note":"适合实测 Unity Web 与 AI 工作流；要求作品免费、浏览器直接可玩，且大部分内容由 AI 辅助生成。","source_url":"https://itch.io/jam/ai-jam-6","verified_at":"2026-12-06T05:47:08+00:00","edition":"2026"},{"id":"itch-cozy-winter-2026","name":"Cozy Winter Jam 2026","category":"GameJam","location":"全球线上","eligibility":"不限身份","status":"confirmed","phases":[{"type":"submission","label":"开发与交稿","start":"2026-12-18","end":"2026-12-21","deadline":true,"start_at":"2026-12-18T05:00:00+08:00","end_at":"2026-12-21T05:00:00+08:00","deadline_at":"2026-12-21T05:00:00+08:00"}],"value_note":"三天做冬日主题小品，允许任意引擎；本届禁止生成式 AI 代码、美术以及作品页面素材。","source_url":"https://itch.io/jam/cozy-winter-jam-2026","verified_at":"2026-12-06T05:47:08+00:00","edition":"2026"}]</script>
@@ -286,8 +401,8 @@ a{color:inherit;text-decoration:none}
 'use strict';
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
-const STORE_KEY = 'hodfang.timeline.v3';
-const rawBase = JSON.parse($('events-data').textContent || '[]');
+const STORE_KEY = 'hodfang.gcal.v4';
+const baseRecords = JSON.parse($('events-data').textContent || '[]');
 const updateLog = JSON.parse($('update-log').textContent || '{}');
 
 const SH_FMT = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -303,149 +418,89 @@ function shToday() {
 function safeURL(u) { try { const x = new URL(u); return ['https:','http:'].includes(x.protocol) ? x.href : ''; } catch { return ''; } }
 function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
 
-/* Plain-Chinese action overrides so EVERY bar directly tells you WHAT TO DO */
-const ACTION_COPY = {
-  'itch-cozy-winter-2026': {
-    short: 'Cozy Winter Jam',
-    sub: '线上 3 天 · 明文禁AI',
-    mapPhase: () => '12.18–12.21 3天开发并交稿（21日05:00截止，禁AI）'
-  },
-  'itch-ai-browser-6': {
-    short: 'AI Browser Game Jam 6',
-    sub: '线上 2 周 · 鼓励用AI',
-    mapPhase: () => '12.19–01.04 网页游戏开发交稿（1月4日12:00截止）'
-  },
-  'ggj-shanghai-2027': {
-    short: 'GGJ 2027 · 上海站',
-    sub: '上海线下 · 现场找程序美术组队',
-    mapPhase: () => '01.25–01.31 盯上海线下站点，去现场48小时组队做原型交稿'
-  },
-  'ggj-global-2027': {
-    short: 'GGJ 2027 · 全球线上',
-    sub: '全球线上 · 备选',
-    mapPhase: p => p.type === 'registration' ? '12.01 全球报名已开放（去官网查上海站）' : '01.25–01.31 全球活动周开发交稿'
-  },
-  'cusga-2027': {
-    short: 'CUSGA 大学生大赛 2027',
-    sub: '限在校生（你6月到期前最后一次）',
-    mapPhase: p => p.type === 'registration' ? '3月 核对学籍报名组队（预计3月启动）' : '8月 上海漕河泾决赛现场答辩'
-  },
-  'gbits-2027': {
-    short: '吉比特未来制作人 2027',
-    sub: '限在校生 · 配制作人导师',
-    mapPhase: () => '3–4月 组队交初赛Demo报名（预计3–4月开启）'
-  },
-  'booom-2027': {
-    short: '机核 BOOOM 春季 Jam',
-    sub: '线上找野生大佬组队',
-    mapPhase: p => p.type === 'registration' ? '4月 报名找搭档组队' : p.type === 'submission' ? '4–5月 限时开发并交稿' : '5月 线上试玩互评'
-  },
-  'ludum-dare-61': {
-    short: 'Ludum Dare 春季赛',
-    sub: '全球 48/72 小时原型测试',
-    mapPhase: () => '4月 48/72小时限时开发交稿（参考4月）'
-  },
-  'steam-june-2027': {
-    short: 'Steam 新品节 · 6月场',
-    sub: '需已建商店页 + 可玩Demo',
-    mapPhase: p => p.type === 'registration' ? '04.26 14:59 报名死线' : p.type === 'submission' ? '05.24 全部材料送审死线' : '06.15–06.22 Steam 公开试玩一周'
-  },
-  'gwb-2027': {
-    short: '腾讯 GWB 独立游戏大奖赛',
-    sub: '线上交可玩版 · 须申报AI',
-    mapPhase: p => p.type === 'submission' ? '4–8月 提交可玩Demo参赛（预计8月截稿）' : '9–11月 初审至终审'
-  },
-  'indieplay-2027': {
-    short: 'indiePlay 中国独立游戏大赛',
-    sub: '线上交Demo · 入围进上海WePlay',
-    mapPhase: p => p.type === 'registration' ? '5–7月 报名并提交参赛Demo（往年7月中截稿）' : '11月 上海WePlay现场试玩展出'
-  },
-  'ciga-shanghai-2027': {
-    short: 'CiGA Game Jam · 上海站',
-    sub: '上海线下 48 小时组队',
-    mapPhase: () => '7月 抢上海线下站点名额，48小时现场组队做原型交稿'
-  },
-  'gmtk-2027': {
-    short: 'GMTK Game Jam 2027',
-    sub: '全球最大 Jam · 明文禁AI',
-    mapPhase: () => '08.12–08.16 4天开发并交稿（16日01:00截止，禁AI）'
-  },
-  'taptap-spotlight-2027': {
-    short: 'TapTap 聚光灯 21天挑战',
-    sub: '百万奖池 · 3周冲可玩原型',
-    mapPhase: p => p.type === 'registration' ? '9月 报名并拉齐队友' : '10月 21天极限开发并交稿'
-  },
-  'ludum-dare-62': {
-    short: 'Ludum Dare 秋季赛',
-    sub: '全球 48/72 小时原型测试',
-    mapPhase: () => '10月 48/72小时限时开发交稿（参考10月）'
-  },
-  'steam-oct-2027': {
-    short: 'Steam 新品节 · 10月场',
-    sub: '6月来不及的备选场',
-    mapPhase: () => '10月 Steam 公开试玩（具体报名截止待官宣）'
-  },
-  'weplay-shanghai-2027': {
-    short: 'WePlay 文化展 · 上海',
-    sub: '上海线下展位给玩家实机试玩',
-    mapPhase: () => '11月 带试玩包去上海现场展出'
-  }
+const ACTION_MAP = {
+  'itch-cozy-winter-2026': { title: 'Cozy Winter Jam', act: () => '3天开发交稿（21日05:00截稿，禁AI）' },
+  'itch-ai-browser-6': { title: 'AI Browser Game Jam 6', act: () => '网页游戏开发交稿（1月4日12:00截稿，鼓励AI）' },
+  'ggj-shanghai-2027': { title: 'GGJ 2027 上海站', act: () => '盯上海线下站点，去现场48小时组队做原型交稿' },
+  'ggj-global-2027': { title: 'GGJ 2027 全球周', act: p => p.type === 'registration' ? '全球报名开放' : '全球活动周开发交稿' },
+  'cusga-2027': { title: 'CUSGA 大学生大赛', act: p => p.type === 'registration' ? '凭在校学籍报名组队（预计3月启动）' : '上海漕河泾决赛答辩' },
+  'gbits-2027': { title: '吉比特未来制作人', act: () => '在校生组队提交初赛Demo（预计3–4月）' },
+  'booom-2027': { title: '机核 BOOOM 春季 Jam', act: p => p.type === 'registration' ? '报名找搭档组队' : p.type === 'submission' ? '限时开发并交稿' : '线上试玩互评' },
+  'ludum-dare-61': { title: 'Ludum Dare 春季赛', act: () => '48/72小时限时开发交稿' },
+  'steam-june-2027': { title: 'Steam 新品节 6月场', act: p => p.type === 'registration' ? '14:59 报名截止' : p.type === 'submission' ? '全部材料送审截止' : 'Steam 公开试玩一周' },
+  'gwb-2027': { title: '腾讯 GWB 大奖赛', act: p => p.type === 'submission' ? '交可玩Demo参赛（须申报AI，预计8月截稿）' : '初审至终审' },
+  'indieplay-2027': { title: 'indiePlay 独立游戏大赛', act: p => p.type === 'registration' ? '提交参赛Demo（往年7月中截稿）' : '上海WePlay入围展出' },
+  'ciga-shanghai-2027': { title: 'CiGA Game Jam 上海站', act: () => '抢上海线下站点，48小时现场组队交稿' },
+  'gmtk-2027': { title: 'GMTK Game Jam 2027', act: () => '4天开发交稿（16日01:00截稿，禁AI）' },
+  'taptap-spotlight-2027': { title: 'TapTap 聚光灯 21天', act: p => p.type === 'registration' ? '报名找齐队友' : '21天极限开发并交稿' },
+  'ludum-dare-62': { title: 'Ludum Dare 秋季赛', act: () => '48/72小时限时开发交稿' },
+  'steam-oct-2027': { title: 'Steam 新品节 10月场', act: () => 'Steam 公开试玩（具体截止待官宣）' },
+  'weplay-shanghai-2027': { title: 'WePlay 文化展 上海', act: () => '带试玩包去上海现场展出' }
 };
 
-/* Local Store (skipped events, personal notes, custom rows) */
-let store = { skipped: {}, notes: {}, custom: [] };
+let store = { hidden: {}, notes: {}, custom: [] };
 try {
   const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-  if (s) store = { skipped: s.skipped || {}, notes: s.notes || {}, custom: Array.isArray(s.custom) ? s.custom : [] };
+  if (s) store = { hidden: s.hidden || {}, notes: s.notes || {}, custom: Array.isArray(s.custom) ? s.custom : [] };
 } catch {}
 function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {} }
 
-let today = shToday();
-let view = window.innerWidth <= 720 ? 'ag' : 'tl';
-let hideSkip = true;
+const today = shToday();
+const todayDate = new Date(today * DAY);
+let view = 'month'; // Always stable 'month' default on BOTH desktop & mobile!
+let curYear = todayDate.getUTCFullYear();
+let curMonth = todayDate.getUTCMonth(); // 0..11
 
-// Cross-year axis: 2026-12-01 -> 2028-01-01 (13 full months covering 2026.12 + full 2027)
-const MONTHS = [];
-for (let i = 0; i < 13; i++) {
-  const start = ymd(2026, 11 + i, 1);
-  const end = ymd(2026, 12 + i, 1);
-  const d = new Date(start * DAY);
-  MONTHS.push({ start, end, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 });
-}
-const AXIS_START = MONTHS[0].start;
-const AXIS_END = MONTHS[MONTHS.length - 1].end;
-const AXIS_DAYS = AXIS_END - AXIS_START;
+if (window.innerWidth <= 860) $('sidebar').classList.add('collapsed');
 
-function getPhases(e) {
-  return (Array.isArray(e.phases) ? e.phases : []).filter(p => p && p.start && p.end && dayN(p.end) >= dayN(p.start));
-}
-function isRelevant(e) {
-  if (e.kind === 'directory' || e.lifecycle === 'cancelled') return false;
-  if (e.id === 'taptap-spotlight-2026') return false; // 2026届已截稿只剩颁奖，留2027届即可
-  const ps = getPhases(e);
-  if (!ps.length) return false;
-  return ps.some(p => dayN(p.end) >= today && dayN(p.start) < AXIS_END);
-}
-function phaseActionText(e, p) {
-  const cfg = ACTION_COPY[e.id];
-  if (cfg && cfg.mapPhase) return cfg.mapPhase(p);
-  const datePart = p.start === p.end ? md(p.start) : `${md(p.start)}–${md(p.end)}`;
-  return `${datePart} ${p.label || p.type}`;
-}
-function hasAIBan(e) {
-  return /禁止.*AI|禁用.*AI/i.test([e.value_note, e.notes].join(' '));
-}
-function getRows() {
-  const list = [...store.custom.map(x => ({...x, _custom: true})), ...rawBase.filter(isRelevant)];
-  return list
-    .filter(e => !(hideSkip && store.skipped[e.id]))
-    .sort((a, b) => {
-      const nextStart = e => {
-        const fut = getPhases(e).filter(p => dayN(p.end) >= today).map(p => dayN(p.start));
-        return fut.length ? Math.min(...fut) : 999999;
-      };
-      return nextStart(a) - nextStart(b) || a.name.localeCompare(b.name, 'zh');
-    });
+function isAIBan(e) { return /禁止.*AI|禁用.*AI/i.test([e.value_note, e.notes].join(' ')); }
+
+/* Build strictly FUTURE calendar items (ZERO past dates!) */
+function getFutureItems() {
+  const showConf = $('ck-confirmed').checked;
+  const showEst = $('ck-estimated').checked;
+  const showBan = $('ck-aiban').checked;
+  const all = [...store.custom.map(x => ({...x, _custom: true})), ...baseRecords];
+  const out = [];
+
+  for (const e of all) {
+    if (e.kind === 'directory' || e.lifecycle === 'cancelled' || e.id === 'taptap-spotlight-2026') continue;
+    if (store.hidden[e.id]) continue;
+    if (!showBan && isAIBan(e)) continue;
+    const cfg = ACTION_MAP[e.id];
+    const phases = Array.isArray(e.phases) ? e.phases : [];
+    for (let i = 0; i < phases.length; i++) {
+      const p = phases[i];
+      if (!p || !p.start || !p.end) continue;
+      const s = dayN(p.start), en = dayN(p.end);
+      // HARD RULE: strictly drop any phase that already ended BEFORE today!
+      if (en < today) continue;
+      const est = e.status === 'estimated' || p.status === 'estimated';
+      if (est && !showEst) continue;
+      if (!est && !showConf) continue;
+
+      // Also clamp start to today if an ongoing window started before today
+      const effStart = Math.max(s, today);
+      const isWholeMonthEst = est && (en - s >= 20);
+      const title = cfg ? cfg.title : e.name;
+      const action = cfg ? cfg.act(p) : (p.label || p.type);
+      out.push({
+        key: `${e.id}:${i}`,
+        event: e,
+        phase: p,
+        title,
+        action,
+        start: effStart,
+        origStart: s,
+        end: en,
+        est,
+        isWholeMonthEst,
+        isDeadline: !est && !!p.deadline,
+        aiBan: isAIBan(e)
+      });
+    }
+  }
+  return out.sort((a, b) => a.start - b.start || a.end - b.end || a.title.localeCompare(b.title, 'zh'));
 }
 
 function toast(msg) {
@@ -453,343 +508,349 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(() => { $('toast').hidden = true; }, 2200);
 }
 
-/* Render Cross-Year Timeline */
-function renderTimeline(rows) {
-  const monthW = window.innerWidth <= 720 ? 165 : 210;
-  const trackW = MONTHS.length * monthW;
-  const tl = $('tl');
-  tl.style.width = `calc(var(--label-w) + ${trackW}px)`;
-  tl.replaceChildren();
+/* Month Calendar Renderer (Google Calendar 7-column Grid with Multi-day Spanning Bars) */
+function renderMonth(items) {
+  $('cur-title').textContent = `${curYear}年 ${curMonth + 1}月`;
+  const mStart = ymd(curYear, curMonth, 1);
+  const mEnd = ymd(curYear, curMonth + 1, 1) - 1;
 
-  const xOf = d => ((d - AXIS_START) / AXIS_DAYS) * trackW;
-
-  // Header
-  const head = el('div', 'tl-row tl-head');
-  const corner = el('div', 'tl-corner');
-  corner.append(el('span', '', '比赛 / 地点与限制'), el('span', '', `${rows.length} 场`));
-  const axis = el('div', 'tl-axis');
-  axis.style.width = trackW + 'px';
-
-  // Year bands (2026 & 2027)
-  const jan2027 = ymd(2027, 0, 1);
-  const b26 = el('div', 'yr-band', '2026');
-  b26.style.left = '0px'; b26.style.width = xOf(jan2027) + 'px';
-  const b27 = el('div', 'yr-band y2027', '2027（跨年）');
-  b27.style.left = xOf(jan2027) + 'px'; b27.style.width = (trackW - xOf(jan2027)) + 'px';
-  axis.append(b26, b27);
-
-  for (const m of MONTHS) {
-    const tk = el('div', 'mo-tick', `${m.month}月`);
-    tk.style.left = xOf(m.start) + 'px';
-    axis.append(tk);
+  // Separate "Whole-month estimated reference windows" into clean top strip (so daily cells stay super readable!)
+  const monthEsts = items.filter(it => it.isWholeMonthEst && it.start <= mEnd && it.end >= mStart);
+  const banner = $('month-banner');
+  banner.replaceChildren();
+  if (monthEsts.length) {
+    banner.hidden = false;
+    banner.append(el('div', 'mb-label', `本月待官宣 / 参考窗口（具体日期待官网公布，点击看详情）：`));
+    const wrap = el('div', 'mb-items');
+    for (const it of monthEsts) {
+      const b = el('button', 'mb-pill', `${it.title} · ${it.action}`);
+      b.addEventListener('click', () => openDetail(it));
+      wrap.append(b);
+    }
+    banner.append(wrap);
+  } else {
+    banner.hidden = true;
   }
-  if (today >= AXIS_START && today < AXIS_END) {
-    const tp = el('span', 'today-pill', `今天 ${md(isoOf(today))}`);
-    tp.style.left = xOf(today + 0.5) + 'px';
-    axis.append(tp);
-  }
-  head.append(corner, axis);
-  tl.append(head);
 
-  for (const e of rows) {
-    const cfg = ACTION_COPY[e.id] || {};
-    const skipped = !!store.skipped[e.id];
-    const row = el('div', 'tl-row' + (skipped ? ' is-skip' : ''));
+  // Exact dated items (including short estimated weeks like GGJ Jan 25-31) drawn directly on day cells!
+  const gridItems = items.filter(it => !it.isWholeMonthEst);
 
-    const left = el('button', 'tl-left');
-    left.append(el('div', 'tl-name', cfg.short || e.name));
-    const sub = el('div', 'tl-sub');
-    if (cfg.sub) {
-      const parts = cfg.sub.split(' · ');
-      parts.forEach((pt, idx) => {
-        if (idx > 0) sub.append(document.createTextNode(' · '));
-        sub.append(el('span', /禁AI/.test(pt) ? 'warn' : '', pt));
-      });
-    } else {
-      sub.append(el('span', '', `${e.location || ''}${e.eligibility === '限在校生' ? ' · 限在校生' : ''}`));
-      if (hasAIBan(e)) sub.append(el('span', 'warn', ' · 明文禁AI'));
-    }
-    left.append(sub);
-    if (store.notes[e.id]?.trim()) {
-      left.append(el('div', 'tl-user-note', '备注：' + store.notes[e.id].trim()));
-    }
-    left.addEventListener('click', () => openDetail(e));
+  // Build Monday-first weeks covering the month
+  const firstDow = (new Date(mStart * DAY).getUTCDay() + 6) % 7; // Mon=0 .. Sun=6
+  const gridStart = mStart - firstDow;
+  const lastDow = (new Date(mEnd * DAY).getUTCDay() + 6) % 7;
+  const gridEnd = mEnd + (6 - lastDow);
+  const totalWeeks = Math.round((gridEnd - gridStart + 1) / 7);
 
-    const track = el('div', 'tl-track');
-    track.style.width = trackW + 'px';
-    for (const m of MONTHS) {
-      const vl = el('i', 'vline' + (m.month === 1 ? ' newyear' : ''));
-      vl.style.left = xOf(m.start) + 'px';
-      track.append(vl);
-    }
-    if (today >= AXIS_START && today < AXIS_END) {
-      const tv = el('i', 'today-v'); tv.style.left = xOf(today + 0.5) + 'px'; track.append(tv);
+  const weeksBox = $('m-weeks');
+  weeksBox.replaceChildren();
+
+  for (let w = 0; w < totalWeeks; w++) {
+    const wStart = gridStart + w * 7;
+    const wEnd = wStart + 6;
+    const weekEl = el('div', 'm-week');
+
+    for (let d = 0; d < 7; d++) {
+      const dn = wStart + d;
+      const dt = new Date(dn * DAY);
+      const inM = dt.getUTCMonth() === curMonth && dt.getUTCFullYear() === curYear;
+      const cell = el('div', 'm-cell' + (!inM ? ' out' : '') + (dn < today ? ' past' : '') + (dn === today ? ' is-today' : ''));
+      const dayText = dt.getUTCDate() === 1 ? `${dt.getUTCMonth() + 1}月1日` : String(dt.getUTCDate());
+      cell.append(el('span', 'm-daynum', dayText));
+      weekEl.append(cell);
     }
 
-    const ps = getPhases(e)
-      .filter(p => dayN(p.end) >= AXIS_START && dayN(p.start) < AXIS_END)
-      .sort((a, b) => dayN(a.start) - dayN(b.start));
-
-    // Lane allocation in real pixels so NO text ever overlaps!
-    const laneRightPx = [];
-    const items = [];
-    for (const p of ps) {
-      const s = Math.max(dayN(p.start), AXIS_START);
-      const end = Math.min(dayN(p.end) + 1, AXIS_END);
-      const x1 = xOf(s);
-      const x2 = xOf(end);
-      const wPx = Math.max(8, x2 - x1);
-      const isMs = p.milestone || p.start === p.end;
-      const text = phaseActionText(e, p);
-      const estTextW = text.length * 12 + 24;
-      const fitsInside = !isMs && wPx >= estTextW;
-      const rightEdge = fitsInside ? x1 + wPx + 14 : (isMs ? x1 + estTextW + 18 : x1 + wPx + estTextW + 14);
-      let lane = laneRightPx.findIndex(r => r <= x1 - 6);
-      if (lane < 0) lane = laneRightPx.length;
-      laneRightPx[lane] = rightEdge;
-      items.push({ p, x1, wPx, isMs, text, fitsInside, lane });
-    }
-
-    const rowH = Math.max(66, laneRightPx.length * 32 + 18);
-    track.style.minHeight = rowH + 'px';
-
-    for (const it of items) {
-      const est = e.status === 'estimated' || it.p.status === 'estimated';
-      const yCenter = 16 + it.lane * 32 + 12;
-      if (it.isMs) {
-        const dm = el('button', 'tms' + (it.p.deadline ? '' : ' non-dl'));
-        dm.style.left = it.x1 + 'px'; dm.style.top = yCenter + 'px';
-        dm.addEventListener('click', () => openDetail(e));
-        const lbl = el('button', 'tms-lbl');
-        lbl.style.left = it.x1 + 'px'; lbl.style.top = yCenter + 'px';
-        if (it.p.deadline) {
-          const sp = el('span', 'dl-date', md(it.p.start));
-          lbl.append(sp, document.createTextNode(it.text.replace(/^\d\d\.\d\d\s*/, '')));
-        } else {
-          lbl.textContent = it.text;
-        }
-        lbl.addEventListener('click', () => openDetail(e));
-        track.append(dm, lbl);
-      } else {
-        const bar = el('button', `tbar ${est ? 'estimated' : 'confirmed'}${it.p.deadline && !est ? ' deadline-end' : ''}${!it.fitsInside ? ' short-bar' : ''}`);
-        bar.style.left = it.x1 + 'px';
-        bar.style.width = it.wPx + 'px';
-        bar.style.top = (yCenter - 12) + 'px';
-        if (it.fitsInside) bar.textContent = it.text;
-        bar.addEventListener('click', () => openDetail(e));
-        track.append(bar);
-        if (!it.fitsInside) {
-          const out = el('button', 'tbar-out' + (est ? ' estimated' : ''), it.text);
-          out.style.left = (it.x1 + it.wPx) + 'px';
-          out.style.top = (yCenter - 12) + 'px';
-          out.addEventListener('click', () => openDetail(e));
-          track.append(out);
-        }
+    // Event bars spanning days in this week
+    const weekEvs = gridItems.filter(it => it.start <= wEnd && it.end >= wStart);
+    if (weekEvs.length) {
+      const layer = el('div', 'm-ev-layer');
+      for (const it of weekEvs) {
+        const c1 = Math.max(0, it.start - wStart) + 1; // 1..7
+        const c2 = Math.min(6, it.end - wStart) + 2;   // 2..8
+        const cls = 'm-ev' + (it.isDeadline ? ' dl' : it.est ? ' est' : '');
+        const continuesLeft = it.start < wStart;
+        const bar = el('button', cls, (continuesLeft ? '← ' : '') + `${it.title}：${it.action}`);
+        bar.style.gridColumn = `${c1} / ${c2}`;
+        bar.title = `${it.title} · ${it.action} (${isoOf(it.origStart)} — ${isoOf(it.end)})`;
+        bar.addEventListener('click', () => openDetail(it));
+        layer.append(bar);
       }
+      weekEl.append(layer);
     }
-
-    row.append(left, track);
-    tl.append(row);
+    weeksBox.append(weekEl);
   }
 }
 
-/* Render Vertical Month-by-Month Action Schedule */
-function renderAgenda(rows) {
-  const box = $('sec-ag');
+/* Cross-Year Overview (2026.12 + Full 2027 = 13 Months) */
+function renderYear(items) {
+  $('cur-title').textContent = '2026.12 — 2027 全年总览';
+  const box = $('view-year');
   box.replaceChildren();
-  const buckets = new Map();
-  for (const m of MONTHS) buckets.set(`${m.year}-${String(m.month).padStart(2,'0')}`, []);
+  const grid = el('div', 'year-grid');
 
-  for (const e of rows) {
-    for (const p of getPhases(e)) {
-      if (dayN(p.end) < today) continue;
-      const key = p.start.slice(0, 7);
-      if (buckets.has(key)) buckets.get(key).push({ e, p });
-    }
-  }
+  for (let i = 0; i < 13; i++) {
+    const start = ymd(2026, 11 + i, 1);
+    const end = ymd(2026, 12 + i, 1) - 1;
+    const dt = new Date(start * DAY);
+    const y = dt.getUTCFullYear(), m = dt.getUTCMonth();
+    const mItems = items.filter(it => it.start <= end && it.end >= start);
 
-  for (const [ym, items] of buckets.entries()) {
-    if (!items.length) continue;
-    items.sort((a, b) => dayN(a.p.start) - dayN(b.p.start));
-    const sec = el('div', 'ag-month');
-    const [yr, mo] = ym.split('-');
-    const head = el('div', 'ag-mhead');
-    head.append(el('span', '', `${yr} 年 ${Number(mo)} 月`), el('small', '', `${items.length} 项`));
-    sec.append(head);
+    const card = el('div', 'ym-card' + (mItems.length ? ' has-items' : ''));
+    const head = el('div', 'ym-head');
+    head.append(el('b', '', `${y}年 ${m + 1}月`), el('small', '', mItems.length ? `${mItems.length} 件事` : '空闲'));
+    card.append(head);
 
-    for (const { e, p } of items) {
-      const cfg = ACTION_COPY[e.id] || {};
-      const est = e.status === 'estimated' || p.status === 'estimated';
-      const item = el('div', 'ag-item' + (store.skipped[e.id] ? ' is-skip' : ''));
-      const dTxt = est ? `${Number(mo)}月（参考）` : (p.start === p.end ? md(p.start) : `${md(p.start)}–${md(p.end)}`);
-      const dEl = el('div', 'ag-date' + (est ? ' is-est' : p.deadline ? ' is-dl' : ''), dTxt);
-
-      const main = el('div', 'ag-main');
-      main.append(el('b', '', cfg.short || e.name));
-      main.append(el('span', 'ag-do', phaseActionText(e, p)));
-      const meta = el('span', 'ag-meta');
-      meta.append(document.createTextNode(`${e.location || ''}${e.eligibility === '限在校生' ? ' · 限在校生' : ''}`));
-      if (hasAIBan(e)) meta.append(el('span', 'warn', ' · 明文禁AI'));
-      if (store.notes[e.id]?.trim()) meta.append(document.createTextNode(` · 备注：${store.notes[e.id].trim()}`));
-      main.append(meta);
-
-      item.append(dEl, main);
-      if (safeURL(e.source_url)) {
-        const a = el('a', 'ag-link', '官网 ↗');
-        a.href = safeURL(e.source_url); a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.addEventListener('click', ev => ev.stopPropagation());
-        item.append(a);
+    if (mItems.length) {
+      const list = el('div', 'ym-list');
+      for (const it of mItems) {
+        const r = el('div', 'ym-row' + (it.isDeadline ? ' dl' : it.est ? ' est' : ''));
+        const dTxt = it.isWholeMonthEst ? '本月参考' : (it.origStart === it.end ? md(isoOf(it.end)) : `${md(isoOf(it.origStart))}–${md(isoOf(it.end))}`);
+        r.append(el('span', 'd', dTxt), el('span', '', `${it.title} · ${it.action}`));
+        list.append(r);
       }
-      item.addEventListener('click', () => openDetail(e));
-      sec.append(item);
+      card.append(list);
+    } else {
+      card.append(el('div', 'ym-empty', '本月无排期，适合专心打磨原型'));
+    }
+    card.addEventListener('click', () => { curYear = y; curMonth = m; view = 'month'; renderAll(); });
+    grid.append(card);
+  }
+  box.append(grid);
+}
+
+/* Schedule List View (Strictly Future, Month-grouped) */
+function renderSchedule(items) {
+  $('cur-title').textContent = '未来日程表（仅今天之后）';
+  const box = $('view-sched');
+  box.replaceChildren();
+  const groups = new Map();
+  for (const it of items) {
+    const ym = isoOf(it.start).slice(0, 7);
+    if (!groups.has(ym)) groups.set(ym, []);
+    groups.get(ym).push(it);
+  }
+  for (const [ym, list] of groups.entries()) {
+    const [y, m] = ym.split('-');
+    const sec = el('div', 'sc-month');
+    sec.append(el('div', 'sc-mh', `${y} 年 ${Number(m)} 月`));
+    for (const it of list) {
+      const row = el('div', 'sc-row');
+      const dTxt = it.isWholeMonthEst ? `${Number(m)}月参考` : (it.origStart === it.end ? md(isoOf(it.end)) : `${md(isoOf(it.origStart))} – ${md(isoOf(it.end))}`);
+      row.append(el('div', 'sc-date' + (it.isDeadline ? ' dl' : it.est ? ' est' : ''), dTxt));
+      const mid = el('div');
+      mid.append(el('div', 'sc-title', it.title), el('div', 'sc-do', it.action));
+      const meta = el('div', 'sc-meta');
+      meta.append(document.createTextNode(`${it.event.location || ''}${it.event.eligibility === '限在校生' ? ' · 限在校生' : ''}`));
+      if (it.aiBan) meta.append(el('span', 'ban', ' · 明文禁AI'));
+      if (store.notes[it.event.id]?.trim()) meta.append(document.createTextNode(` · 备注：${store.notes[it.event.id].trim()}`));
+      mid.append(meta);
+      row.append(mid);
+      if (safeURL(it.event.source_url)) {
+        const a = el('a', 'sc-open', '官网 ↗');
+        a.href = safeURL(it.event.source_url); a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.addEventListener('click', ev => ev.stopPropagation());
+        row.append(a);
+      }
+      row.addEventListener('click', () => openDetail(it));
+      sec.append(row);
     }
     box.append(sec);
   }
 }
 
-/* Minimal Detail Panel */
-function openDetail(e) {
-  const p = $('detail-panel');
-  p.replaceChildren();
-  const head = el('div', 'p-head');
+/* Sidebar Mini Calendar & Quick Month Jump */
+function renderSidebar(items) {
+  $('mini-title').textContent = `${curYear}年 ${curMonth + 1}月`;
+  const mg = $('mini-grid');
+  mg.replaceChildren();
+  for (const d of ['一','二','三','四','五','六','日']) mg.append(el('div', 'mini-dow', d));
+
+  const mStart = ymd(curYear, curMonth, 1);
+  const firstDow = (new Date(mStart * DAY).getUTCDay() + 6) % 7;
+  const gStart = mStart - firstDow;
+  const exactItems = items.filter(it => !it.isWholeMonthEst);
+
+  for (let i = 0; i < 42; i++) {
+    const dn = gStart + i;
+    const dt = new Date(dn * DAY);
+    const inM = dt.getUTCMonth() === curMonth;
+    const hit = exactItems.filter(it => it.start <= dn && it.end >= dn);
+    const hasDl = hit.some(it => it.isDeadline && it.end === dn);
+    const b = el('button', 'mini-day' + (!inM ? ' out' : '') + (dn === today ? ' today' : '') + (hit.length ? ' has-ev' : '') + (hasDl ? ' has-dl' : ''), String(dt.getUTCDate()));
+    b.addEventListener('click', () => {
+      curYear = dt.getUTCFullYear(); curMonth = dt.getUTCMonth(); view = 'month'; renderAll();
+    });
+    mg.append(b);
+  }
+
+  // Quick Jump Months with Events
+  const jl = $('jump-list');
+  jl.replaceChildren();
+  for (let i = 0; i < 13; i++) {
+    const start = ymd(2026, 11 + i, 1);
+    const end = ymd(2026, 12 + i, 1) - 1;
+    const dt = new Date(start * DAY);
+    const y = dt.getUTCFullYear(), m = dt.getUTCMonth();
+    const cnt = items.filter(it => it.start <= end && it.end >= start).length;
+    if (!cnt) continue;
+    const b = el('button', 'jump-btn' + (view === 'month' && curYear === y && curMonth === m ? ' active' : ''));
+    b.append(el('span', '', `${y}年 ${m + 1}月`), el('small', '', `${cnt} 项`));
+    b.addEventListener('click', () => {
+      curYear = y; curMonth = m; view = 'month';
+      if (window.innerWidth <= 860) $('sidebar').classList.add('collapsed');
+      renderAll();
+    });
+    jl.append(b);
+  }
+
+  const gradLeft = dayN('2027-06-30') - today;
+  const syncTxt = updateLog.checked_at ? SH_DT.format(Date.parse(updateLog.checked_at)) : '本地';
+  $('grad-note').innerHTML = `今天 <b>${isoOf(today).replaceAll('-','.')}</b><br>在校资格剩余 <b>${gradLeft} 天</b>（至 2027.06）<br>上次自动更新：${syncTxt}`;
+}
+
+/* Detail Dialog */
+function openDetail(it) {
+  const e = it.event;
+  const dlg = $('detail-dlg');
+  dlg.replaceChildren();
+
+  const head = el('div', 'dlg-head');
   head.append(el('h2', '', e.name));
-  const xb = el('button', 'xbtn', '×'); xb.addEventListener('click', closeModals);
+  const xb = el('button', 'ico-btn', '×'); xb.addEventListener('click', closeDlgs);
   head.append(xb);
-  p.append(head);
+  dlg.append(head);
 
-  const s1 = el('div', 'p-sec');
-  s1.append(el('h3', '', '每个时间点要干的事'));
-  const tbl = el('table', 'p-table');
-  for (const ph of getPhases(e)) {
-    const tr = document.createElement('tr');
-    const dateStr = ph.start === ph.end ? ph.start : `${ph.start} — ${ph.end}`;
-    const td1 = el('td', ph.deadline && e.status !== 'estimated' ? 'dl' : '', dateStr);
-    const td2 = el('td', '', phaseActionText(e, ph) + (ph.deadline_at ? `（精确截止 ${SH_DT.format(Date.parse(ph.deadline_at))} 上海时间）` : ''));
-    tr.append(td1, td2);
-    tbl.append(tr);
-  }
-  s1.append(tbl);
-  p.append(s1);
+  const addRow = (k, v, isHtml) => {
+    const r = el('div', 'dlg-row');
+    r.append(el('div', 'dlg-k', k));
+    const dv = el('div', 'dlg-v');
+    if (isHtml) dv.innerHTML = v; else dv.textContent = v;
+    r.append(dv);
+    dlg.append(r);
+  };
 
+  const p = it.phase;
+  const timeStr = (p.start === p.end ? p.start : `${p.start} 至 ${p.end}`) + (p.deadline_at ? `\n精确截止：${SH_DT.format(Date.parse(p.deadline_at))}（上海时间）` : '');
+  addRow('时间', timeStr);
+  addRow('要干什么', it.action);
+  addRow('硬条件', `${e.location || '未注明'} ｜ ${e.eligibility || '不限身份'}${it.aiBan ? ' ｜ <span class="red">明文禁止生成式AI</span>' : ''}`, true);
   if (e.value_note || e.basis || e.notes) {
-    const s2 = el('div', 'p-sec');
-    s2.append(el('h3', '', '说明与硬条件'));
-    const lines = [`地点：${e.location || '未注明'} ｜ 身份：${e.eligibility || '不限'}`, e.value_note, e.basis, e.notes].filter(Boolean);
-    s2.append(el('p', 'p-note', lines.join('\n')));
-    s2.querySelector('p').style.whiteSpace = 'pre-line';
-    p.append(s2);
+    addRow('详细说明', [e.value_note, e.basis, e.notes].filter(Boolean).join('\n'));
   }
 
-  const s3 = el('div', 'p-sec');
-  s3.append(el('h3', '', '我自己的备注（自动保存）'));
-  const inp = el('input', 'p-input');
-  inp.placeholder = '写一句你要干的事、找谁组队、想法…';
+  const nr = el('div', 'dlg-row');
+  nr.append(el('div', 'dlg-k', '我的备注'));
+  const inp = el('input', 'dlg-inp');
+  inp.placeholder = '记一句自己的安排、找谁组队…（自动保存）';
   inp.value = store.notes[e.id] || '';
   inp.addEventListener('input', () => { store.notes[e.id] = inp.value; saveStore(); });
   inp.addEventListener('change', renderAll);
-  s3.append(inp);
-  p.append(s3);
+  const nv = el('div', 'dlg-v'); nv.append(inp); nr.append(nv);
+  dlg.append(nr);
 
-  const foot = el('div', 'p-foot');
-  const leftGrp = el('div', 'p-foot-grp');
-  const skipBtn = el('button', 'tbtn', store.skipped[e.id] ? '恢复显示' : '划掉（不打这场）');
-  skipBtn.addEventListener('click', () => {
-    if (store.skipped[e.id]) delete store.skipped[e.id]; else store.skipped[e.id] = true;
-    saveStore(); closeModals(); renderAll();
-    toast(store.skipped[e.id] ? '已划掉这场' : '已恢复');
+  const foot = el('div', 'dlg-foot');
+  const lg = el('div', 'dlg-grp');
+  const hideBtn = el('button', 'gbtn', '隐藏不打这场');
+  hideBtn.addEventListener('click', () => {
+    store.hidden[e.id] = true; saveStore(); closeDlgs(); renderAll(); toast('已从日历隐藏');
   });
-  leftGrp.append(skipBtn);
+  lg.append(hideBtn);
   if (e._custom) {
-    const del = el('button', 'tbtn', '删除自建');
+    const del = el('button', 'gbtn', '删除自建');
     del.addEventListener('click', () => {
-      store.custom = store.custom.filter(x => x.id !== e.id);
-      saveStore(); closeModals(); renderAll(); toast('已删除');
+      store.custom = store.custom.filter(x => x.id !== e.id); saveStore(); closeDlgs(); renderAll(); toast('已删除');
     });
-    leftGrp.append(del);
+    lg.append(del);
   }
-  const rightGrp = el('div', 'p-foot-grp');
+  const rg = el('div', 'dlg-grp');
   if (safeURL(e.source_url)) {
-    const a = el('a', 'tbtn add', '打开官网 ↗');
+    const a = el('a', 'gbtn primary', '打开官网 ↗');
     a.href = safeURL(e.source_url); a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.style.display = 'inline-flex'; a.style.alignItems = 'center';
-    rightGrp.append(a);
+    rg.append(a);
   }
-  foot.append(leftGrp, rightGrp);
-  p.append(foot);
+  foot.append(lg, rg);
+  dlg.append(foot);
 
-  $('mask').hidden = false;
-  p.hidden = false;
+  $('mask').hidden = false; dlg.hidden = false;
 }
 
-function closeModals() {
-  $('mask').hidden = true;
-  $('detail-panel').hidden = true;
-  $('add-panel').hidden = true;
-}
-
-function scrollToToday() {
-  const wrap = $('sec-tl');
-  const monthW = window.innerWidth <= 720 ? 165 : 210;
-  const trackW = MONTHS.length * monthW;
-  const x = ((today - AXIS_START) / AXIS_DAYS) * trackW;
-  wrap.scrollLeft = Math.max(0, x - 40);
+function closeDlgs() {
+  $('mask').hidden = true; $('detail-dlg').hidden = true; $('add-dlg').hidden = true;
 }
 
 function renderAll() {
-  today = shToday();
-  const gradLeft = dayN('2027-06-30') - today;
-  $('meta-clock').innerHTML = `今天 <b>${isoOf(today).replaceAll('-','.')}</b> ｜ 在校资格剩 <b>${gradLeft}</b> 天（至 2027.06）`;
-  if (updateLog.checked_at) {
-    $('meta-sync').textContent = `上次自动抓官网：${SH_DT.format(Date.parse(updateLog.checked_at))} · 点任意行看官网或划掉不打`;
-  }
-  const rows = getRows();
-  const isTL = view === 'tl';
-  $('sec-tl').hidden = !isTL;
-  $('sec-ag').hidden = isTL;
-  $('btn-view-tl').setAttribute('aria-pressed', String(isTL));
-  $('btn-view-ag').setAttribute('aria-pressed', String(!isTL));
-  $('btn-today').hidden = !isTL;
-  $('btn-hide-skip').setAttribute('aria-pressed', String(hideSkip));
-  if (isTL) renderTimeline(rows); else renderAgenda(rows);
+  $('ico-day').textContent = String(todayDate.getUTCDate());
+  const items = getFutureItems();
+  renderSidebar(items);
+  $('view-month').hidden = view !== 'month';
+  $('view-year').hidden = view !== 'year';
+  $('view-sched').hidden = view !== 'sched';
+  $('tab-month').setAttribute('aria-pressed', String(view === 'month'));
+  $('tab-year').setAttribute('aria-pressed', String(view === 'year'));
+  $('tab-sched').setAttribute('aria-pressed', String(view === 'sched'));
+  if (view === 'month') renderMonth(items);
+  else if (view === 'year') renderYear(items);
+  else renderSchedule(items);
 }
 
-/* Events */
-$('btn-view-tl').addEventListener('click', () => { view = 'tl'; renderAll(); scrollToToday(); });
-$('btn-view-ag').addEventListener('click', () => { view = 'ag'; renderAll(); });
-$('btn-hide-skip').addEventListener('click', () => { hideSkip = !hideSkip; renderAll(); });
-$('btn-today').addEventListener('click', scrollToToday);
-$('btn-add').addEventListener('click', () => {
-  $('fs').value = isoOf(today + 3); $('fe').value = isoOf(today + 5);
-  $('mask').hidden = false; $('add-panel').hidden = false;
+/* Controls */
+$('btn-menu').addEventListener('click', () => $('sidebar').classList.toggle('collapsed'));
+$('btn-today').addEventListener('click', () => {
+  curYear = todayDate.getUTCFullYear(); curMonth = todayDate.getUTCMonth(); view = 'month'; renderAll();
 });
-$('add-close').addEventListener('click', closeModals);
-$('add-cancel').addEventListener('click', closeModals);
-$('mask').addEventListener('click', closeModals);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+function shiftMonth(delta) {
+  const d = new Date(Date.UTC(curYear, curMonth + delta, 1));
+  curYear = d.getUTCFullYear(); curMonth = d.getUTCMonth();
+  if (view !== 'month') view = 'month';
+  renderAll();
+}
+$('btn-prev').addEventListener('click', () => shiftMonth(-1));
+$('btn-next').addEventListener('click', () => shiftMonth(1));
+$('mini-prev').addEventListener('click', () => shiftMonth(-1));
+$('mini-next').addEventListener('click', () => shiftMonth(1));
+
+$('tab-month').addEventListener('click', () => { view = 'month'; renderAll(); });
+$('tab-year').addEventListener('click', () => { view = 'year'; renderAll(); });
+$('tab-sched').addEventListener('click', () => { view = 'sched'; renderAll(); });
+
+$('ck-confirmed').addEventListener('change', renderAll);
+$('ck-estimated').addEventListener('change', renderAll);
+$('ck-aiban').addEventListener('change', renderAll);
+
+$('btn-create').addEventListener('click', () => {
+  $('fs').value = isoOf(today + 3); $('fe').value = isoOf(today + 5);
+  $('mask').hidden = false; $('add-dlg').hidden = false;
+});
+$('add-x').addEventListener('click', closeDlgs);
+$('add-cancel').addEventListener('click', closeDlgs);
+$('mask').addEventListener('click', closeDlgs);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDlgs(); });
 
 $('add-form').addEventListener('submit', ev => {
   ev.preventDefault();
   const s = $('fs').value, e = $('fe').value;
   if (s > e) { toast('结束日期不能早于开始日期'); return; }
+  const id = 'c-' + Date.now().toString(36);
   store.custom.push({
-    id: 'c-' + Date.now().toString(36),
+    id,
     name: $('fn').value.trim(),
     location: $('floc').value,
     eligibility: '不限身份',
-    status: $('fst').value,
+    status: 'confirmed',
     source_url: $('furl').value.trim(),
     value_note: $('fdo').value.trim(),
-    phases: [{ type: 'submission', label: $('fdo').value.trim(), start: s, end: e, deadline: true }]
+    phases: [{ type: 'submission', label: $('fdo').value.trim(), start: s, end: e, deadline: $('fdl').value === '1' }]
   });
   saveStore();
   $('add-form').reset();
-  closeModals();
+  closeDlgs();
+  const dt = new Date(dayN(s) * DAY);
+  curYear = dt.getUTCFullYear(); curMonth = dt.getUTCMonth(); view = 'month';
   renderAll();
-  toast('已写入时间轴');
+  toast('已添加到日历');
 });
 
 renderAll();
-if (view === 'tl') requestAnimationFrame(scrollToToday);
 </script>
 </body>
 </html>
