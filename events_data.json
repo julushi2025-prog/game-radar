@@ -403,7 +403,7 @@
     ],
     "value_note": "三天做冬日主题小品，允许任意引擎；本届严格禁止生成式 AI 代码、美术以及页面素材。",
     "source_url": "https://itch.io/jam/cozy-winter-jam-2026",
-    "verified_at": "2026-12-06T05:47:08+00:00",
+    "verified_at": "2026-12-07T08:40:47+00:00",
     "edition": "2026"
   },
   {
@@ -434,7 +434,7 @@
     ],
     "value_note": "适合实测 Unity Web 与 AI 工作流；要求作品免费、浏览器直接可玩，且大部分内容由 AI 辅助生成。",
     "source_url": "https://itch.io/jam/ai-jam-6",
-    "verified_at": "2026-12-06T05:47:08+00:00",
+    "verified_at": "2026-12-07T08:40:47+00:00",
     "edition": "2026"
   },
   {
@@ -589,7 +589,7 @@
     "phases": [
       {
         "type": "submission",
-        "label": "96h开发与交稿",
+        "label": "开发与交稿",
         "start": "2027-08-12",
         "end": "2027-08-16",
         "deadline": true,
@@ -602,7 +602,7 @@
     "source_url": "https://itch.io/jam/gmtk-2027",
     "source_quote": "Submissions open from 2027-08-11 17:00:00 to 2027-08-15 17:00:00",
     "notes": "交稿起止已换算为上海时间（8 月 12 日 01:00 至 8 月 16 日 01:00）。",
-    "verified_at": "2026-12-06T05:47:08+00:00"
+    "verified_at": "2026-12-07T08:40:47+00:00"
   },
   {
     "id": "ludum-dare-62",
@@ -772,7 +772,7 @@
         "deadline": false
       }
     ],
-    "verified_at": "2026-12-06T16:53:22+00:00",
+    "verified_at": "2026-12-07T08:40:47+00:00",
     "notes": "已结束归档。",
     "monitor_urls": [
       "https://www.weplaymore.com/",
@@ -865,7 +865,7 @@
         "deadline": false
       }
     ],
-    "verified_at": "2026-12-06T16:53:22+00:00",
+    "verified_at": "2026-12-07T08:40:47+00:00",
     "notes": "已结束归档。"
   },
   {
